@@ -125,3 +125,15 @@ export interface HotlineEntry {
   /** Agency logo; omitted where Figma shows an empty circle. */
   logo?: string;
 }
+
+export type Amenity = 'water' | 'medical' | 'restroom' | 'bed';
+
+/** Evacuation center on the Evacuation Plans screen. */
+export interface EvacuationCenter {
+  id: string;
+  name: string;
+  address: string;
+  distanceKm: number;
+  position: LatLng;
+  amenities: readonly Amenity[];
+}
