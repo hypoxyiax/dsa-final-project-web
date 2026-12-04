@@ -30,13 +30,13 @@ export function Sidebar() {
           type="button"
           aria-label="Close menu"
           onClick={collapse}
-          className="fixed inset-0 z-30 cursor-default bg-transparent"
+          className="absolute inset-0 z-30 cursor-default bg-transparent"
         />
       )}
       <nav
         aria-label="Main"
         className={[
-          'fixed inset-y-0 left-0 z-40 flex flex-col overflow-hidden bg-navy transition-[width] duration-200',
+          'absolute inset-y-0 left-0 z-40 flex flex-col overflow-hidden bg-navy transition-[width] duration-200',
           expanded ? 'w-sidebar-expanded px-6' : 'w-sidebar px-5',
         ].join(' ')}
       >

@@ -25,7 +25,7 @@ export function Modal({ onClose, labelledBy, blurBackdrop = true, children }: Mo
 
   return (
     <div
-      className={`fixed inset-y-0 right-0 left-sidebar z-20 flex items-center justify-center overflow-auto ${blurBackdrop ? 'backdrop-blur-xs' : ''}`}
+      className={`absolute inset-0 z-20 flex items-center justify-center overflow-auto ${blurBackdrop ? 'backdrop-blur-xs' : ''}`}
     >
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={labelledBy} tabIndex={-1} className="outline-none">
         {children}

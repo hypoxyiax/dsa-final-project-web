@@ -27,7 +27,7 @@ export function EvacuationMap({ selectedId, onSelect }: EvacuationMapProps) {
   const selected = EVACUATION_CENTERS.find((center) => center.id === selectedId) ?? null;
 
   return (
-    <section aria-label="Evacuation map" className="relative h-evac-h w-evac-map shrink-0 overflow-hidden rounded-panel bg-white">
+    <section aria-label="Evacuation map" className="relative h-evac-h min-w-0 flex-1 overflow-hidden rounded-panel bg-white">
       <MapContainer center={EVACUATION_MAP_CENTER} zoom={EVACUATION_MAP_ZOOM} zoomControl={false} className="size-full">
         <TileLayer attribution={MAP_ATTRIBUTION} url={MAP_TILE_URL} />
         <Polygon positions={[...BARANGAY_BOUNDARY]} pathOptions={BOUNDARY_STYLE} />

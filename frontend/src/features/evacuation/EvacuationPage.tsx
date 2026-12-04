@@ -11,7 +11,7 @@ export function EvacuationPage() {
   };
 
   return (
-    <div className="flex gap-6 pt-16 pb-16 pl-16.25">
+    <div className="flex gap-6 pt-16 pr-16 pb-16 pl-16.25">
       <EvacuationMap selectedId={selectedId} onSelect={setSelectedId} />
       <div className="flex h-evac-h w-evac-side shrink-0 flex-col gap-5">
         <EvacuationCenterList selectedId={selectedId} onSelect={setSelectedId} />
