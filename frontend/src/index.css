@@ -74,6 +74,14 @@
   --color-status-dispatched-ink: #0f579e;
   --color-status-resolved: #bcffba;
   --color-status-resolved-ink: #025302;
+  /* Information Center */
+  --color-slide-ink: #d9dce5;
+  --color-slide-from: #0c2034;
+  --color-slide-to: #093263;
+  --color-awareness-from: #041c36;
+  --color-awareness-to: #1b8872;
+  --color-fact-from: #f5f5f5;
+  --color-fact-to: #839a95;
 
   /* Fonts */
   --font-sans: "Inter", system-ui, sans-serif;
@@ -95,6 +103,9 @@
   --radius-feature: 32px;
   --radius-popup: 29px;
   --radius-box: 22px;
+  --radius-info: 15px;
+  --radius-aid: 18px;
+  --radius-slide: 20px;
 
   /* Shadows */
   --shadow-card: 0 2px 4px 1px rgb(0 0 0 / 0.25);
@@ -159,6 +170,13 @@
   --spacing-popup-h: 528px;
   --spacing-ticket: 1129px;
   --spacing-ticket-h: 330px;
+  --spacing-info-tabs: 95px;
+  --spacing-info-slide: 233px;
+  --spacing-info-main: 690px;
+  --spacing-info-side: 502px;
+  --spacing-first-aid: 505px;
+  --spacing-aid-button: 67px;
+  --spacing-hotline-pill: 37px;
 
   /* Type sizes used by the sidebar brand and nav labels */
   --text-nav: 20px;
@@ -183,6 +201,12 @@
   --text-ticket-id: 40px;
   --text-ticket-id--line-height: normal;
   --text-display: 40px;
+  --text-slide-title: 32px;
+  --text-slide-title--line-height: 35px;
+  --text-slide-headline: 24px;
+  --text-slide-headline--line-height: 35px;
+  --text-fact: 15px;
+  --text-fact--line-height: 30px;
   --text-ticket: 53px;
   --text-map-title: 32px;
   --text-map-title--line-height: 1;

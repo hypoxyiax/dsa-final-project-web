@@ -9,7 +9,7 @@ export const ROUTES = {
   incidentReport: '/incident-report',
   trackStatus: '/incident-report/track-status',
   hotlines: '/hotlines',
-  infoCenter: '/info-center',
+  infoCenter: '/information-center',
   queue: '/queue',
 } as const;
 
@@ -17,3 +17,13 @@ export type HotlineAgency = 'police' | 'medical' | 'fire' | 'rescue' | 'barangay
 
 /** /hotlines/police, /hotlines/medical, ... */
 export const hotlinesPath = (agency: HotlineAgency) => `${ROUTES.hotlines}/${agency}`;
+
+export type InfoTopic = 'typhoon' | 'volcanic' | 'landslide' | 'flood' | 'earthquake' | 'fire';
+
+/** /information-center/typhoon, /information-center/flood, ... */
+export const infoGuidePath = (topic: InfoTopic) => `${ROUTES.infoCenter}/${topic}`;
+
+export type FirstAidId = 'wounded-bleeding' | 'hands-only-cpr' | 'choking' | 'bone-fracture-sprains' | 'thermal-burns';
+
+/** /information-center/first-aid/choking, ... */
+export const firstAidPath = (id: FirstAidId) => `${ROUTES.infoCenter}/first-aid/${id}`;

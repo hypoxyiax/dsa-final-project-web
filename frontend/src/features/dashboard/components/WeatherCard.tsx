@@ -2,7 +2,7 @@ import { useState } from 'react';
 import weatherPhoto from '../../../assets/dashboard/weather-photo.jpg';
 import { NEWS_SLIDES, WEATHER_TODAY } from '../../../data/dashboard';
 import { ROUTES } from '../../../routes';
-import { CarouselArrow } from './CarouselArrow';
+import { CarouselArrow } from '../../../components/CarouselArrow';
 import { NewsSlide } from './NewsSlide';
 import { WeatherSlide } from './WeatherSlide';
 

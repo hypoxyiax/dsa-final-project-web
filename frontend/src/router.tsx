@@ -8,7 +8,10 @@ import { PopupPreviewRoute } from './features/incident-report/PopupPreviewRoute'
 import { ReportStepRoute } from './features/incident-report/ReportStepRoute';
 import { TrackStatusPage } from './features/incident-report/TrackStatusPage';
 import { HotlinesPage } from './features/hotlines/HotlinesPage';
-import { InfoCenterPage } from './features/info-center/InfoCenterPage';
+import { InfoCenterLayout } from './features/info-center/InfoCenterLayout';
+import { InfoCenterDashboard } from './features/info-center/InfoCenterDashboard';
+import { InfoGuideRoute } from './features/info-center/InfoGuideRoute';
+import { FirstAidRoute } from './features/info-center/FirstAidRoute';
 import { QueuePage } from './features/queue/QueuePage';
 import { ROUTES, hotlinesPath } from './routes';
 
@@ -34,7 +37,16 @@ export const router = createBrowserRouter([
       },
       { path: ROUTES.hotlines, element: <Navigate to={hotlinesPath('police')} replace /> },
       { path: `${ROUTES.hotlines}/:agency`, element: <HotlinesPage /> },
-      { path: ROUTES.infoCenter, element: <InfoCenterPage /> },
+      {
+        path: ROUTES.infoCenter,
+        element: <InfoCenterLayout />,
+        children: [
+          { index: true, element: <InfoCenterDashboard /> },
+          // TODO(overlay): first-aid pages become overlays on the dashboard later.
+          { path: 'first-aid/:aid', element: <FirstAidRoute /> },
+          { path: ':topic', element: <InfoGuideRoute /> },
+        ],
+      },
       { path: ROUTES.queue, element: <QueuePage /> },
       { path: '*', element: <Navigate to={ROUTES.dashboard} replace /> },
     ],

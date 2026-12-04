@@ -4,30 +4,50 @@ interface CheckboxProps {
   id: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
+  /** "md" is the form checkbox; "sm" is the compact checklist box. */
+  size?: 'md' | 'sm';
   children: ReactNode;
 }
 
+const SIZE = {
+  md: {
+    label: 'gap-3',
+    slot: 'size-8.75',
+    box: 'size-full rounded-control border border-field-border checked:border-primary checked:bg-primary',
+    tick: 'inset-1.5 stroke-3',
+    text: 'text-xl text-placeholder',
+  },
+  sm: {
+    label: 'gap-0',
+    slot: 'size-6 items-center justify-center',
+    box: 'size-3.5 rounded-xs border-2 border-ink checked:bg-ink',
+    tick: 'inset-1.25 stroke-4',
+    text: 'text-xs leading-4.5 text-ink',
+  },
+} as const;
+
 /** Square checkbox with a label to its right. */
-export function Checkbox({ id, checked, onChange, children }: CheckboxProps) {
+export function Checkbox({ id, checked, onChange, size = 'md', children }: CheckboxProps) {
+  const styles = SIZE[size];
   return (
-    <label htmlFor={id} className="flex cursor-pointer items-center gap-3">
-      <span className="relative flex size-8.75 shrink-0">
+    <label htmlFor={id} className={`flex cursor-pointer items-center ${styles.label}`}>
+      <span className={`relative flex shrink-0 ${styles.slot}`}>
         <input
           id={id}
           type="checkbox"
           checked={checked}
           onChange={(event) => onChange(event.target.checked)}
-          className="peer size-full cursor-pointer appearance-none rounded-control border border-field-border bg-white checked:border-primary checked:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className={`peer cursor-pointer appearance-none bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${styles.box}`}
         />
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-1.5 hidden fill-none stroke-white stroke-3 peer-checked:block"
+          className={`pointer-events-none absolute hidden fill-none stroke-white peer-checked:block ${styles.tick}`}
         >
           <path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
-      <span className="text-xl text-placeholder">{children}</span>
+      <span className={styles.text}>{children}</span>
     </label>
   );
 }

@@ -1,0 +1,42 @@
+import type { FirstAidId, InfoTopic } from '../routes';
+
+export type InfoTabKey = 'home' | InfoTopic;
+
+export interface InfoTab {
+  key: InfoTabKey;
+  label: string;
+  icon: string;
+  /** Icon size from the Figma tab components (Component 35-41). */
+  iconClass: string;
+}
+
+export interface WeatherUpdateSlide {
+  id: string;
+  label: string;
+  headline: string;
+  image: string;
+}
+
+export interface AwarenessFact {
+  id: string;
+  title: string;
+  fact: string;
+  image: string;
+}
+
+export interface FirstAidProcedure {
+  id: FirstAidId;
+  label: string;
+  icon: string;
+  iconClass: string;
+}
+
+export interface GoBagItem {
+  id: string;
+  label: string;
+}
+
+export interface InfoHotline {
+  id: string;
+  number: string;
+}

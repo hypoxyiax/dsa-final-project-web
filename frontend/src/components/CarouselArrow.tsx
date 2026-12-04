@@ -1,5 +1,5 @@
-import arrowLeft from '../../../assets/dashboard/arrow-left.svg';
-import arrowRight from '../../../assets/dashboard/arrow-right.svg';
+import arrowLeft from '../assets/dashboard/arrow-left.svg';
+import arrowRight from '../assets/dashboard/arrow-right.svg';
 
 interface CarouselArrowProps {
   direction: 'previous' | 'next';
