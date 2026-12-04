@@ -13,14 +13,14 @@ interface RequestReliefModalProps {
 export function RequestReliefModal({ onCancel, onSubmit }: RequestReliefModalProps) {
   return (
     <Modal onClose={onCancel} labelledBy="request-relief-title">
-      <div className="flex w-request flex-col rounded-popup bg-white px-9 pt-8 pb-6 font-display shadow-modal backdrop-blur-2xl">
-        <span className="ml-1 flex h-8.5 w-53 items-center justify-center rounded-chip bg-status-dispatched/27 text-base font-bold text-request-chip-ink">
+      <div className="flex w-request flex-col rounded-popup bg-white px-11 pt-9 pb-7 font-display shadow-modal backdrop-blur-2xl">
+        <span className="ml-1 flex h-10 w-62 items-center justify-center rounded-chip bg-status-dispatched/27 text-lg font-bold text-request-chip-ink">
           RESIDENT VERIFICATION
         </span>
-        <h2 id="request-relief-title" className="mt-2.75 text-center text-map-title font-bold text-black">
+        <h2 id="request-relief-title" className="mt-2.75 text-center text-4xl font-bold text-black">
           Request Relief Goods/ Queue Number
         </h2>
-        <p className="mt-1 text-center text-lg leading-snug text-balance text-request-muted">
+        <p className="mt-1.5 text-center text-xl leading-snug text-balance text-request-muted">
           Please fill out your details to request relief goods and receive queue number.
         </p>
 
@@ -35,7 +35,7 @@ export function RequestReliefModal({ onCancel, onSubmit }: RequestReliefModalPro
           tall
           className="mt-4"
         />
-        <span className="mt-5.5 ml-2 text-base text-black">
+        <span className="mt-5.5 ml-2 text-lg text-black">
           Upload Valid ID (Required)
           <RequiredMark />
         </span>
@@ -44,10 +44,10 @@ export function RequestReliefModal({ onCancel, onSubmit }: RequestReliefModalPro
         </div>
 
         <div className="mt-5 flex items-center justify-end gap-2 border-t border-panel-grey pt-4.5 pr-1.5">
-          <Button variant="plain" size="bare" onClick={onCancel} className="h-11 w-24 rounded-nav text-base font-bold text-black">
+          <Button variant="plain" size="bare" onClick={onCancel} className="h-13 w-28 rounded-nav text-lg font-bold text-black">
             Cancel
           </Button>
-          <Button variant="darken" size="bare" onClick={onSubmit} className="h-11 w-43 rounded-nav text-base font-bold">
+          <Button variant="darken" size="bare" onClick={onSubmit} className="h-13 w-50 rounded-nav text-lg font-bold">
             Submit Request
           </Button>
         </div>
