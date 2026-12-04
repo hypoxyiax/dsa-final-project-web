@@ -153,3 +153,21 @@ export interface TyphoonRecord {
   hazards?: string;
   description?: string;
 }
+
+export type TicketPriority = 'critical' | 'high' | 'medium' | 'low';
+export type TicketStatus = 'dispatched' | 'resolved';
+
+/** One card on Incident Report - Track Status. No detail screen (flow doc, screen 13). */
+export interface IncidentTicket {
+  id: string;
+  priority: TicketPriority;
+  category: string;
+  location: string;
+  status: TicketStatus;
+  summary: string;
+  responseUnit: string;
+  authoritiesNotified: string;
+  dispatchUpdate: string;
+  reportedAt: string;
+  reportedBy: string;
+}

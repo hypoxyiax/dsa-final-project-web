@@ -49,3 +49,17 @@ export const INCIDENT_PRIORITIES: readonly PriorityChoice[] = [
 ];
 
 export const SLA_LABEL = 'SLA: < 15 mins dispatch';
+
+/** Priority banner in the Submitted popup (Figma: Submitted Incident Report - Pop up variants). */
+export const SUBMITTED_BANNERS: Record<IncidentPriority, { text: string; icon: string }> = {
+  critical: { text: 'CRITICAL (PRIORITY 1) • Immediate Life-Safety Dispatch', icon: alertCriticalIcon },
+  high: { text: 'HIGH (PRIORITY 2) • Est. Dispatch < 15 mins', icon: alertHighIcon },
+  medium: { text: 'MEDIUM (PRIORITY 3) • Est. Dispatch < 45 mins', icon: alertMediumIcon },
+  low: { text: 'LOW (PRIORITY 4) • Scheduled Maintenance Queue', icon: alertLowIcon },
+};
+
+/** Static placeholders copied from Figma. Nothing is generated or stored. */
+export const SUBMITTED_PLACEHOLDERS = {
+  queueingNumber: 'ABC - 000 - 001',
+  referenceNumber: '2025-XX-XXXXX',
+} as const;

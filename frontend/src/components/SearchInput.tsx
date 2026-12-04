@@ -1,14 +1,14 @@
 import raisedSearchIcon from '../assets/hotlines/search.png';
 import insetSearchIcon from '../assets/records/search.svg';
 
-type SearchInputVariant = 'raised' | 'inset';
+type SearchInputVariant = 'raised' | 'compact' | 'inset';
 
 interface SearchInputProps {
   placeholder: string;
   /** Accessible name for the field. */
   label: string;
   onSearch: (query: string) => void;
-  /** raised: Hotlines search box. inset: Historical Records search well. */
+  /** raised: Hotlines search box. compact: Track Status search. inset: Historical Records search well. */
   variant?: SearchInputVariant;
 }
 
@@ -16,6 +16,12 @@ const VARIANTS: Record<SearchInputVariant, { box: string; icon: string; iconSrc:
   raised: {
     box: 'h-12.5 w-search gap-4 rounded-search bg-card px-4.75 shadow-raised',
     icon: 'size-6.75',
+    iconSrc: raisedSearchIcon,
+    input: 'text-search placeholder:text-placeholder',
+  },
+  compact: {
+    box: 'h-11.75 w-72 gap-3 rounded-search bg-card px-4.25 shadow-raised',
+    icon: 'size-5.25',
     iconSrc: raisedSearchIcon,
     input: 'text-search placeholder:text-placeholder',
   },

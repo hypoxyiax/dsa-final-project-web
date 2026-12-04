@@ -4,6 +4,7 @@ import { DashboardPage } from './features/dashboard/DashboardPage';
 import { EvacuationPage } from './features/evacuation/EvacuationPage';
 import { RecordsPage } from './features/records/RecordsPage';
 import { IncidentReportLayout } from './features/incident-report/IncidentReportLayout';
+import { PopupPreviewRoute } from './features/incident-report/PopupPreviewRoute';
 import { ReportStepRoute } from './features/incident-report/ReportStepRoute';
 import { TrackStatusPage } from './features/incident-report/TrackStatusPage';
 import { HotlinesPage } from './features/hotlines/HotlinesPage';
@@ -26,6 +27,8 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <Navigate to="1" replace /> },
           { path: 'track-status', element: <TrackStatusPage /> },
+          // TODO(preview): temporary route to check each Submitted popup variant.
+          { path: 'popup-preview/:priority', element: <PopupPreviewRoute /> },
           { path: ':step', element: <ReportStepRoute /> },
         ],
       },

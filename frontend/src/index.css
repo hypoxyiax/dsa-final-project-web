@@ -52,6 +52,28 @@
   --color-step-muted: #877d7d;
   --color-field-border: #b7b5b5;
   --color-warning: #ffa600;
+  /* Submitted popup */
+  --color-check: #109a7c;
+  --color-popup-muted: #777777;
+  --color-banner-critical: #ffcfcf;
+  --color-banner-critical-line: #ff0000;
+  --color-banner-critical-ink: #f70000;
+  --color-banner-high: #ffd3b1;
+  --color-banner-high-ink: #d87e00;
+  --color-banner-medium: #b9e4ff;
+  --color-banner-medium-line: #012db1;
+  --color-banner-medium-ink: #0b0083;
+  --color-banner-low: #d8ffc4;
+  --color-banner-low-line: #0ecd00;
+  --color-banner-low-ink: #004c0e;
+  /* Track Status */
+  --color-ticket-ink: #424344;
+  --color-ticket-rule: #d4d1d1;
+  --color-chip-border: #e9e7e7;
+  --color-status-dispatched: #abd2ff;
+  --color-status-dispatched-ink: #0f579e;
+  --color-status-resolved: #bcffba;
+  --color-status-resolved-ink: #025302;
 
   /* Fonts */
   --font-sans: "Inter", system-ui, sans-serif;
@@ -71,6 +93,8 @@
   --radius-panel: 14px;
   --radius-sheet: 25px;
   --radius-feature: 32px;
+  --radius-popup: 29px;
+  --radius-box: 22px;
 
   /* Shadows */
   --shadow-card: 0 2px 4px 1px rgb(0 0 0 / 0.25);
@@ -131,6 +155,10 @@
   --spacing-report: 1080px;
   --spacing-report-card-h: 681px;
   --spacing-report-field: 462px;
+  --spacing-popup: 594px;
+  --spacing-popup-h: 528px;
+  --spacing-ticket: 1129px;
+  --spacing-ticket-h: 330px;
 
   /* Type sizes used by the sidebar brand and nav labels */
   --text-nav: 20px;
@@ -151,6 +179,9 @@
   --text-button: 19px;
   --text-step-title: 30px;
   --text-step-title--line-height: normal;
+  --text-reference: 22px;
+  --text-ticket-id: 40px;
+  --text-ticket-id--line-height: normal;
   --text-display: 40px;
   --text-ticket: 53px;
   --text-map-title: 32px;
