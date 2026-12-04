@@ -31,14 +31,6 @@ export function AddBundleModal({ onClose }: AddBundleModalProps) {
     <Modal onClose={onClose} labelledBy={TITLE_ID} tinted>
       <div className="relative flex h-197.5 w-302.5 rounded-form bg-white pt-10 pr-9 pb-13.25 pl-8.75">
         <ExitTab onExit={onClose} className="absolute top-16 left-full" />
-        <button
-          type="button"
-          aria-label="Close"
-          onClick={onClose}
-          className="absolute top-5.5 right-7 cursor-pointer text-headline leading-none text-catalog-ink hover:text-navy"
-        >
-          ×
-        </button>
 
         <section className="flex w-160 flex-col">
           <p className="text-base leading-tight font-bold text-legend-ink/57">BUNDLE RECORDS</p>
