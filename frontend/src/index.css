@@ -88,6 +88,21 @@
   --color-yes: #05af1e;
   --color-notified: #cbe1c6;
   --color-hint: #fbffca;
+  /* Admin dashboard (Desktop - Admin) */
+  --color-stock-food: #164a70;
+  --color-stock-medical: #b4532a;
+  --color-stock-rescue: #4e82a4;
+  --color-stock-other: #8b83c9;
+  --color-legend-ink: #1b1717;
+  --color-activity-border: rgb(16 26 46 / 0.1);
+  --color-alert-bg: rgb(253 221 162 / 0.52);
+  --color-alert-icon-bg: #f3ce97;
+  --color-alert-title: #b6630b;
+  --color-alert-body: #ae8073;
+  --color-outflow-bg: rgb(255 243 222 / 0.53);
+  --color-outflow-ink: #b26a1d;
+  --color-inflow-bg: #e8f6ef;
+  --color-inflow-ink: #62914e;
 
   /* Fonts */
   --font-sans: "Inter", system-ui, sans-serif;

@@ -1,0 +1,114 @@
+import totalItemsIllustration from '../../assets/admin/dashboard/total-items.svg';
+import readyBundlesIllustration from '../../assets/admin/dashboard/ready-bundles.svg';
+import lowStockIllustration from '../../assets/admin/dashboard/low-stock.svg';
+import deployedIllustration from '../../assets/admin/dashboard/deployed.svg';
+import foodPackIcon from '../../assets/admin/dashboard/food-pack.svg';
+import firstAidKitIcon from '../../assets/admin/dashboard/first-aid-kit.svg';
+
+/** Mock data for the Admin Dashboard (Figma Desktop - Admin, 895:17480). */
+
+export interface InventoryStat {
+  key: 'total' | 'ready' | 'low-stock' | 'deployed';
+  label: string;
+  value: number;
+  illustration: string;
+}
+
+export const INVENTORY_STATS: readonly InventoryStat[] = [
+  { key: 'total', label: 'Total Items', value: 5789, illustration: totalItemsIllustration },
+  { key: 'ready', label: 'Ready Bundles', value: 5789, illustration: readyBundlesIllustration },
+  { key: 'low-stock', label: 'Low Stock Alert', value: 5789, illustration: lowStockIllustration },
+  { key: 'deployed', label: 'Deployed', value: 5789, illustration: deployedIllustration },
+];
+
+export type IncidentType = 'crime' | 'fire' | 'flooding';
+
+export interface IncidentReportSummary {
+  id: string;
+  type: IncidentType;
+  reporter: string;
+  location: string;
+  preview: string;
+  timeAgo: string;
+}
+
+/** Incident cards as shown in the design, text kept verbatim. */
+export const RECENT_INCIDENTS: readonly IncidentReportSummary[] = [
+  {
+    id: 'inc-1',
+    type: 'crime',
+    reporter: 'Maria Santos',
+    location: 'Em’s Barrio, Legazpi City',
+    preview: 'ninakaw wallet ko. papatayin ako ni mam...',
+    timeAgo: '1 min ago',
+  },
+  {
+    id: 'inc-2',
+    type: 'fire',
+    reporter: 'Santos Maria',
+    location: 'Brgy. 1, Bacacay',
+    preview: 'psumlorem ipsumlorem ipsumlorem ipsum.....',
+    timeAgo: '1 hour ago',
+  },
+  {
+    id: 'inc-3',
+    type: 'flooding',
+    reporter: 'Maria Santos Santos',
+    location: 'Em’s Barrio, Legazpi City',
+    preview: 'ADGHAJHGFGGHHJHGHFHJJHGHipsumlorem...',
+    timeAgo: '8 hour ago',
+  },
+];
+
+export type StockCategoryKey = 'food' | 'medical' | 'rescue' | 'other';
+
+export interface StockCategory {
+  key: StockCategoryKey;
+  label: string;
+  /** Share of the bar, from the segment widths in the design (269 / 87 / 209 / 118 px). */
+  share: number;
+}
+
+export const STOCK_CATEGORIES: readonly StockCategory[] = [
+  { key: 'food', label: 'Food & Water', share: 269 },
+  { key: 'medical', label: 'Medical', share: 87 },
+  { key: 'rescue', label: 'Rescue Gear', share: 209 },
+  { key: 'other', label: 'Others', share: 118 },
+];
+
+export const LOW_STOCK_ALERT = {
+  title: '10 items are running low',
+  detail: 'Family Food Pack and Water supplies require immediate restocking.',
+} as const;
+
+export interface StockActivity {
+  id: string;
+  item: string;
+  time: string;
+  detail: string;
+  change: string;
+  /** "out" is a dispatch (amber), "in" is a delivery received (green). */
+  direction: 'out' | 'in';
+  icon: string;
+}
+
+export const LIVE_ACTIVITY: readonly StockActivity[] = [
+  {
+    id: 'act-1',
+    item: 'Family Food Pack',
+    time: 'Today, 10:40 AM',
+    detail: 'Dispatched to Brgy. Rawis',
+    change: '-50 boxes',
+    direction: 'out',
+    icon: foodPackIcon,
+  },
+  {
+    id: 'act-2',
+    item: 'Trauma First Aid Kits',
+    time: 'Today, 10:40 AM',
+    detail: 'Received from DOH Region V',
+    change: '+12 Kits',
+    direction: 'in',
+    icon: firstAidKitIcon,
+  },
+];

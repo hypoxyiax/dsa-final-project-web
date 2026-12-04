@@ -400,5 +400,18 @@ icons expand the sidebar; expanded items navigate.
 Screens not yet built show a placeholder.
 
 A1. ADMIN DASHBOARD  (/admin/dashboard)
-Admin entry screen. Differences from the public Main Dashboard are listed
-here once the frame is built (Phase 3).
+Figma: Admin Dashboard - During Typhoon (895:17480). Admin entry screen.
+Navigation: A.
+Same as public Main Dashboard: demographic cards row, weather/news carousel
+(arrows [STATE ONLY]).
+Different from public Main Dashboard:
+- No Emergency Hotlines, Incidents counts, Barangay Map or Nearest Evacuation.
+- Inventory stat cards: Total Items, Ready Bundles, Low Stock Alert, Deployed.
+  No connected destination.
+- Incidents panel with detailed cards (type chip, reporter, location,
+  preview, time). Cards: no connected detail screen.
+- Stock Distribution panel: Stock Levels by Category bar and legend;
+  Live Activity low-stock alert and activity rows. No connected destination.
+Buttons:
+- Demographic cards -> admin Demographics view (A2, built next).
+- Weather card -> admin weather panel (A3, built next).
