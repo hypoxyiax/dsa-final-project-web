@@ -20,7 +20,7 @@ const VARIANTS: Record<SearchInputVariant, { box: string; icon: string; iconSrc:
     input: 'text-search placeholder:text-placeholder',
   },
   inset: {
-    box: 'h-13 w-records-search gap-2.75 rounded-pill bg-surface px-4.25 shadow-inset-field',
+    box: 'h-13 w-records-search grow gap-2.75 rounded-pill bg-surface px-4.25 shadow-inset-field',
     icon: 'h-6.25 w-6',
     iconSrc: insetSearchIcon,
     input: 'text-xl placeholder:text-black/45',

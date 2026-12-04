@@ -15,10 +15,10 @@ export function RecordsPage() {
   };
 
   return (
-    <div className="flex justify-center gap-4.5 pt-17.25 pb-17">
+    <div className="flex gap-4.5 pt-17.25 pr-22.25 pb-17 pl-25.5">
       <section
         aria-label="Typhoon records"
-        className="flex h-records-h w-records-list shrink-0 flex-col rounded-sheet bg-card px-8.25 pt-8.25 shadow-raised"
+        className="flex h-records-h shrink-0 grow-650 basis-records-list flex-col rounded-sheet bg-card px-8.25 pt-8.25 shadow-raised"
       >
         <div className="flex gap-2">
           <SearchInput variant="inset" placeholder="Search by typhoon name..." label="Search by typhoon name" onSearch={handleSearch} />
