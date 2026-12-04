@@ -5,7 +5,8 @@ SCENARIO
 The first screen presented to the user is Main Dashboard.
 Main Dashboard - After Typhoon is an alternative, event-dependent entry
 screen, not a screen that must follow the normal dashboard.
-This document describes the Desktop page only, not Desktop - Admin or Mobile.
+Sections 1-38 describe the Desktop page. The ADMIN VIEW section at the end
+describes the Desktop - Admin page. Mobile is not covered.
 
 HOW TO READ THIS DOCUMENT
 -> means a screen destination.
@@ -376,3 +377,20 @@ Reporting completion is blocked by the 03.1 / 03.2 loop.
 The after-typhoon dashboard is an intentional alternative scenario.
 No prototype connections or starting-point settings were changed in
 preparing this document.
+
+
+ADMIN VIEW — DESKTOP - ADMIN PAGE
+============================================================
+Built under /admin with AdminLayout + AdminSidebar, separate from the
+public screens above. Static UI only: no backend, no form logic.
+Controls without a destination are [UNCONNECTED] and keep a
+// TODO(unconnected) handler. Screens are added here as frames are built.
+
+ADMIN GLOBAL NAVIGATION (A)
+Shown on every admin screen, collapsed to icons by default and expanded on
+hover, like the public sidebar. Items and their /admin routes are filled in
+from the admin sidebar frames (Phase 2).
+
+A1. ADMIN DASHBOARD  (/admin/dashboard)
+Admin entry screen. Differences from the public Main Dashboard are listed
+here once the frame is built (Phase 3).

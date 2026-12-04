@@ -16,8 +16,9 @@ You are building a front-end web app from a Figma design using the Figma MCP.
 - React Compiler is NOT enabled.
 
 ## Source of truth
-- Design: Figma file http://figma.com/design/AFUvlkbWvFI86bdetK2y6h/UI-%7C-DSA?node-id=413-354&m=dev. Use the Desktop page ONLY.
-  Ignore "Desktop - Admin" and "Mobile".
+- Design: Figma file http://figma.com/design/AFUvlkbWvFI86bdetK2y6h/UI-%7C-DSA?node-id=413-354&m=dev. Use the "Desktop" and
+  "Desktop - Admin" pages. Build "Desktop - Admin" frames under /admin
+  (see "Admin view" below). Ignore "Mobile".
 - Flow: docs/user-flow.md
 
 ## Tailwind rules
@@ -58,9 +59,29 @@ You are building a front-end web app from a Figma design using the Figma MCP.
 - The global sidebar is built once in a shared layout, collapsed to icons by
   default and expandable.
 
+## Admin view
+- Admin and public live in the same app but stay separate.
+  * Routes: public routes stay as they are. Every admin route starts with /admin.
+  * Layouts: public screens use AppLayout + Sidebar. Admin screens use
+    AdminLayout + AdminSidebar (same collapse/hover behavior and
+    fit-to-window scaling as the public layout).
+  * Code: public screens in src/features/<screen>; admin screens in
+    src/features/admin/<screen>.
+  * Mock data: public in src/data; admin in src/data/admin.
+- Reuse shared components in src/components (Card, Modal, Button,
+  SearchInput, ...) before making new ones. Never copy a public screen into
+  admin; import shared widgets instead. A widget needed by both sides moves
+  to src/components.
+- Do not change any public screen without approval.
+- Admin is static: UI, layout and navigation only. No backend, no API calls,
+  no form logic or validation. Buttons, filters and search are UI only and
+  marked `// TODO(unconnected)`.
+- Build one admin frame at a time: fetch its design context and screenshot,
+  list reused and new components, and wait for approval before building.
+
 ## Code standards
 - Feature folders: dashboard, evacuation, records, incident-report,
-  hotlines, info-center, queue
+  hotlines, info-center, queue, admin/<screen>
 - Shared UI in src/components (Sidebar, Card, Tabs, Modal, HotlineCard, SearchInput...)
 - Typed props, no `any`, mock data in src/data
 - Keep components small and readable; one component per file.
