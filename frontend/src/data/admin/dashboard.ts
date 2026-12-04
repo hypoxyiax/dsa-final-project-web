@@ -30,6 +30,10 @@ export interface IncidentReportSummary {
   location: string;
   preview: string;
   timeAgo: string;
+  /** Shown when the card is expanded. */
+  contact: string;
+  /** "Details From Reporter", shown when the card is expanded. */
+  details: string;
 }
 
 /** Incident cards as shown in the design, text kept verbatim. */
@@ -41,6 +45,8 @@ export const RECENT_INCIDENTS: readonly IncidentReportSummary[] = [
     location: 'Em’s Barrio, Legazpi City',
     preview: 'ninakaw wallet ko. papatayin ako ni mam...',
     timeAgo: '1 min ago',
+    contact: '0909-090-0909',
+    details: 'ninakaw wallet ko. papatayin ako ni mama. may dalawang naka motor. lorem ipsum lorem ipsum\nlorem ipsum lorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem',
   },
   {
     id: 'inc-2',
@@ -49,6 +55,8 @@ export const RECENT_INCIDENTS: readonly IncidentReportSummary[] = [
     location: 'Brgy. 1, Bacacay',
     preview: 'psumlorem ipsumlorem ipsumlorem ipsum.....',
     timeAgo: '1 hour ago',
+    contact: '0909-090-0909',
+    details: 'psumlorem ipsumlorem ipsumlorem ipsum......lorem ipsum lorem ipsum\nlorem ipsum lorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem',
   },
   {
     id: 'inc-3',
@@ -57,6 +65,8 @@ export const RECENT_INCIDENTS: readonly IncidentReportSummary[] = [
     location: 'Em’s Barrio, Legazpi City',
     preview: 'ADGHAJHGFGGHHJHGHFHJJHGHipsumlorem...',
     timeAgo: '8 hour ago',
+    contact: '0909-090-0909',
+    details: 'ADGHAJHGFGGHHJHGHFHJJHGHipsumlorem... ipsum lorem ipsum\nlorem ipsum lorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem ipsumlorem',
   },
 ];
 

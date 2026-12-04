@@ -408,7 +408,9 @@ Different from public Main Dashboard:
 - Inventory stat cards: Total Items, Ready Bundles, Low Stock Alert, Deployed.
   No connected destination.
 - Incidents panel with detailed cards (type chip, reporter, location,
-  preview, time). Cards: no connected detail screen.
+  preview, time), Figma component 895:6795. Hover expands a card (contact
+  and Details From Reporter) and shrinks the others to colored bars; click
+  pins it open, click again closes it [STATE ONLY].
 - Stock Distribution panel: Stock Levels by Category bar and legend;
   Live Activity low-stock alert and activity rows. No connected destination.
 Buttons:
