@@ -8,8 +8,8 @@ export function IncidentsPanel() {
   };
 
   return (
-    <Card title="Incidents" className="h-panel" bodyClassName="flex flex-col px-5 pt-3">
-      <ul className="flex flex-col gap-1.25">
+    <Card title="Incidents" className="h-panel" bodyClassName="flex flex-col px-6 pt-4">
+      <ul className="flex flex-col gap-2">
         {INCIDENTS.map((incident) => (
           <li key={incident.id}>
             <Tile className="h-tile justify-between rounded-tile pr-5 pl-4 text-incident font-bold">
@@ -22,7 +22,7 @@ export function IncidentsPanel() {
       <button
         type="button"
         onClick={handleSubmitReport}
-        className="mt-3 flex h-13.75 cursor-pointer items-center justify-center rounded-tile border border-black/4 bg-navy text-lg font-bold text-white shadow-inset hover:brightness-125"
+        className="mt-4 flex h-13.75 cursor-pointer items-center justify-center rounded-tile border border-black/4 bg-navy text-lg font-bold text-white shadow-inset hover:brightness-125"
       >
         Submit an Incident Report
       </button>
