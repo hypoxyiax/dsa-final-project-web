@@ -5,25 +5,34 @@ const TONE = {
   in: { bg: 'bg-inflow-bg', ink: 'text-inflow-ink' },
 } as const;
 
+const SIZE = {
+  /** Live Activity grid on the Inventory overview. */
+  overview: { card: 'h-27.75 pl-7.25', meta: 'text-2xs', item: 'text-base', pill: 'top-5.5 h-7.75 text-base' },
+  /** Inventory Logs tab. */
+  log: { card: 'h-29 pl-8.5', meta: 'text-caption', item: 'text-button', pill: 'top-6.25 h-7.25 text-sm' },
+} as const;
+
 interface ActivityCardProps {
   activity: StockActivity;
+  size?: keyof typeof SIZE;
 }
 
 /** Recent stock movement card on the Inventory overview: time, item, detail and the change pill. */
-export function ActivityCard({ activity }: ActivityCardProps) {
+export function ActivityCard({ activity, size = 'overview' }: ActivityCardProps) {
   const tone = TONE[activity.direction];
+  const look = SIZE[size];
   return (
-    <article className="relative flex h-27.75 items-center gap-3 rounded-request border-[0.5px] border-black/22 bg-white pl-7.25 shadow-control">
+    <article className={`relative flex items-center gap-3 rounded-request border-[0.5px] border-black/22 bg-white shadow-control ${look.card}`}>
       <span className={`flex size-14.25 shrink-0 items-center justify-center rounded-control ${tone.bg}`}>
         <img src={activity.icon} alt="" className="h-9 w-10" />
       </span>
       <div className="flex min-w-0 flex-col gap-0.5">
-        <p className="text-2xs leading-tight font-semibold text-legend-ink/56">{activity.time}</p>
-        <p className="text-base leading-tight font-semibold text-legend-ink/86">{activity.item}</p>
-        <p className="text-2xs leading-tight font-semibold text-legend-ink/56">{activity.detail}</p>
+        <p className={`${look.meta} leading-tight font-semibold text-legend-ink/56`}>{activity.time}</p>
+        <p className={`${look.item} leading-tight font-semibold text-legend-ink/86`}>{activity.item}</p>
+        <p className={`${look.meta} leading-tight font-semibold text-legend-ink/56`}>{activity.detail}</p>
       </div>
       <span
-        className={`absolute top-5.5 right-3.5 flex h-7.75 items-center rounded-aid px-3 text-base font-extrabold ${tone.bg} ${tone.ink}`}
+        className={`absolute right-3.5 flex items-center rounded-aid px-3 font-extrabold ${look.pill} ${tone.bg} ${tone.ink}`}
       >
         {activity.change}
       </span>

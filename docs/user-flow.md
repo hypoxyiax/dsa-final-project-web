@@ -443,7 +443,6 @@ Figma: 895:17680. Navigation: A + T; Dashboard tab [CURRENT].
   no connected destination.
 - Stock Distribution "..." menu [UNCONNECTED].
 - Live Activity alert and activity cards: no connected destination.
-Bundles and Log show placeholders until their frames are built.
 
 A5. INVENTORY - ITEMS  (/admin/inventory/items[?category=...])
 Figma: 895:17836 (All), 895:17983 (Food & Water),
@@ -456,3 +455,13 @@ Navigation: A + T; Items [CURRENT].
 - Search items [UNCONNECTED].
 - Filter & Sort / Export CSV / Add [UNCONNECTED].
 - Edit Details on each row [UNCONNECTED].
+
+A6. INVENTORY - BUNDLES  (/admin/inventory/bundles)
+Figma: 895:18429. Navigation: A + T; Bundles [CURRENT].
+- Ready Bundles summary card; Add [UNCONNECTED].
+- Bundle cards (Family Relief, Emergency Medical, Evacuation Center) with
+  Ready / Low Stock pills: no connected destination.
+
+A7. INVENTORY - LOG  (/admin/inventory/log)
+Figma: 895:18364. Navigation: A + T; Log [CURRENT].
+- Low-stock alert and stock movement cards: no connected destination.

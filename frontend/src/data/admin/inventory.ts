@@ -6,6 +6,8 @@ import dashboardIcon from '../../assets/admin/inventory/tab-dashboard.svg';
 import itemsIcon from '../../assets/admin/inventory/tab-items.svg';
 import bundlesIcon from '../../assets/admin/inventory/tab-bundles.svg';
 import logIcon from '../../assets/admin/inventory/tab-log.svg';
+import foodPackIcon from '../../assets/admin/dashboard/food-pack.svg';
+import firstAidKitIcon from '../../assets/admin/dashboard/first-aid-kit.svg';
 import { ADMIN_ROUTES } from '../../routes';
 import type { StockActivity, StockCategory, StockCategoryKey } from './dashboard';
 import { LIVE_ACTIVITY, LOW_STOCK_ALERT } from './dashboard';
@@ -142,3 +144,49 @@ export const INVENTORY_ITEMS: readonly InventoryItem[] = [
 ];
 
 export const ITEMS_UPDATED_LABEL = 'Updated 5 mins ago';
+
+/* ---------- Bundles tab (Figma 895:18429) ---------- */
+
+export type BundleStatus = 'ready' | 'low-stock';
+
+export interface ReliefBundle {
+  id: string;
+  name: string;
+  count: number;
+  contents: string;
+  status: BundleStatus;
+}
+
+/** Shown as designed; the design's total does not equal the sum of the cards. */
+export const READY_BUNDLES_TOTAL = 100;
+
+export const BUNDLES: readonly ReliefBundle[] = [
+  { id: 'family-relief', name: 'Family Relief Bundle', count: 240, contents: 'Food, water, hygiene supplies', status: 'ready' },
+  { id: 'emergency-medical', name: 'Emergency Medical Bundle', count: 96, contents: 'First aid and trauma supplies', status: 'low-stock' },
+  { id: 'evacuation-center', name: 'Evacuation Center Bundle', count: 44, contents: 'Shelter and sanitation supplies', status: 'ready' },
+];
+
+/* ---------- Log tab (Figma 895:18364) ---------- */
+
+export const INVENTORY_LOG: readonly StockActivity[] = [
+  LIVE_ACTIVITY[0],
+  LIVE_ACTIVITY[1],
+  {
+    id: 'log-3',
+    item: 'Drinking Water',
+    time: 'Yesterday, 4:04 PM',
+    detail: 'Prepositioned at Albay Astrodomoe',
+    change: '-120 bottles',
+    direction: 'out',
+    icon: foodPackIcon,
+  },
+  {
+    id: 'log-4',
+    item: 'Rescue Rope, 30m',
+    time: 'Today, 10:40 AM',
+    detail: 'Procurement delivery received',
+    change: '+20 pcs',
+    direction: 'in',
+    icon: firstAidKitIcon,
+  },
+];

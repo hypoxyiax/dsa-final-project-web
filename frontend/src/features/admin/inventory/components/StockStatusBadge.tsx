@@ -9,15 +9,17 @@ const STATUS: Record<ItemStatus, { label: string; bg: string; ink: string; dot: 
 
 interface StockStatusBadgeProps {
   status: ItemStatus;
+  /** Overrides the default label, e.g. "Ready" on bundle cards. */
+  label?: string;
 }
 
 /** Pill showing an item's stock status with a colored dot. */
-export function StockStatusBadge({ status }: StockStatusBadgeProps) {
+export function StockStatusBadge({ status, label }: StockStatusBadgeProps) {
   const look = STATUS[status];
   return (
     <span className={`inline-flex h-8.75 items-center gap-1.5 rounded-info px-2.5 text-label font-bold ${look.bg} ${look.ink}`}>
       <span className={`h-2.5 w-2 rounded-full ${look.dot}`} />
-      {look.label}
+      {label ?? look.label}
     </span>
   );
 }

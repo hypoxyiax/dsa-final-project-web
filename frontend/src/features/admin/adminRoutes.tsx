@@ -5,7 +5,9 @@ import { ADMIN_ROUTES } from '../../routes';
 import { AdminDashboardPage } from './dashboard/AdminDashboardPage';
 import { InventoryLayout } from './inventory/InventoryLayout';
 import { InventoryDashboardPage } from './inventory/InventoryDashboardPage';
+import { InventoryBundlesPage } from './inventory/InventoryBundlesPage';
 import { InventoryItemsPage } from './inventory/InventoryItemsPage';
+import { InventoryLogPage } from './inventory/InventoryLogPage';
 
 /** Every admin screen, under /admin with the admin layout. Placeholders are replaced frame by frame. */
 export const adminRoutes: RouteObject = {
@@ -38,11 +40,8 @@ export const adminRoutes: RouteObject = {
         { index: true, element: <Navigate to={ADMIN_ROUTES.inventoryDashboard} replace /> },
         { path: ADMIN_ROUTES.inventoryDashboard, element: <InventoryDashboardPage /> },
         { path: ADMIN_ROUTES.inventoryItems, element: <InventoryItemsPage /> },
-        {
-          path: ADMIN_ROUTES.inventoryBundles,
-          element: <PagePlaceholder title="Bundles" figmaFrame="Desktop - Admin / Inventory - Bundles" />,
-        },
-        { path: ADMIN_ROUTES.inventoryLog, element: <PagePlaceholder title="Log" figmaFrame="Desktop - Admin / Inventory - Log" /> },
+        { path: ADMIN_ROUTES.inventoryBundles, element: <InventoryBundlesPage /> },
+        { path: ADMIN_ROUTES.inventoryLog, element: <InventoryLogPage /> },
         { path: '*', element: <Navigate to={ADMIN_ROUTES.inventoryDashboard} replace /> },
       ],
     },

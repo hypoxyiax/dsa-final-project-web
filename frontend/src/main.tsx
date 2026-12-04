@@ -17,6 +17,8 @@ import '@fontsource/instrument-serif/400.css';
 import '@fontsource/work-sans/600.css';
 import '@fontsource/work-sans/700.css';
 import '@fontsource/kedebideri/400.css';
+import '@fontsource/kedebideri/600.css';
+import '@fontsource/kedebideri/700.css';
 import './index.css';
 import { App } from './App';
 

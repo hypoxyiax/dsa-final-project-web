@@ -17,6 +17,14 @@ const SIZE = {
     title: 'text-lg',
     detail: 'text-sm',
   },
+  /** Full-width banner on the Inventory Logs tab (Kedebideri type). */
+  log: {
+    box: 'h-20.75 gap-3.75 border-black/22 pl-5 font-tab shadow-control',
+    icon: 'size-13.25',
+    glyph: 'h-9 w-1.75',
+    title: 'text-reference',
+    detail: 'text-base',
+  },
 } as const;
 
 interface LowStockAlertProps {
