@@ -413,5 +413,20 @@ Different from public Main Dashboard:
 - Stock Distribution panel: Stock Levels by Category bar and legend;
   Live Activity low-stock alert and activity rows. No connected destination.
 Buttons:
-- Demographic cards -> admin Demographics view (A2, built next).
-- Weather card -> admin weather panel (A3, built next).
+- Demographic cards -> A2 Admin Demographics, on the clicked card's tab.
+- Weather card -> A3 Admin weather panel.
+- Weather arrows -> weather/news slides [STATE ONLY].
+
+A1b. ADMIN DASHBOARD - AFTER TYPHOON  (/admin/dashboard/typhoon)
+Figma: 895:21713. Same as A1 with the public Now Serving banner in place of
+the weather card, like public /dashboard/typhoon.
+- Demographic cards -> A2 under /admin/dashboard/typhoon/demographics.
+- Now Serving arrow [UNCONNECTED] until an admin Queue frame exists.
+
+A2. ADMIN DEMOGRAPHICS  (/admin/dashboard/demographics?view=...)
+Figma: 983:9238. Same panel as public screen 2, over the admin dashboard.
+- Tabs -> local tab state. Exit -> the admin dashboard it opened from.
+
+A3. ADMIN WEATHER PANEL  (/admin/dashboard/during-typhoon)
+Figma: 895:21963. Same panel as public screen 3, over the admin dashboard.
+- Exit -> /admin/dashboard. Other controls as public screen 3.

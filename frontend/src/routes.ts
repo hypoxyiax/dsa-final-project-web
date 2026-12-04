@@ -38,6 +38,9 @@ export const firstAidPath = (id: FirstAidId) => `${ROUTES.infoCenter}/first-aid/
 export const ADMIN_ROUTES = {
   root: '/admin',
   dashboard: '/admin/dashboard',
+  /** Admin Dashboard - After Typhoon. */
+  dashboardTyphoon: '/admin/dashboard/typhoon',
+  dashboardDuringTyphoon: '/admin/dashboard/during-typhoon',
   evacuation: '/admin/evacuation-plans',
   records: '/admin/historical-records',
   incidentReport: '/admin/incident-report',
