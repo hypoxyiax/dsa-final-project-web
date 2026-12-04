@@ -9,7 +9,7 @@ import { ROUTES } from '../../../routes';
 import { reportStepPath } from '../steps';
 import type { IncidentPriority } from '../types';
 import { PriorityBanner } from './PriorityBanner';
-import { ReferenceNumberBox } from './ReferenceNumberBox';
+import { ReferenceNumberBox } from '../../../components/ReferenceNumberBox';
 import { useWithBase } from '../../../lib/routeBase';
 
 interface SubmittedReportModalProps {

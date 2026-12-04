@@ -43,6 +43,8 @@ export const ADMIN_ROUTES = {
   dashboardDuringTyphoon: '/admin/dashboard/during-typhoon',
   evacuation: '/admin/evacuation-plans',
   records: '/admin/historical-records',
+  /** Reached from the after-typhoon dashboard's Now Serving arrow. */
+  queue: '/admin/queue',
   incidentReport: '/admin/incident-report',
   infoCenter: '/admin/information-center',
   /** Reached from the Information Center's See More Hotlines. */

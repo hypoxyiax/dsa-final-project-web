@@ -349,25 +349,25 @@ not represented by a connected transition in the inspected Desktop flow.
 
 36. QUEUE
 Navigation: G.
-- Request Relief Goods -> Request Pop up, as an overlay.
-- Reference-number / Neutral rows -> expand/collapse details [STATE ONLY].
+- Request Relief Goods -> Request Pop up, as an overlay (button darkens on hover).
+- Reference-number / Neutral rows -> expand/collapse details [STATE ONLY]:
+  Schedule, Site and Queue No. (Figma 895:4947). Each row toggles on its own.
 - Search for Reference No. [UNCONNECTED].
 - Sponsor left/right arrows [UNCONNECTED].
 
-37. REQUEST POP UP
+37. REQUEST POP UP  (Figma 352:187 / 895:4998)
 Navigation: none inside the popup; Queue remains underneath.
-- Submit Request -> after hover-state change, swaps overlay to
-  Submitted Pop up (relief request). Default click has no action.
-- Cancel [UNCONNECTED].
+- Submit Request -> swaps the overlay to Submitted Pop up (relief request).
+  Turns navy on hover (Figma 895:5049).
+- Cancel / Esc -> closes the overlay and reveals Queue.
 - Click to upload Valid ID [UNCONNECTED].
 - Full Name / Contact Number / Household Size / optional request fields:
-  appearance/focus states only; no new screen.
+  display-only boxes that show the blue focus border; no typing.
 
-38. SUBMITTED POP UP — RELIEF REQUEST
+38. SUBMITTED POP UP — RELIEF REQUEST  (Figma 352:221 / 895:5031)
 Navigation: none inside the popup.
 - Copy Reference [UNCONNECTED].
-- Done -> after hover-state change, closes overlay and reveals Queue.
-  Default click has no action.
+- Done / Esc -> closes the overlay and reveals Queue. Turns navy on hover.
 
 SUMMARY
 Normal entry: Main Dashboard.
@@ -422,7 +422,8 @@ A1b. ADMIN DASHBOARD - AFTER TYPHOON  (/admin/dashboard/typhoon)
 Figma: 895:21713. Same as A1 with the public Now Serving banner in place of
 the weather card, like public /dashboard/typhoon.
 - Demographic cards -> A2 under /admin/dashboard/typhoon/demographics.
-- Now Serving arrow [UNCONNECTED] until an admin Queue frame exists.
+- Now Serving arrow -> /admin/queue: the public Queue screen (36-38) shown
+  in the admin layout, like the A8 shared screens.
 
 A2. ADMIN DEMOGRAPHICS  (/admin/dashboard/demographics?view=...)
 Figma: 983:9238. Same panel as public screen 2, over the admin dashboard.

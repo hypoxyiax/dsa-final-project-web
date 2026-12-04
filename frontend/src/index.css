@@ -57,6 +57,14 @@
   --color-stepper-border: #ccd6e0;
   --color-hint-ink: #4d5c6e;
   --color-warning: #ffa600;
+  /* Request Relief Goods popup */
+  --color-request-border: #bebebe;
+  --color-request-placeholder: #908e8e;
+  --color-request-muted: #848484;
+  --color-request-hint: #9c9c9c;
+  --color-request-chip-ink: #1458a6;
+  --color-dropzone: #f6f6f6;
+  --color-success-deep: #066752;
   /* Submitted popup */
   --color-check: #109a7c;
   --color-popup-muted: #777777;
@@ -154,6 +162,7 @@
   --radius-queue: 58px;
   --radius-request: 13px;
   --radius-field: 12px;
+  --radius-chip: 6px;
   --radius-form: 54px;
 
   /* Shadows */
@@ -221,6 +230,10 @@
   --spacing-report-field: 462px;
   --spacing-popup: 594px;
   --spacing-popup-h: 528px;
+  --spacing-request: 569px;
+  --spacing-request-h: 714px;
+  --spacing-request-done: 517px;
+  --spacing-request-done-h: 469px;
   --spacing-ticket: 1129px;
   --spacing-ticket-h: 330px;
   --spacing-info-tabs: 95px;
@@ -287,6 +300,7 @@
   --text-ticket: 53px;
   --text-now-serving: 55px;
   --text-request: 27px;
+  --text-request-title: 29px;
   --text-map-title: 32px;
   --text-map-title--line-height: 1;
   --text-condition: 38px;
