@@ -1,0 +1,25 @@
+import { createBrowserRouter } from 'react-router';
+import { AppLayout } from './layouts/AppLayout';
+import { DashboardPage } from './features/dashboard/DashboardPage';
+import { EvacuationPage } from './features/evacuation/EvacuationPage';
+import { RecordsPage } from './features/records/RecordsPage';
+import { IncidentReportPage } from './features/incident-report/IncidentReportPage';
+import { HotlinesPage } from './features/hotlines/HotlinesPage';
+import { InfoCenterPage } from './features/info-center/InfoCenterPage';
+import { QueuePage } from './features/queue/QueuePage';
+import { ROUTES } from './routes';
+
+export const router = createBrowserRouter([
+  {
+    element: <AppLayout />,
+    children: [
+      { path: ROUTES.dashboard, element: <DashboardPage /> },
+      { path: ROUTES.evacuation, element: <EvacuationPage /> },
+      { path: ROUTES.records, element: <RecordsPage /> },
+      { path: ROUTES.incidentReport, element: <IncidentReportPage /> },
+      { path: ROUTES.hotlines, element: <HotlinesPage /> },
+      { path: ROUTES.infoCenter, element: <InfoCenterPage /> },
+      { path: ROUTES.queue, element: <QueuePage /> },
+    ],
+  },
+]);

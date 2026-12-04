@@ -24,7 +24,7 @@ export const HazardMap: React.FC<HazardMapProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`w-full h-full min-h-[500px] relative overflow-hidden rounded border border-[var(--color-rule)] ${className}`}>
+    <div className={`w-full h-full min-h-[500px] relative overflow-hidden rounded-card border border-surface ${className}`}>
       <MapContainer
         center={center}
         zoom={zoom}
@@ -34,11 +34,11 @@ export const HazardMap: React.FC<HazardMapProps> = ({
         <TileLayer attribution={TILE_ATTRIB} url={TILE_URL} />
         <Marker position={center}>
           <Popup>
-            <div className="p-1 space-y-1 text-xs font-[var(--font-body)]">
-              <h4 className="font-semibold text-[var(--color-ink)]">
+            <div className="p-1 space-y-1 text-xs">
+              <h4 className="font-semibold text-ink">
                 Barangay DRRM Command Post
               </h4>
-              <p className="text-[var(--color-muted)]">
+              <p className="text-muted">
                 Primary emergency operations and hazard coordination center.
               </p>
             </div>
