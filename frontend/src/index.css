@@ -51,6 +51,7 @@
   /* Incident Report */
   --color-step-muted: #877d7d;
   --color-field-border: #b7b5b5;
+  --color-field-fill: #f8fafc;
   --color-warning: #ffa600;
   /* Submitted popup */
   --color-check: #109a7c;
@@ -148,6 +149,8 @@
   --radius-dialog: 30px;
   --radius-queue: 58px;
   --radius-request: 13px;
+  --radius-field: 12px;
+  --radius-form: 54px;
 
   /* Shadows */
   --shadow-card: 0 2px 4px 1px rgb(0 0 0 / 0.25);
@@ -265,6 +268,7 @@
   --text-ticket-id--line-height: normal;
   --text-log-title: 38px;
   --text-bundle-total: 68px;
+  --text-form-title: 32px;
   --text-display: 40px;
   --text-stat-label: 20px;
   --text-page-title: 26px;

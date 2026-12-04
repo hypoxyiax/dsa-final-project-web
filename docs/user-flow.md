@@ -453,8 +453,12 @@ Navigation: A + T; Items [CURRENT].
   same page filtered by ?category=food|medical|rescue|other (All clears it).
   "N items found" follows the filter.
 - Search items [UNCONNECTED].
-- Filter & Sort / Export CSV / Add [UNCONNECTED].
-- Edit Details on each row [UNCONNECTED].
+- Filter & Sort / Export CSV [UNCONNECTED].
+- Add -> Add new item popup (895:17618), as an overlay.
+- Edit Details -> Edit item popup (895:17649) for that row, as an overlay.
+  Popups: fields are display-only; Cancel / Exit / Esc close;
+  Add item / Save Changes close [UNCONNECTED]. The third field's label is
+  "Expiration date" (the design repeats "SKU code").
 
 A6. INVENTORY - BUNDLES  (/admin/inventory/bundles)
 Figma: 895:18429. Navigation: A + T; Bundles [CURRENT].

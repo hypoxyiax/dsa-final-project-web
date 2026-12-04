@@ -8,14 +8,13 @@ const LABEL = 'text-sm leading-tight font-semibold text-black/70';
 
 interface ItemRowProps {
   item: InventoryItem;
+  /** Opens the Edit item popup for this row. */
+  onEdit: () => void;
 }
 
 /** One inventory item card: name and SKU, category, stock, status, expiration and Edit Details. */
-export function ItemRow({ item }: ItemRowProps) {
+export function ItemRow({ item, onEdit }: ItemRowProps) {
   const categoryLabel = ITEM_CATEGORY_CHIPS.find((chip) => chip.key === item.category)?.label ?? item.category;
-  const handleEdit = () => {
-    // TODO(unconnected): Edit Details frame not built yet.
-  };
 
   return (
     <article className={`${ITEMS_GRID} h-30.5 rounded-card border-[0.5px] border-black/22 bg-white shadow-control`}>
@@ -42,7 +41,7 @@ export function ItemRow({ item }: ItemRowProps) {
       </div>
       <button
         type="button"
-        onClick={handleEdit}
+        onClick={onEdit}
         className="flex cursor-pointer items-center gap-1.5 justify-self-start text-sm font-bold text-primary hover:underline"
       >
         Edit Details

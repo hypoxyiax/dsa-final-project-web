@@ -143,6 +143,24 @@ export const INVENTORY_ITEMS: readonly InventoryItem[] = [
   { id: 'rrg-2212', name: 'Ropes', sku: 'RRG - 2026 - 2212', category: 'rescue', quantity: 16, unit: 'ropes', status: 'in-stock', expiration: 'xx - xxx - xxxx' },
 ];
 
+export const ITEM_STATUS_LABEL: Record<ItemStatus, string> = {
+  'in-stock': 'In Stock',
+  'low-stock': 'Low Stock',
+  deployed: 'Deployed',
+  'no-stock': 'No Stock',
+};
+
+/** Values shown in the Add new item popup (Figma 895:17618). */
+export const NEW_ITEM_DRAFT = {
+  name: '',
+  sku: 'NEW-0019',
+  category: 'food',
+  quantity: '0',
+  unit: 'boxes',
+  expiration: '',
+  status: 'in-stock',
+} as const;
+
 export const ITEMS_UPDATED_LABEL = 'Updated 5 mins ago';
 
 /* ---------- Bundles tab (Figma 895:18429) ---------- */
