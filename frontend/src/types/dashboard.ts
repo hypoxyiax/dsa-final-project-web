@@ -92,3 +92,11 @@ export interface ForecastDay {
 
 /** compact = the dashboard card, expanded = the Open Barangay Map modal. */
 export type MapSize = 'compact' | 'expanded';
+
+/** Relief-goods queue status shown on Main Dashboard - After Typhoon. */
+export interface QueueStatus {
+  line: string;
+  priority: string;
+  nowServing: string;
+  upNext: string;
+}

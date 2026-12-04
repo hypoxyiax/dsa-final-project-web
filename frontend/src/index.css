@@ -30,6 +30,8 @@
   --color-accent-bar: #3b7bd0;
   --color-sky: #6fa3db;
   --color-exit: #f50f26;
+  /* Queue banner (Main Dashboard - After Typhoon) */
+  --color-queue-muted: #818181;
 
   /* Fonts */
   --font-sans: "Inter", system-ui, sans-serif;
@@ -76,6 +78,7 @@
   --spacing-exit-tab-h: 111px;
   --spacing-exit-tab: 51px;
   --spacing-temp-range: 178px;
+  --spacing-queue-link: 176px;
 
   /* Type sizes used by the sidebar brand and nav labels */
   --text-nav: 20px;
@@ -89,6 +92,8 @@
   --text-news: 45px;
   --text-news--line-height: 50px;
   --text-hero: 80px;
+  --text-queue: 40px;
+  --text-ticket: 53px;
   --text-map-title: 32px;
   --text-map-title--line-height: 1;
   --text-condition: 38px;

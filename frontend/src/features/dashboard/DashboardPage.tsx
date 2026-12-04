@@ -1,5 +1,7 @@
 import { useCallback } from 'react';
 import { useMatch, useNavigate } from 'react-router';
+import { DASHBOARD_VARIANT } from '../../config';
+import { QUEUE_STATUS } from '../../data/queue';
 import { ROUTES } from '../../routes';
 import { BarangayMap } from './components/BarangayMap';
 import { BarangayMapModal } from './components/BarangayMapModal';
@@ -7,6 +9,7 @@ import { DemographicCards } from './components/DemographicCards';
 import { HotlinesPanel } from './components/HotlinesPanel';
 import { IncidentsPanel } from './components/IncidentsPanel';
 import { NearestEvacuation } from './components/NearestEvacuation';
+import { QueueBanner } from './components/QueueBanner';
 import { WeatherCard } from './components/WeatherCard';
 import { WeatherDetailsModal } from './components/weather/WeatherDetailsModal';
 
@@ -16,7 +19,8 @@ import { WeatherDetailsModal } from './components/weather/WeatherDetailsModal';
  * Variants:
  * - /dashboard/during-typhoon: the weather details panel opens as a modal over this page.
  * - /dashboard/barangay-map: the barangay map opens enlarged as a modal (no backdrop blur).
- * Demographics and After Typhoon are added later as props or state.
+ * - DASHBOARD_VARIANT 'after-typhoon' (src/config.ts): the queue banner replaces the weather card.
+ * Demographics is added later as props or state.
  */
 export function DashboardPage() {
   const navigate = useNavigate();
@@ -28,7 +32,7 @@ export function DashboardPage() {
     <>
       <div className="isolate flex flex-col gap-4.5 px-page-x pt-8.5 pb-8">
         <DemographicCards />
-        <WeatherCard />
+        {DASHBOARD_VARIANT === 'after-typhoon' ? <QueueBanner status={QUEUE_STATUS} /> : <WeatherCard />}
         <div className="grid grid-cols-[400fr_290fr_504fr] grid-rows-[auto_auto] gap-x-5.5 gap-y-4.5">
           <HotlinesPanel />
           <IncidentsPanel />

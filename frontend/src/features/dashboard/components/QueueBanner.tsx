@@ -1,0 +1,47 @@
+import { Link } from 'react-router';
+import chevronIcon from '../../../assets/queue/chevron-right.svg';
+import { ROUTES } from '../../../routes';
+import type { QueueStatus } from '../../../types/dashboard';
+
+interface QueueBannerProps {
+  status: QueueStatus;
+}
+
+/** "Now Serving" relief-goods queue banner (Figma 413:568). Takes the weather card's slot after a typhoon. */
+export function QueueBanner({ status }: QueueBannerProps) {
+  return (
+    <section
+      aria-label="Relief goods queue"
+      className="flex h-weather items-center overflow-hidden rounded-card bg-white font-display shadow-card"
+    >
+      <p className="ml-15 w-50.5 shrink-0 text-right text-5xl leading-13.75 font-bold text-black uppercase">
+        Now serving
+      </p>
+
+      <div className="ml-12.25 flex w-105 shrink-0 flex-col">
+        <p className="flex items-center gap-5">
+          <span className="text-queue leading-none text-navy">{status.line}</span>
+          <span className="flex h-8.75 w-40 items-center justify-center rounded-card bg-navy text-3xl leading-none text-white">
+            {status.priority}
+          </span>
+        </p>
+        <p className="mt-2 text-ticket leading-tight text-black">{status.nowServing}</p>
+      </div>
+
+      <span aria-hidden className="h-34.75 w-1.75 shrink-0 rounded-card bg-navy" />
+
+      <div className="ml-8 flex flex-1 flex-col text-4xl leading-tight text-queue-muted">
+        <span>Up next</span>
+        <span>{status.upNext}</span>
+      </div>
+
+      <Link
+        to={ROUTES.queue}
+        aria-label="Open relief goods queue"
+        className="flex h-full w-queue-link shrink-0 items-center justify-center bg-navy hover:brightness-125"
+      >
+        <img src={chevronIcon} alt="" className="h-13 w-8" />
+      </Link>
+    </section>
+  );
+}
