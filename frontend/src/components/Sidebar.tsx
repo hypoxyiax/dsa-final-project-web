@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 import logo from '../assets/sidebar/logo.png';
 import { NAV_ITEMS } from '../data/navigation';
 import { SidebarItem } from './SidebarItem';
 
 /**
  * Global sidebar (Figma: Sidebar, Size=Collapsed | Expanded).
- * Starts collapsed to icons. Clicking an icon or the toggle expands it;
- * nav items only navigate while expanded (flow doc, section G).
+ * Starts collapsed to icons. Clicking an icon expands it; clicking outside,
+ * pressing Escape or choosing a destination collapses it.
+ * Nav items only navigate while expanded (flow doc, section G).
  */
 export function Sidebar() {
   const [expanded, setExpanded] = useState(false);
@@ -22,8 +22,6 @@ export function Sidebar() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [expanded]);
-
-  const ToggleIcon = expanded ? ChevronsLeft : ChevronsRight;
 
   return (
     <>
@@ -54,16 +52,6 @@ export function Sidebar() {
             </li>
           ))}
         </ul>
-
-        <button
-          type="button"
-          onClick={() => setExpanded((value) => !value)}
-          aria-expanded={expanded}
-          aria-label={expanded ? 'Collapse menu' : 'Expand menu'}
-          className="mt-auto mb-6 flex size-12 cursor-pointer items-center justify-center self-center rounded-nav text-white hover:bg-nav-hover focus-visible:outline-2 focus-visible:outline-white"
-        >
-          <ToggleIcon className="size-7" aria-hidden />
-        </button>
       </nav>
     </>
   );
