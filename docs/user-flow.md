@@ -443,4 +443,13 @@ Figma: 895:17680. Navigation: A + T; Dashboard tab [CURRENT].
   no connected destination.
 - Stock Distribution "..." menu [UNCONNECTED].
 - Live Activity alert and activity cards: no connected destination.
-Items, Bundles and Log show placeholders until their frames are built.
+Bundles and Log show placeholders until their frames are built.
+
+A5. INVENTORY - ITEMS  (/admin/inventory/items[?category=...])
+Figma: 895:17836 (All), 895:17983 (Food & Water). Navigation: A + T; Items [CURRENT].
+- Category chips All / Food & Water / Medical / Rescue Gear / Others ->
+  same page filtered by ?category=food|medical|rescue|other (All clears it).
+  "N items found" follows the filter.
+- Search items [UNCONNECTED].
+- Filter & Sort / Export CSV / Add [UNCONNECTED].
+- Edit Details on each row [UNCONNECTED].

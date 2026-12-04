@@ -108,6 +108,17 @@
   --color-ready-ink: #8796a8;
   --color-attention-ink: #d99720;
   --color-deployed-ink: #93add2;
+  /* Admin Inventory item status badges */
+  --color-status-in: rgb(119 255 187 / 0.67);
+  --color-status-in-ink: #144c00;
+  --color-status-low: rgb(230 227 48 / 0.7);
+  --color-status-low-ink: #656302;
+  --color-status-low-dot: #b05c08;
+  --color-status-deployed: #eeeeff;
+  --color-status-deployed-ink: #5558a9;
+  --color-status-none: rgb(255 80 80 / 0.37);
+  --color-status-none-ink: #720909;
+  --color-status-none-dot: #b3211c;
 
   /* Fonts */
   --font-sans: "Inter", system-ui, sans-serif;
@@ -254,6 +265,7 @@
   --text-ticket-id--line-height: normal;
   --text-display: 40px;
   --text-stat-label: 20px;
+  --text-page-title: 26px;
   --text-stat-value: 46px;
   --text-slide-title: 32px;
   --text-slide-title--line-height: 35px;

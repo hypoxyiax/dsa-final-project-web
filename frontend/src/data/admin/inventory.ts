@@ -7,7 +7,7 @@ import itemsIcon from '../../assets/admin/inventory/tab-items.svg';
 import bundlesIcon from '../../assets/admin/inventory/tab-bundles.svg';
 import logIcon from '../../assets/admin/inventory/tab-log.svg';
 import { ADMIN_ROUTES } from '../../routes';
-import type { StockActivity, StockCategory } from './dashboard';
+import type { StockActivity, StockCategory, StockCategoryKey } from './dashboard';
 import { LIVE_ACTIVITY, LOW_STOCK_ALERT } from './dashboard';
 
 /** Mock data for the admin Inventory screens (Figma Desktop - Admin, Inventory frames). */
@@ -96,3 +96,53 @@ export const INVENTORY_STOCK: readonly StockShare[] = [
 export const INVENTORY_ALERT = LOW_STOCK_ALERT;
 
 export const INVENTORY_ACTIVITY: readonly StockActivity[] = LIVE_ACTIVITY;
+
+/* ---------- Items tab (Figma 895:17836 All, 895:17983 Food & Water) ---------- */
+
+export type ItemCategoryFilter = 'all' | StockCategoryKey;
+
+export interface CategoryChip {
+  key: ItemCategoryFilter;
+  label: string;
+}
+
+/** Category chips above the items table, in design order. */
+export const ITEM_CATEGORY_CHIPS: readonly CategoryChip[] = [
+  { key: 'all', label: 'All' },
+  { key: 'food', label: 'Food & Water' },
+  { key: 'medical', label: 'Medical' },
+  { key: 'rescue', label: 'Rescue Gear' },
+  { key: 'other', label: 'Others' },
+];
+
+export type ItemStatus = 'in-stock' | 'low-stock' | 'deployed' | 'no-stock';
+
+export interface InventoryItem {
+  id: string;
+  name: string;
+  sku: string;
+  category: StockCategoryKey;
+  quantity: number;
+  unit: string;
+  status: ItemStatus;
+  /** Shown as written in the design, including its placeholder dates. */
+  expiration: string;
+}
+
+/**
+ * The first four rows are the design's sample rows, verbatim. The rest are extra
+ * mock rows so every category chip shows something.
+ */
+export const INVENTORY_ITEMS: readonly InventoryItem[] = [
+  { id: 'cdg-0918', name: 'Canned Goods', sku: 'CDG - 2026 - 0918', category: 'food', quantity: 35, unit: 'cans', status: 'in-stock', expiration: '39 Dec 1976' },
+  { id: 'ffp-0971', name: 'Family Food Pack', sku: 'FFP - 0971', category: 'food', quantity: 1, unit: 'box', status: 'low-stock', expiration: '39 Dec 1976' },
+  { id: 'med-8123', name: 'Trauma First Aid Kit', sku: 'MED - 2026 - 8123', category: 'medical', quantity: 10, unit: 'box', status: 'deployed', expiration: '17 Nov 3050' },
+  { id: 'drw-8917', name: 'Drinking Water', sku: 'DRW - 8917', category: 'food', quantity: 0, unit: 'bottles', status: 'no-stock', expiration: 'xx - xxx - xxxx' },
+  { id: 'med-4410', name: 'Paracetamol 500mg', sku: 'MED - 2026 - 4410', category: 'medical', quantity: 120, unit: 'tablets', status: 'in-stock', expiration: '12 Mar 2028' },
+  { id: 'rsg-0312', name: 'Life Vest', sku: 'RSG - 0312', category: 'rescue', quantity: 24, unit: 'pcs', status: 'in-stock', expiration: 'N/A' },
+  { id: 'rsg-0458', name: 'Rescue Rope (30 m)', sku: 'RSG - 0458', category: 'rescue', quantity: 3, unit: 'rolls', status: 'low-stock', expiration: 'N/A' },
+  { id: 'oth-0207', name: 'Hygiene Kit', sku: 'OTH - 0207', category: 'other', quantity: 40, unit: 'kits', status: 'deployed', expiration: '30 Jun 2027' },
+  { id: 'oth-0215', name: 'Tarpaulin', sku: 'OTH - 0215', category: 'other', quantity: 0, unit: 'sheets', status: 'no-stock', expiration: 'N/A' },
+];
+
+export const ITEMS_UPDATED_LABEL = 'Updated 5 mins ago';
