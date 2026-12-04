@@ -4,15 +4,17 @@ import { HazardTag } from '../components/HazardTag';
 import { LocationDetailsCard } from '../components/LocationDetailsCard';
 import { SectionHeading } from '../components/SectionHeading';
 import { reportStepPath } from '../steps';
+import { useWithBase } from '../../../lib/routeBase';
 
 /** Step 03.3: Details and Hazards (flow screen 11). Static for now: only Back and Continue work. */
 export function DetailsStep() {
   const navigate = useNavigate();
+  const withBase = useWithBase();
 
   return (
     <LocationDetailsCard
-      onBack={() => void navigate(reportStepPath('3-2'))}
-      onContinue={() => void navigate(reportStepPath('3-4'))}
+      onBack={() => void navigate(withBase(reportStepPath('3-2')))}
+      onContinue={() => void navigate(withBase(reportStepPath('3-4')))}
     >
       <SectionHeading
         title="Incident Details & Hazards"

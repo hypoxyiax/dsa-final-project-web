@@ -45,6 +45,8 @@ export const ADMIN_ROUTES = {
   records: '/admin/historical-records',
   incidentReport: '/admin/incident-report',
   infoCenter: '/admin/information-center',
+  /** Reached from the Information Center's See More Hotlines. */
+  hotlines: '/admin/hotlines',
   inventory: '/admin/inventory',
   inventoryDashboard: '/admin/inventory/dashboard',
   inventoryItems: '/admin/inventory/items',

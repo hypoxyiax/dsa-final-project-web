@@ -8,6 +8,7 @@ import { IncidentPriorityStep } from './steps/IncidentPriorityStep';
 import { LocationStep } from './steps/LocationStep';
 import { ReporterInfoStep } from './steps/ReporterInfoStep';
 import type { ReportStepId } from './types';
+import { useWithBase } from '../../lib/routeBase';
 
 function StepContent({ step }: { step: ReportStepId }) {
   switch (step) {
@@ -29,8 +30,9 @@ function StepContent({ step }: { step: ReportStepId }) {
 /** /incident-report/:step. Unknown steps go to 01. UI only for now, so any step can be opened directly. */
 export function ReportStepRoute() {
   const { step } = useParams();
+  const withBase = useWithBase();
 
-  if (!isReportStepId(step)) return <Navigate to={reportStepPath('1')} replace />;
+  if (!isReportStepId(step)) return <Navigate to={withBase(reportStepPath('1'))} replace />;
 
   return (
     <>

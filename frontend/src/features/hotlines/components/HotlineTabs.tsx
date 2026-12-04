@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { HOTLINE_AGENCIES } from '../../../data/hotlines';
 import { hotlinesPath, type HotlineAgency } from '../../../routes';
 import { HotlineAgencyIcon } from './HotlineAgencyIcon';
+import { useWithBase } from '../../../lib/routeBase';
 
 interface HotlineTabsProps {
   active: HotlineAgency;
@@ -11,6 +12,7 @@ const TAB = 'flex h-hotline-tab flex-1 items-center justify-center gap-3.5 round
 
 /** Police / Medical / Fire / Rescue / Barangay. Other tabs link to their route; the current tab has no action. */
 export function HotlineTabs({ active }: HotlineTabsProps) {
+  const withBase = useWithBase();
   return (
     <nav aria-label="Hotline categories" className="flex gap-4.5">
       {HOTLINE_AGENCIES.map((agency) => {
@@ -26,7 +28,7 @@ export function HotlineTabs({ active }: HotlineTabsProps) {
             {content}
           </span>
         ) : (
-          <Link key={agency.key} to={hotlinesPath(agency.key)} className={`${TAB} bg-white text-primary hover:bg-card`}>
+          <Link key={agency.key} to={withBase(hotlinesPath(agency.key))} className={`${TAB} bg-white text-primary hover:bg-card`}>
             {content}
           </Link>
         );

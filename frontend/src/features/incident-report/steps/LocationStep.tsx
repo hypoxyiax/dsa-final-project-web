@@ -8,15 +8,17 @@ import { LocationDetailsCard } from '../components/LocationDetailsCard';
 import { NotifiedBanner } from '../components/NotifiedBanner';
 import { SectionHeading } from '../components/SectionHeading';
 import { reportStepPath } from '../steps';
+import { useWithBase } from '../../../lib/routeBase';
 
 /** Step 03.2: Location, Date and Time (flow screen 10), as in Figma with YES selected. */
 export function LocationStep() {
   const navigate = useNavigate();
+  const withBase = useWithBase();
 
   return (
     <LocationDetailsCard
-      onBack={() => void navigate(reportStepPath('3-1'))}
-      onContinue={() => void navigate(reportStepPath('3-3'))}
+      onBack={() => void navigate(withBase(reportStepPath('3-1')))}
+      onContinue={() => void navigate(withBase(reportStepPath('3-3')))}
     >
       <SectionHeading title="Location" className="mt-3.5" />
       <div className="mt-3.5 mr-7 ml-7.5">

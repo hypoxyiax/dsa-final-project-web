@@ -6,17 +6,19 @@ import { TextField } from '../../../components/TextField';
 import { StepCard } from '../components/StepCard';
 import { StepFooter } from '../components/StepFooter';
 import { reportStepPath } from '../steps';
+import { useWithBase } from '../../../lib/routeBase';
 
 /** Step 01: Reporter Information (flow screen 7). Static for now: only Continue works. */
 export function ReporterInfoStep() {
   const navigate = useNavigate();
+  const withBase = useWithBase();
 
   return (
     <StepCard
       stage={1}
       title="Reporter Information"
       description="Provide your details first so barangay dispatchers can verify your report."
-      footer={<StepFooter onContinue={() => void navigate(reportStepPath('2'))} />}
+      footer={<StepFooter onContinue={() => void navigate(withBase(reportStepPath('2')))} />}
     >
       <TextField className="mt-10.25" label="Full Name" required icon={userIcon} placeholder="ex. Juan Dela Cruz" />
       <div className="mt-8.5 grid grid-cols-2 gap-7">

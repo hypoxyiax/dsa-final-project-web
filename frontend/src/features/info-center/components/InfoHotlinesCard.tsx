@@ -4,6 +4,7 @@ import { Card } from '../../../components/Card';
 import { INFO_HOTLINES } from '../../../data/informationCenter';
 import { hotlinesPath } from '../../../routes';
 import { HotlineNumberPill } from './HotlineNumberPill';
+import { useWithBase } from '../../../lib/routeBase';
 
 interface InfoHotlinesCardProps {
   className?: string;
@@ -11,6 +12,7 @@ interface InfoHotlinesCardProps {
 
 /** Emergency Hotlines card. Copy icons are unconnected; See More opens Hotlines - Police. */
 export function InfoHotlinesCard({ className = '' }: InfoHotlinesCardProps) {
+  const withBase = useWithBase();
   return (
     <Card
       title="Emergency Hotlines"
@@ -27,7 +29,7 @@ export function InfoHotlinesCard({ className = '' }: InfoHotlinesCardProps) {
         ))}
       </ul>
       <Link
-        to={hotlinesPath('police')}
+        to={withBase(hotlinesPath('police'))}
         className="mt-2.25 flex h-12 items-center justify-center rounded-full bg-ink text-sm font-bold text-white shadow-raised hover:bg-navy"
       >
         See More Hotlines →

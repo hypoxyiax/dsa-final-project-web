@@ -397,7 +397,6 @@ icons expand the sidebar; expanded items navigate.
 - Information Center -> /admin/information-center.
 - Inventory -> /admin/inventory (admin only).
 /admin and any unknown /admin path go to /admin/dashboard.
-Screens not yet built show a placeholder.
 
 A1. ADMIN DASHBOARD  (/admin/dashboard)
 Figma: Admin Dashboard - During Typhoon (895:17480). Admin entry screen.
@@ -472,3 +471,16 @@ Figma: 895:18429. Navigation: A + T; Bundles [CURRENT].
 A7. INVENTORY - LOG  (/admin/inventory/log)
 Figma: 895:18364. Navigation: A + T; Log [CURRENT].
 - Low-stock alert and stock movement cards: no connected destination.
+
+A8. SHARED SCREENS  (same content as the public view)
+Evacuation Plans, Historical Records, Incident Report and Information Center
+are the public screens shown in the admin layout, with the same controls and
+behavior as public screens 5-34 (imported, not copied):
+- /admin/evacuation-plans, /admin/historical-records.
+- /admin/incident-report/1 ... 3-4, /admin/incident-report/track-status,
+  Submitted popups.
+- /admin/information-center, guides (/admin/information-center/:topic) and
+  first-aid panels (/admin/information-center/first-aid/:aid).
+- /admin/hotlines/:agency, reached from See More Hotlines.
+Their links stay under /admin: AdminLayout sets a route base ("/admin")
+that the shared screens put in front of their paths (empty on public).

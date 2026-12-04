@@ -5,16 +5,18 @@ import { LocationDetailsCard } from '../components/LocationDetailsCard';
 import { SectionHeading } from '../components/SectionHeading';
 import { SubmittedReportModal } from '../components/SubmittedReportModal';
 import { reportStepPath } from '../steps';
+import { useWithBase } from '../../../lib/routeBase';
 
 /** Step 03.4: Photo / Video Evidence (flow screen 12). Submit opens the Critical popup, as in the prototype. */
 export function EvidenceStep() {
   const navigate = useNavigate();
+  const withBase = useWithBase();
   const [submitted, setSubmitted] = useState(false);
 
   return (
     <>
       <LocationDetailsCard
-        onBack={() => void navigate(reportStepPath('3-3'))}
+        onBack={() => void navigate(withBase(reportStepPath('3-3')))}
         onContinue={() => setSubmitted(true)}
         continueLabel="Submit"
       >

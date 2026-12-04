@@ -7,10 +7,12 @@ import { SlaChip } from '../components/SlaChip';
 import { StepCard } from '../components/StepCard';
 import { StepFooter } from '../components/StepFooter';
 import { reportStepPath } from '../steps';
+import { useWithBase } from '../../../lib/routeBase';
 
 /** Step 02: Incident & Priority (flow screen 8). Static for now: only Back and Continue work. */
 export function IncidentPriorityStep() {
   const navigate = useNavigate();
+  const withBase = useWithBase();
 
   return (
     <StepCard
@@ -19,8 +21,8 @@ export function IncidentPriorityStep() {
       description="Select the category that best describes the emergency and assign its urgency level."
       footer={
         <StepFooter
-          onBack={() => void navigate(reportStepPath('1'))}
-          onContinue={() => void navigate(reportStepPath('3-1'))}
+          onBack={() => void navigate(withBase(reportStepPath('1')))}
+          onContinue={() => void navigate(withBase(reportStepPath('3-1')))}
         />
       }
     >

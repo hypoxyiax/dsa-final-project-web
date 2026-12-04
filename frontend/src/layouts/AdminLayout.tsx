@@ -1,5 +1,7 @@
 import { Outlet } from 'react-router';
 import { AdminSidebar } from '../components/AdminSidebar';
+import { RouteBaseContext } from '../lib/routeBase';
+import { ADMIN_ROUTES } from '../routes';
 import { useFitScale } from './useFitScale';
 
 /**
@@ -19,7 +21,10 @@ export function AdminLayout() {
         <AdminSidebar />
         {/* isolate keeps page layers below the sidebar. */}
         <main className="absolute inset-y-0 right-0 left-sidebar isolate overflow-auto">
-          <Outlet />
+          {/* Shared public pages build their links under /admin while shown here. */}
+          <RouteBaseContext value={ADMIN_ROUTES.root}>
+            <Outlet />
+          </RouteBaseContext>
         </main>
       </div>
     </div>
