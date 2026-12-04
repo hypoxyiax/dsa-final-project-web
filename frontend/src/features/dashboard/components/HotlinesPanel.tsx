@@ -1,7 +1,7 @@
 import { Card } from '../../../components/Card';
-import { HotlineCard } from '../../../components/HotlineCard';
+import { HotlineRow } from '../../../components/HotlineRow';
 import { BARANGAY_HOTLINES } from '../../../data/dashboard';
-import { HotlineTabs } from './HotlineTabs';
+import { DisasterHotlineTabs } from './DisasterHotlineTabs';
 
 export function HotlinesPanel() {
   return (
@@ -10,13 +10,13 @@ export function HotlinesPanel() {
       <ul className="mt-1 flex flex-col gap-1.25">
         {BARANGAY_HOTLINES.map((hotline) => (
           <li key={hotline.id}>
-            <HotlineCard hotline={hotline} tone="navy" />
+            <HotlineRow hotline={hotline} tone="navy" />
           </li>
         ))}
       </ul>
       <h3 className="mt-2.5 text-sm leading-4.5 font-semibold text-ink">Disaster Hotlines</h3>
       <div className="mt-1">
-        <HotlineTabs />
+        <DisasterHotlineTabs />
       </div>
     </Card>
   );

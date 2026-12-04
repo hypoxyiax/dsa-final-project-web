@@ -7,7 +7,7 @@ import { IncidentReportPage } from './features/incident-report/IncidentReportPag
 import { HotlinesPage } from './features/hotlines/HotlinesPage';
 import { InfoCenterPage } from './features/info-center/InfoCenterPage';
 import { QueuePage } from './features/queue/QueuePage';
-import { ROUTES } from './routes';
+import { ROUTES, hotlinesPath } from './routes';
 
 export const router = createBrowserRouter([
   {
@@ -19,7 +19,8 @@ export const router = createBrowserRouter([
       { path: ROUTES.evacuation, element: <EvacuationPage /> },
       { path: ROUTES.records, element: <RecordsPage /> },
       { path: ROUTES.incidentReport, element: <IncidentReportPage /> },
-      { path: ROUTES.hotlines, element: <HotlinesPage /> },
+      { path: ROUTES.hotlines, element: <Navigate to={hotlinesPath('police')} replace /> },
+      { path: `${ROUTES.hotlines}/:agency`, element: <HotlinesPage /> },
       { path: ROUTES.infoCenter, element: <InfoCenterPage /> },
       { path: ROUTES.queue, element: <QueuePage /> },
       { path: '*', element: <Navigate to={ROUTES.dashboard} replace /> },

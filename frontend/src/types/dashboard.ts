@@ -116,3 +116,12 @@ export interface DemographicView {
   centerLabel: string;
   description: string;
 }
+
+/** One card on the Hotlines page. */
+export interface HotlineEntry {
+  id: string;
+  name: string;
+  number: string;
+  /** Agency logo; omitted where Figma shows an empty circle. */
+  logo?: string;
+}

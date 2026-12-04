@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { HotlineCard } from '../../../components/HotlineCard';
+import { HotlineRow } from '../../../components/HotlineRow';
 import { TAB_LINK_CLASS, Tabs } from '../../../components/Tabs';
 import { DISASTER_HOTLINES, HOTLINE_TABS } from '../../../data/dashboard';
-import { ROUTES } from '../../../routes';
+import { hotlinesPath } from '../../../routes';
 import type { HotlineCategory } from '../../../types/dashboard';
 
 /** Disaster hotline tabs. Flood/Fire/Crime/Rescue are local state; More opens Hotlines - POLICE. */
-export function HotlineTabs() {
+export function DisasterHotlineTabs() {
   const [category, setCategory] = useState<HotlineCategory>('flood');
 
   return (
@@ -18,12 +18,12 @@ export function HotlineTabs() {
         active={category}
         onChange={setCategory}
         trailing={
-          <Link to={ROUTES.hotlines} className={TAB_LINK_CLASS}>
+          <Link to={hotlinesPath('police')} className={TAB_LINK_CLASS}>
             More
           </Link>
         }
       />
-      <HotlineCard hotline={DISASTER_HOTLINES[category]} tone="inset" />
+      <HotlineRow hotline={DISASTER_HOTLINES[category]} tone="inset" />
     </div>
   );
 }

@@ -11,3 +11,8 @@ export const ROUTES = {
   infoCenter: '/info-center',
   queue: '/queue',
 } as const;
+
+export type HotlineAgency = 'police' | 'medical' | 'fire' | 'rescue' | 'barangay';
+
+/** /hotlines/police, /hotlines/medical, ... */
+export const hotlinesPath = (agency: HotlineAgency) => `${ROUTES.hotlines}/${agency}`;
