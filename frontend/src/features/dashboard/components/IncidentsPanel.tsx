@@ -12,9 +12,9 @@ export function IncidentsPanel() {
       <ul className="flex flex-col gap-1.25">
         {INCIDENTS.map((incident) => (
           <li key={incident.id}>
-            <Tile className="h-tile justify-between rounded-tile pr-5 pl-4 text-sm font-bold">
+            <Tile className="h-tile justify-between rounded-tile pr-5 pl-4 text-xl font-bold">
               <span>{incident.label}</span>
-              <span className="text-base tabular-nums">{incident.count}</span>
+              <span className="text-xl tabular-nums">{incident.count}</span>
             </Tile>
           </li>
         ))}
@@ -22,7 +22,7 @@ export function IncidentsPanel() {
       <button
         type="button"
         onClick={handleSubmitReport}
-        className="mt-3 flex h-13.75 cursor-pointer items-center justify-center rounded-tile border border-black/4 bg-navy text-sm font-bold text-white shadow-inset hover:brightness-125"
+        className="mt-3 flex h-13.75 cursor-pointer items-center justify-center rounded-tile border border-black/4 bg-navy text-xl font-bold tracking-tight whitespace-nowrap text-white shadow-inset hover:brightness-125"
       >
         Submit an Incident Report
       </button>
