@@ -388,8 +388,16 @@ Controls without a destination are [UNCONNECTED] and keep a
 
 ADMIN GLOBAL NAVIGATION (A)
 Shown on every admin screen, collapsed to icons by default and expanded on
-hover, like the public sidebar. Items and their /admin routes are filled in
-from the admin sidebar frames (Phase 2).
+hover, like the public sidebar (same look, states and behavior). Collapsed
+icons expand the sidebar; expanded items navigate.
+- Home -> /admin/dashboard.
+- Evacuation Plans -> /admin/evacuation-plans.
+- Historical Records -> /admin/historical-records.
+- Incident Report -> /admin/incident-report.
+- Information Center -> /admin/information-center.
+- Inventory -> /admin/inventory (admin only).
+/admin and any unknown /admin path go to /admin/dashboard.
+Screens not yet built show a placeholder.
 
 A1. ADMIN DASHBOARD  (/admin/dashboard)
 Admin entry screen. Differences from the public Main Dashboard are listed

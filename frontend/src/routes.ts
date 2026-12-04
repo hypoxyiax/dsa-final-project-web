@@ -33,3 +33,14 @@ export type FirstAidId = 'wounded-bleeding' | 'hands-only-cpr' | 'choking' | 'bo
 
 /** /information-center/first-aid/choking, ... */
 export const firstAidPath = (id: FirstAidId) => `${ROUTES.infoCenter}/first-aid/${id}`;
+
+/** Admin route paths (Desktop - Admin page). Every admin route starts with /admin. */
+export const ADMIN_ROUTES = {
+  root: '/admin',
+  dashboard: '/admin/dashboard',
+  evacuation: '/admin/evacuation-plans',
+  records: '/admin/historical-records',
+  incidentReport: '/admin/incident-report',
+  infoCenter: '/admin/information-center',
+  inventory: '/admin/inventory',
+} as const;

@@ -12,6 +12,7 @@ import { InfoCenterDashboard } from './features/info-center/InfoCenterDashboard'
 import { InfoGuideRoute } from './features/info-center/InfoGuideRoute';
 import { FirstAidRoute } from './features/info-center/FirstAidRoute';
 import { QueuePage } from './features/queue/QueuePage';
+import { adminRoutes } from './features/admin/adminRoutes';
 import { ROUTES, hotlinesPath } from './routes';
 
 export const router = createBrowserRouter([
@@ -50,4 +51,6 @@ export const router = createBrowserRouter([
       { path: '*', element: <Navigate to={ROUTES.dashboard} replace /> },
     ],
   },
+  // Admin view: separate layout and sidebar, every path under /admin.
+  adminRoutes,
 ]);
