@@ -22,6 +22,14 @@
   --color-zone-danger: #ff383c;
   --color-nav-hover: rgb(255 255 255 / 0.13);
   --color-nav-active: rgb(255 255 255 / 0.24);
+  /* Weather details panel (Main Dashboard - During Typhoon) */
+  --color-paper: #f4f7fb;
+  --color-forecast-ink: #14202c;
+  --color-slate: #3b4c60;
+  --color-accent: #2f6db5;
+  --color-accent-bar: #3b7bd0;
+  --color-sky: #6fa3db;
+  --color-exit: #f50f26;
 
   /* Fonts */
   --font-sans: "Inter", system-ui, sans-serif;
@@ -33,6 +41,8 @@
   --radius-nav: 8px;
   --radius-tile: 7px;
   --radius-control: 5px;
+  --radius-modal: 28px;
+  --radius-tab: 14px;
 
   /* Shadows */
   --shadow-card: 0 2px 4px 1px rgb(0 0 0 / 0.25);
@@ -41,6 +51,7 @@
   --shadow-inset: inset 0 1px 3px 0 rgb(0 0 0 / 0.25);
   --shadow-control: 2px 4px 4px 0 rgb(0 0 0 / 0.25);
   --shadow-checkbox: inset 0 0 0 2px var(--color-card);
+  --shadow-modal: 10px 20px 30px 0 rgb(0 0 0 / 0.25);
 
   /* Layout sizes (usable as w-*, h-*, size-*, p-*, etc.) */
   --spacing-sidebar: 111px;
@@ -58,6 +69,12 @@
   --spacing-tile: 45px;
   --spacing-hotline: 50px;
   --spacing-map-control: 31px;
+  --spacing-weather-modal: 1088px;
+  --spacing-weather-modal-h: 706px;
+  --spacing-conditions: 400px;
+  --spacing-exit-tab-h: 111px;
+  --spacing-exit-tab: 51px;
+  --spacing-temp-range: 178px;
 
   /* Type sizes used by the sidebar brand and nav labels */
   --text-nav: 20px;
@@ -71,10 +88,18 @@
   --text-news: 45px;
   --text-news--line-height: 50px;
   --text-hero: 80px;
+  --text-condition: 38px;
+  --text-condition--line-height: 44px;
+  --text-forecast-title: 40px;
+  --text-forecast-title--line-height: 44px;
+  --text-temp: 150px;
+  --text-temp--line-height: 140px;
 
   /* Letter spacing */
   --tracking-heading: 0.72px;
   --tracking-stat: 2.24px;
+  --tracking-eyebrow: 1.54px;
+  --tracking-day: 0.88px;
 }
 
 body {
@@ -104,4 +129,9 @@ body {
 .map-zone--danger {
   stroke: var(--color-zone-danger);
   fill: var(--color-zone-danger);
+}
+
+/* Vertical label for the Exit tab on modal panels (writing-mode has no Tailwind utility). */
+.vertical-text {
+  writing-mode: vertical-rl;
 }

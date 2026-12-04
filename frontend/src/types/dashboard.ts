@@ -61,3 +61,31 @@ export interface MapMarker {
   name: string;
   position: LatLng;
 }
+
+export type ForecastIcon = 'rain' | 'cloud' | 'partly' | 'sun';
+
+export interface CurrentConditions {
+  dateLabel: string;
+  temperatureC: number;
+  condition: string;
+  feelsLikeC: number;
+  highC: number;
+  lowC: number;
+  windKph: number;
+  humidityPct: number;
+  rainChancePct: number;
+  uvIndex: number;
+  updatedAt: string;
+}
+
+export interface ForecastDay {
+  id: string;
+  /** Short label for the 7-day table, e.g. "Today" or "Thu". */
+  day: string;
+  date: string;
+  icon: ForecastIcon;
+  condition: string;
+  rainChancePct: number;
+  highC: number;
+  lowC: number;
+}
