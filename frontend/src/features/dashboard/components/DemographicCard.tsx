@@ -1,6 +1,14 @@
 import { Link } from 'react-router';
-import type { DemographicStat } from '../../../types/dashboard';
+import type { DemographicKey, DemographicStat } from '../../../types/dashboard';
 import { DEMOGRAPHIC_APPEARANCE } from '../demographicAppearance';
+
+/** The PWD glyph fills more of its box than the others, so it is drawn smaller to look balanced. */
+const ICON_SIZE: Record<DemographicKey, string> = {
+  population: 'size-16',
+  senior: 'size-16',
+  pwd: 'size-13',
+  pregnant: 'size-16',
+};
 
 interface DemographicCardProps {
   stat: DemographicStat;
@@ -18,7 +26,10 @@ export function DemographicCard({ stat, to }: DemographicCardProps) {
       to={to}
       className={`flex h-stat-card items-center gap-3 rounded-card border border-black/4 py-4 pr-4 pl-3.5 text-card shadow-card transition-[filter] hover:brightness-110 ${look.bg}`}
     >
-      <img src={look.icon} alt="" className="size-16 shrink-0 object-contain" />
+      {/* Same 64px slot for every card, so the text still starts at the same position. */}
+      <span className="flex size-16 shrink-0 items-center justify-center">
+        <img src={look.icon} alt="" className={`object-contain ${ICON_SIZE[stat.key]}`} />
+      </span>
       <span className="flex min-w-0 flex-col gap-1">
         <span className="text-base leading-stat font-bold whitespace-nowrap">{stat.label}</span>
         <span className="text-5xl leading-stat font-bold tabular-nums">{stat.value.toLocaleString('en-US')}</span>
