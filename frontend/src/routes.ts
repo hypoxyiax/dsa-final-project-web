@@ -7,6 +7,7 @@ export const ROUTES = {
   evacuation: '/evacuation-plans',
   records: '/historical-records',
   incidentReport: '/incident-report',
+  trackStatus: '/incident-report/track-status',
   hotlines: '/hotlines',
   infoCenter: '/info-center',
   queue: '/queue',

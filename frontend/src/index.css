@@ -48,6 +48,10 @@
   --color-outline: #cacaca;
   --color-filter-ink: #606060;
   --color-divider: rgb(0 0 0 / 0.29);
+  /* Incident Report */
+  --color-step-muted: #877d7d;
+  --color-field-border: #b7b5b5;
+  --color-warning: #ffa600;
 
   /* Fonts */
   --font-sans: "Inter", system-ui, sans-serif;
@@ -81,6 +85,8 @@
   --shadow-float: 0 2px 8px 0 rgb(0 0 0 / 0.1);
   --shadow-inset-field: inset 0 4px 4px 0 rgb(0 0 0 / 0.09);
   --shadow-chip: 0 1px 4px 0 rgb(0 0 0 / 0.25);
+  --shadow-chip-sm: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+  --shadow-field: inset 0 4px 4px 0 rgb(0 0 0 / 0.25);
 
   /* Layout sizes (usable as w-*, h-*, size-*, p-*, etc.) */
   --spacing-sidebar: 111px;
@@ -122,6 +128,9 @@
   --spacing-records-search: 434px;
   --spacing-records-filter: 142px;
   --spacing-records-photo: 326px;
+  --spacing-report: 1080px;
+  --spacing-report-card-h: 681px;
+  --spacing-report-field: 462px;
 
   /* Type sizes used by the sidebar brand and nav labels */
   --text-nav: 20px;
@@ -139,6 +148,9 @@
   --text-hotline-number: 26px;
   --text-record-title: 25px;
   --text-record-title--line-height: 1;
+  --text-button: 19px;
+  --text-step-title: 30px;
+  --text-step-title--line-height: normal;
   --text-display: 40px;
   --text-ticket: 53px;
   --text-map-title: 32px;

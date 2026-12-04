@@ -3,7 +3,9 @@ import { AppLayout } from './layouts/AppLayout';
 import { DashboardPage } from './features/dashboard/DashboardPage';
 import { EvacuationPage } from './features/evacuation/EvacuationPage';
 import { RecordsPage } from './features/records/RecordsPage';
-import { IncidentReportPage } from './features/incident-report/IncidentReportPage';
+import { IncidentReportLayout } from './features/incident-report/IncidentReportLayout';
+import { ReportStepRoute } from './features/incident-report/ReportStepRoute';
+import { TrackStatusPage } from './features/incident-report/TrackStatusPage';
 import { HotlinesPage } from './features/hotlines/HotlinesPage';
 import { InfoCenterPage } from './features/info-center/InfoCenterPage';
 import { QueuePage } from './features/queue/QueuePage';
@@ -18,7 +20,15 @@ export const router = createBrowserRouter([
       { path: `${ROUTES.dashboard}/*`, element: <DashboardPage /> },
       { path: ROUTES.evacuation, element: <EvacuationPage /> },
       { path: ROUTES.records, element: <RecordsPage /> },
-      { path: ROUTES.incidentReport, element: <IncidentReportPage /> },
+      {
+        path: ROUTES.incidentReport,
+        element: <IncidentReportLayout />,
+        children: [
+          { index: true, element: <Navigate to="1" replace /> },
+          { path: 'track-status', element: <TrackStatusPage /> },
+          { path: ':step', element: <ReportStepRoute /> },
+        ],
+      },
       { path: ROUTES.hotlines, element: <Navigate to={hotlinesPath('police')} replace /> },
       { path: `${ROUTES.hotlines}/:agency`, element: <HotlinesPage /> },
       { path: ROUTES.infoCenter, element: <InfoCenterPage /> },
