@@ -18,7 +18,7 @@ export function DetailsStep() {
     >
       <SectionHeading
         title="Incident Details & Hazards"
-        aside={<span className="text-xs text-placeholder">Tap tags to quick-add</span>}
+        aside={<span className="text-sm text-placeholder">Tap tags to quick-add</span>}
         className="mt-5"
       />
       <div className="mt-4 ml-3.25 flex flex-wrap gap-x-5.25 gap-y-3">
@@ -26,7 +26,7 @@ export function DetailsStep() {
           <HazardTag key={tag} label={tag} />
         ))}
       </div>
-      <div className="mt-5.25 h-hazard-notes rounded-search border border-outline bg-card px-6 py-5 text-label text-placeholder shadow-raised">
+      <div className="mt-5.25 h-hazard-notes rounded-search border border-outline bg-card px-6 py-5 text-search text-placeholder shadow-raised">
         Describe what happened, visible hazards, and estimated number of people affected.
       </div>
     </LocationDetailsCard>

@@ -17,11 +17,11 @@ export function StepCard({ stage, title, description, children, footer }: StepCa
       aria-labelledby="report-step-title"
       className="mx-25 mt-3.25 flex h-report-card-h flex-col rounded-sheet bg-card pt-9.75 pr-19.25 pl-11.75 shadow-raised"
     >
-      <p className="text-xl leading-normal font-bold text-primary">STEP {stage} OF 3</p>
+      <p className="text-reference leading-normal font-bold text-primary">STEP {stage} OF 3</p>
       <h1 id="report-step-title" className="text-step-title font-bold text-navy">
         {title}
       </h1>
-      <p className="mt-2.5 text-xl leading-normal text-placeholder">{description}</p>
+      <p className="mt-2.5 text-reference leading-normal text-placeholder">{description}</p>
       <hr className="mt-7.5 border-panel-grey" />
       {children}
       <div className="mt-auto pb-9.5">{footer}</div>

@@ -19,7 +19,7 @@ export function TrackStatusPage() {
           <h1 id="track-status-title" className="text-step-title font-bold text-navy">
             Active &amp; Recent Incident Tickets
           </h1>
-          <p className="text-xl leading-normal text-ticket-ink">Live dispatch updates from Barangay Action Center</p>
+          <p className="text-reference leading-normal text-ticket-ink">Live dispatch updates from Barangay Action Center</p>
         </div>
         <div className="mt-2.5 mr-8.75 ml-auto flex gap-5.25">
           <FilterDropdown variant="raised" label="All Statuses" onOpen={handleStatusFilter} />

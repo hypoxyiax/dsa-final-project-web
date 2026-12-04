@@ -23,7 +23,7 @@ export function EvidenceStep() {
         <SectionHeading
           title="Photo / Video Evidence"
           note="(Optional)"
-          aside={<span className="text-layer font-semibold text-primary">+ Load Sample Media</span>}
+          aside={<span className="text-caption font-semibold text-primary">+ Load Sample Media</span>}
           className="mt-5"
         />
         <div className="mt-5.5">

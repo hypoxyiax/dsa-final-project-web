@@ -13,8 +13,8 @@ interface SectionHeadingProps {
 export function SectionHeading({ title, note, aside, className = '' }: SectionHeadingProps) {
   return (
     <div className={`flex items-baseline gap-1.5 ${className}`}>
-      <h2 className="text-base font-bold text-navy">{title}</h2>
-      {note && <span className="text-caption text-placeholder">{note}</span>}
+      <h2 className="text-lg font-bold text-navy">{title}</h2>
+      {note && <span className="text-label text-placeholder">{note}</span>}
       {aside && <span className="ml-auto">{aside}</span>}
     </div>
   );

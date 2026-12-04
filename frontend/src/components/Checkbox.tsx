@@ -16,7 +16,7 @@ const SIZE = {
     slot: 'size-8.75',
     box: 'size-full rounded-control border border-field-border checked:border-primary checked:bg-primary',
     tick: 'inset-1.5 stroke-3',
-    text: 'text-xl text-placeholder',
+    text: 'text-reference text-placeholder',
   },
   sm: {
     label: 'gap-0',
