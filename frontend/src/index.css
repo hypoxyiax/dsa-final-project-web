@@ -69,8 +69,9 @@
   --spacing-tile: 45px;
   --spacing-hotline: 50px;
   --spacing-map-control: 31px;
-  --spacing-weather-modal: 1088px;
-  --spacing-weather-modal-h: 706px;
+  /* Modal panels (weather details, expanded barangay map) */
+  --spacing-modal: 1088px;
+  --spacing-modal-h: 706px;
   --spacing-conditions: 400px;
   --spacing-exit-tab-h: 111px;
   --spacing-exit-tab: 51px;
@@ -88,6 +89,8 @@
   --text-news: 45px;
   --text-news--line-height: 50px;
   --text-hero: 80px;
+  --text-map-title: 32px;
+  --text-map-title--line-height: 1;
   --text-condition: 38px;
   --text-condition--line-height: 44px;
   --text-forecast-title: 40px;

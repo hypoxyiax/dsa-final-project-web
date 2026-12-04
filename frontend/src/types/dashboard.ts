@@ -89,3 +89,6 @@ export interface ForecastDay {
   highC: number;
   lowC: number;
 }
+
+/** compact = the dashboard card, expanded = the Open Barangay Map modal. */
+export type MapSize = 'compact' | 'expanded';

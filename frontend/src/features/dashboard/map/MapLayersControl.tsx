@@ -1,19 +1,21 @@
 import layersIcon from '../../../assets/dashboard/layers.png';
 import dropdownIcon from '../../../assets/dashboard/dropdown.png';
 import { MAP_LAYERS } from '../../../data/barangayMap';
-import type { MapLayerKey } from '../../../types/dashboard';
+import type { MapLayerKey, MapSize } from '../../../types/dashboard';
+import { MAP_SIZES } from './mapSizes';
 
 interface MapLayersControlProps {
   open: boolean;
   onToggleOpen: () => void;
   visible: Readonly<Record<MapLayerKey, boolean>>;
   onToggleLayer: (key: MapLayerKey) => void;
+  size: MapSize;
 }
 
 /** Map Layers dropdown (Figma: Component 15, Default / Variant2). Open state and checkboxes are local state. */
-export function MapLayersControl({ open, onToggleOpen, visible, onToggleLayer }: MapLayersControlProps) {
+export function MapLayersControl({ open, onToggleOpen, visible, onToggleLayer, size }: MapLayersControlProps) {
   return (
-    <div className="absolute top-4.5 right-4 z-500 w-36.5 text-ink">
+    <div className={`absolute z-500 w-36.5 text-ink ${MAP_SIZES[size].layers}`}>
       <button
         type="button"
         onClick={onToggleOpen}

@@ -15,7 +15,7 @@ export function WeatherDetailsModal({ onExit }: WeatherDetailsModalProps) {
   return (
     <Modal onClose={onExit} labelledBy={titleId}>
       <div className="relative my-6 mr-exit-tab">
-        <div className="flex h-weather-modal-h w-weather-modal overflow-hidden rounded-modal bg-paper shadow-modal">
+        <div className="flex h-modal-h w-modal overflow-hidden rounded-modal bg-paper shadow-modal">
           <CurrentConditionsPanel conditions={CURRENT_CONDITIONS} titleId={titleId} />
           <ForecastPanel />
         </div>
