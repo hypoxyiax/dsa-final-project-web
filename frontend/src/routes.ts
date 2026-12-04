@@ -1,9 +1,9 @@
 /** Route paths, defined once so links and the router stay in sync. */
 export const ROUTES = {
   dashboard: '/dashboard',
-  dashboardDemographics: '/dashboard/demographics',
+  /** Main Dashboard - After Typhoon, the event-dependent entry screen. */
+  dashboardTyphoon: '/dashboard/typhoon',
   dashboardDuringTyphoon: '/dashboard/during-typhoon',
-  dashboardBarangayMap: '/dashboard/barangay-map',
   evacuation: '/evacuation-plans',
   records: '/historical-records',
   incidentReport: '/incident-report',
@@ -12,6 +12,12 @@ export const ROUTES = {
   infoCenter: '/information-center',
   queue: '/queue',
 } as const;
+
+/**
+ * Overlays that open over either dashboard, under that dashboard's own path:
+ * /dashboard/demographics or /dashboard/typhoon/demographics, and so on.
+ */
+export const dashboardOverlayPath = (base: string, overlay: 'demographics' | 'barangay-map') => `${base}/${overlay}`;
 
 export type HotlineAgency = 'police' | 'medical' | 'fire' | 'rescue' | 'barangay';
 
