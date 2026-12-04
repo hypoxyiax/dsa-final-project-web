@@ -113,6 +113,8 @@
   --radius-aid: 18px;
   --radius-slide: 20px;
   --radius-dialog: 30px;
+  --radius-queue: 58px;
+  --radius-request: 13px;
 
   /* Shadows */
   --shadow-card: 0 2px 4px 1px rgb(0 0 0 / 0.25);
@@ -131,6 +133,8 @@
   --shadow-field: inset 0 4px 4px 0 rgb(0 0 0 / 0.25);
   --shadow-dialog: 0 5px 10px 0 rgb(0 0 0 / 0.25);
   --shadow-tile: 1px 1px 3px 0 rgb(0 0 0 / 0.25);
+  --shadow-queue: 6px 10px 25.7px 2px rgb(0 0 0 / 0.25);
+  --shadow-row: 0 4px 2px 0 rgb(0 0 0 / 0.25);
 
   /* Layout sizes (usable as w-*, h-*, size-*, p-*, etc.) */
   --spacing-sidebar: 111px;
@@ -195,6 +199,16 @@
   --spacing-hazard-tag: 212px;
   --spacing-hazard-notes: 216px;
   --spacing-evidence-h: 190px;
+  --spacing-queue-header: 1201px;
+  --spacing-queue-header-h: 152px;
+  --spacing-queue-search: 419px;
+  --spacing-queue-list: 611px;
+  --spacing-queue-list-h: 580px;
+  --spacing-queue-serving: 518px;
+  --spacing-queue-serving-h: 348px;
+  --spacing-sponsors: 508px;
+  --spacing-sponsors-h: 312px;
+  --spacing-sponsor-logo: 342px;
 
   /* Type sizes used by the sidebar brand and nav labels */
   --text-nav: 20px;
@@ -230,6 +244,8 @@
   --text-advice: 15px;
   --text-advice--line-height: 35px;
   --text-ticket: 53px;
+  --text-now-serving: 55px;
+  --text-request: 27px;
   --text-map-title: 32px;
   --text-map-title--line-height: 1;
   --text-condition: 38px;

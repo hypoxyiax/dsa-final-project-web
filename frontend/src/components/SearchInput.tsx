@@ -1,14 +1,15 @@
 import raisedSearchIcon from '../assets/hotlines/search.png';
 import insetSearchIcon from '../assets/records/search.svg';
 
-type SearchInputVariant = 'raised' | 'compact' | 'inset';
+type SearchInputVariant = 'raised' | 'compact' | 'inset' | 'wide';
 
 interface SearchInputProps {
   placeholder: string;
   /** Accessible name for the field. */
   label: string;
-  onSearch: (query: string) => void;
-  /** raised: Hotlines search box. compact: Track Status search. inset: Historical Records search well. */
+  /** Leave out for a static box that only shows the placeholder (not clickable yet). */
+  onSearch?: (query: string) => void;
+  /** raised: Hotlines search box. compact: Track Status search. inset: Historical Records search well. wide: Queue search. */
   variant?: SearchInputVariant;
 }
 
@@ -25,6 +26,12 @@ const VARIANTS: Record<SearchInputVariant, { box: string; icon: string; iconSrc:
     iconSrc: raisedSearchIcon,
     input: 'text-search placeholder:text-placeholder',
   },
+  wide: {
+    box: 'h-12.5 w-queue-search gap-4.75 rounded-search bg-card px-6.5 shadow-raised',
+    icon: 'size-6.75',
+    iconSrc: raisedSearchIcon,
+    input: 'text-search placeholder:text-placeholder',
+  },
   inset: {
     box: 'h-13 w-records-search grow gap-2.75 rounded-pill bg-surface px-4.25 shadow-inset-field',
     icon: 'h-6.25 w-6',
@@ -36,6 +43,16 @@ const VARIANTS: Record<SearchInputVariant, { box: string; icon: string; iconSrc:
 /** Rounded search field with a magnifier. */
 export function SearchInput({ placeholder, label, onSearch, variant = 'raised' }: SearchInputProps) {
   const styles = VARIANTS[variant];
+
+  if (!onSearch) {
+    return (
+      <div className={`flex shrink-0 items-center ${styles.box}`}>
+        <img src={styles.iconSrc} alt="" className={`shrink-0 ${styles.icon}`} />
+        <span className={`truncate text-placeholder ${styles.input}`}>{placeholder}</span>
+      </div>
+    );
+  }
+
   return (
     <label className={`flex shrink-0 items-center ${styles.box}`}>
       <img src={styles.iconSrc} alt="" className={`shrink-0 ${styles.icon}`} />

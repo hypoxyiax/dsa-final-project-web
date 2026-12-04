@@ -7,3 +7,14 @@ export const QUEUE_STATUS: QueueStatus = {
   nowServing: '2025-01-00245',
   upNext: '2025-01-40937',
 };
+
+export interface QueueEntry {
+  reference: string;
+  prioritization: string;
+}
+
+/** Rows of the Queue list (Figma 352:282). The design repeats one sample row. */
+export const QUEUE_ENTRIES: readonly QueueEntry[] = Array.from({ length: 12 }, () => ({
+  reference: '2025-01-03492',
+  prioritization: 'Neutral',
+}));
