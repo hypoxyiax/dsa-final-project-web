@@ -47,7 +47,7 @@ export function TextField({
         ) : (
           icon && <img src={icon} alt="" className={`shrink-0 ${iconClass}`} />
         )}
-        <span className="truncate pr-5 text-label text-placeholder">{placeholder}</span>
+        <span className="truncate pr-5 text-lg text-placeholder">{placeholder}</span>
       </div>
     </div>
   );

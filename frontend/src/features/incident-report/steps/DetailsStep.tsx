@@ -26,7 +26,7 @@ export function DetailsStep() {
           <HazardTag key={tag} label={tag} />
         ))}
       </div>
-      <div className="mt-5.25 h-hazard-notes rounded-search border border-outline bg-card px-6 py-5 text-label text-placeholder shadow-raised">
+      <div className="mt-5.25 h-hazard-notes rounded-search border border-outline bg-card px-6 py-5 text-lg text-placeholder shadow-raised">
         Describe what happened, visible hazards, and estimated number of people affected.
       </div>
     </LocationDetailsCard>
