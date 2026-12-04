@@ -1,7 +1,6 @@
 import cycloneImage from '../assets/dashboard/news-cyclone.jpg';
 import volcanicImage from '../assets/dashboard/news-volcanic.jpg';
 import type {
-  DemographicStat,
   EvacuationCenterNearby,
   Hotline,
   HotlineCategory,
@@ -11,13 +10,6 @@ import type {
 } from '../types/dashboard';
 
 /** Mock data for the Main Dashboard. Values follow the Figma frame (node 413:354). */
-
-export const DEMOGRAPHICS: readonly DemographicStat[] = [
-  { key: 'population', label: 'Population', value: 5789 },
-  { key: 'senior', label: 'Senior Citizens', value: 5789 },
-  { key: 'pwd', label: 'Person With Disability', value: 5789 },
-  { key: 'pregnant', label: 'Pregnant Women', value: 5789 },
-];
 
 export const WEATHER_TODAY: WeatherReading = {
   dateLabel: 'Wednesday, November 18',

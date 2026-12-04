@@ -100,3 +100,19 @@ export interface QueueStatus {
   nowServing: string;
   upNext: string;
 }
+
+/** One slice of the barangay population (general population or a priority sector). */
+export interface PopulationGroup {
+  key: DemographicKey;
+  /** Label next to the donut slice. */
+  chartLabel: string;
+  count: number;
+}
+
+/** Copy for one tab of the Demographics panel. */
+export interface DemographicView {
+  key: DemographicKey;
+  tabLabel: string;
+  centerLabel: string;
+  description: string;
+}

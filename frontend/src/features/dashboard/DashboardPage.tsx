@@ -6,6 +6,7 @@ import { ROUTES } from '../../routes';
 import { BarangayMap } from './components/BarangayMap';
 import { BarangayMapModal } from './components/BarangayMapModal';
 import { DemographicCards } from './components/DemographicCards';
+import { DemographicsModal } from './components/demographics/DemographicsModal';
 import { HotlinesPanel } from './components/HotlinesPanel';
 import { IncidentsPanel } from './components/IncidentsPanel';
 import { NearestEvacuation } from './components/NearestEvacuation';
@@ -20,12 +21,13 @@ import { WeatherDetailsModal } from './components/weather/WeatherDetailsModal';
  * - /dashboard/during-typhoon: the weather details panel opens as a modal over this page.
  * - /dashboard/barangay-map: the barangay map opens enlarged as a modal (no backdrop blur).
  * - DASHBOARD_VARIANT 'after-typhoon' (src/config.ts): the queue banner replaces the weather card.
- * Demographics is added later as props or state.
+ * - /dashboard/demographics?view=…: the demographics panel opens on the clicked card's tab.
  */
 export function DashboardPage() {
   const navigate = useNavigate();
   const duringTyphoon = useMatch(ROUTES.dashboardDuringTyphoon) !== null;
   const barangayMapOpen = useMatch(ROUTES.dashboardBarangayMap) !== null;
+  const demographicsOpen = useMatch(ROUTES.dashboardDemographics) !== null;
   const exitToDashboard = useCallback(() => navigate(ROUTES.dashboard), [navigate]);
 
   return (
@@ -44,6 +46,7 @@ export function DashboardPage() {
       </div>
       {duringTyphoon && <WeatherDetailsModal onExit={exitToDashboard} />}
       {barangayMapOpen && <BarangayMapModal onExit={exitToDashboard} />}
+      {demographicsOpen && <DemographicsModal onExit={exitToDashboard} />}
     </>
   );
 }

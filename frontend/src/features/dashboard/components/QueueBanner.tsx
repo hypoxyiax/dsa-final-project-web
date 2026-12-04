@@ -20,7 +20,7 @@ export function QueueBanner({ status }: QueueBannerProps) {
 
       <div className="ml-12.25 flex w-105 shrink-0 flex-col">
         <p className="flex items-center gap-5">
-          <span className="text-queue leading-none text-navy">{status.line}</span>
+          <span className="text-display leading-none text-navy">{status.line}</span>
           <span className="flex h-8.75 w-40 items-center justify-center rounded-card bg-navy text-3xl leading-none text-white">
             {status.priority}
           </span>
