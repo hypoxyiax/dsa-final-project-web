@@ -211,8 +211,8 @@
   --text-ticket-id: 40px;
   --text-ticket-id--line-height: normal;
   --text-display: 40px;
-  --text-stat-label: 17px;
-  --text-stat-value: 52px;
+  --text-stat-label: 18px;
+  --text-stat-value: 46px;
   --text-slide-title: 32px;
   --text-slide-title--line-height: 35px;
   --text-slide-headline: 24px;
@@ -236,7 +236,7 @@
   --tracking-stat: 2.24px;
   --tracking-eyebrow: 1.54px;
   --tracking-day: 0.88px;
-  --leading-stat: 1.2;
+  --leading-stat: 1;
   --tracking-guide: -0.16px;
 }
 
