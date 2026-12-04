@@ -13,7 +13,7 @@ interface SuggestedHotlineCardProps {
 export function SuggestedHotlineCard({ hotline, highlighted, className = '' }: SuggestedHotlineCardProps) {
   return (
     <div
-      className={`relative flex flex-col rounded-aid pt-1.75 pr-8 pb-1.25 pl-6.5 shadow-tile ${
+      className={`relative flex flex-col rounded-aid pt-2.25 pr-8 pb-1.5 pl-6.5 shadow-tile ${
         highlighted ? 'bg-ink-soft' : 'bg-white'
       } ${className}`}
     >
