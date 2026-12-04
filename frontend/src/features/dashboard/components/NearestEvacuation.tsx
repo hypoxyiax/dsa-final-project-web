@@ -12,9 +12,9 @@ export function NearestEvacuation() {
           >
             <span className="flex flex-col">
               <span className="text-sm leading-tight font-bold text-ink-soft">{center.name}</span>
-              <span className="text-xs text-muted">{center.address}</span>
+              <span className="text-sm leading-tight text-muted">{center.address}</span>
             </span>
-            <span className="shrink-0 text-lg font-bold text-primary">{center.distanceKm} km</span>
+            <span className="shrink-0 text-xl font-bold text-primary">{center.distanceKm} km</span>
           </li>
         ))}
       </ul>
