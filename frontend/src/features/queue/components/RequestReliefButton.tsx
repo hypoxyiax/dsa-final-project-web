@@ -10,7 +10,7 @@ export function RequestReliefButton() {
     <button
       type="button"
       onClick={handleClick}
-      className="flex h-18.5 w-queue-list cursor-pointer items-center justify-center gap-4 rounded-request bg-success text-request text-white hover:brightness-110"
+      className="flex h-18.5 w-full cursor-pointer items-center justify-center gap-4 rounded-request bg-success text-request text-white hover:brightness-110"
     >
       <img src={plusIcon} alt="" className="size-9.5" />
       Request Relief Goods

@@ -5,7 +5,7 @@ export function NowServingCard({ status }: { status: QueueStatus }) {
   return (
     <section
       aria-label="Now serving"
-      className="flex h-queue-serving-h w-queue-serving flex-col rounded-queue bg-white pt-9.75 pr-10 pb-5 pl-11.75 shadow-queue"
+      className="flex h-queue-serving-h w-full flex-col rounded-queue bg-white pt-9.75 pr-10 pb-5 pl-11.75 shadow-queue"
     >
       <h2 className="text-2xl font-bold text-black">NOW SERVING</h2>
       <p className="mt-1 text-now-serving leading-tight text-black">{status.nowServing}</p>

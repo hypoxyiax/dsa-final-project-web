@@ -6,7 +6,7 @@ export function QueueList() {
   return (
     <section
       aria-label="Relief goods queue"
-      className="flex h-queue-list-h w-queue-list flex-col overflow-hidden rounded-queue bg-white shadow-queue"
+      className="flex h-queue-list-h w-full flex-col overflow-hidden rounded-queue bg-white shadow-queue"
     >
       <div className="mx-6.75 flex border-b-2 border-black/60 pt-10 pr-0.75 pb-4.25 pl-7 text-2xl font-bold text-black">
         <span>Reference No.</span>
