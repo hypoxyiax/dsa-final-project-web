@@ -1,31 +1,41 @@
-import { NavLink } from 'react-router';
+import { NavLink, matchPath, useLocation } from 'react-router';
 import type { NavItem } from '../data/navigation';
 
 interface SidebarItemProps {
   item: NavItem;
   expanded: boolean;
+  /** Collapsed icons only expand the sidebar (flow doc, section G). */
+  onExpand: () => void;
+  onNavigate: () => void;
 }
 
-export function SidebarItem({ item, expanded }: SidebarItemProps) {
+const BASE =
+  'flex h-nav-item shrink-0 items-center rounded-nav text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+
+export function SidebarItem({ item, expanded, onExpand, onNavigate }: SidebarItemProps) {
+  const { pathname } = useLocation();
+  const isActive = matchPath({ path: item.to, end: item.end ?? false }, pathname) !== null;
+  const state = isActive ? 'bg-nav-active' : 'hover:bg-nav-hover';
+  const icon = <img src={item.icon} alt="" className="size-nav-item shrink-0" />;
+
+  if (!expanded) {
+    return (
+      <button
+        type="button"
+        onClick={onExpand}
+        aria-label={item.label}
+        aria-current={isActive ? 'page' : undefined}
+        className={`${BASE} ${state} w-nav-item cursor-pointer`}
+      >
+        {icon}
+      </button>
+    );
+  }
+
   return (
-    <NavLink
-      to={item.to}
-      end={item.end}
-      aria-label={expanded ? undefined : item.label}
-      title={expanded ? undefined : item.label}
-      className={({ isActive }) =>
-        [
-          'flex h-nav-item shrink-0 items-center rounded-nav text-white transition-colors',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
-          expanded ? 'w-full' : 'w-nav-item',
-          isActive ? 'bg-nav-active' : 'hover:bg-nav-hover',
-        ].join(' ')
-      }
-    >
-      <img src={item.icon} alt="" className="size-nav-item shrink-0" />
-      {expanded && (
-        <span className="font-display text-nav font-bold whitespace-nowrap">{item.label}</span>
-      )}
+    <NavLink to={item.to} end={item.end} onClick={onNavigate} className={`${BASE} ${state} w-full`}>
+      {icon}
+      <span className="font-display text-nav font-bold whitespace-nowrap">{item.label}</span>
     </NavLink>
   );
 }
