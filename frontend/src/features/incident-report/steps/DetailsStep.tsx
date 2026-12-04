@@ -18,7 +18,7 @@ export function DetailsStep() {
     >
       <SectionHeading
         title="Incident Details & Hazards"
-        aside={<span className="text-xs text-placeholder">Tap tags to quick-add</span>}
+        aside={<span className="text-base text-placeholder">Tap tags to quick-add</span>}
         className="mt-5"
       />
       <div className="mt-4 ml-3.25 flex flex-wrap gap-x-5.25 gap-y-3">
