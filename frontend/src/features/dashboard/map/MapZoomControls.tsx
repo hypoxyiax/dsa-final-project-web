@@ -19,12 +19,22 @@ export function MapZoomControls({ size }: MapZoomControlsProps) {
 
   return (
     <div className={`absolute z-500 flex flex-col ${classes.zoomGroup} ${classes.gap}`}>
-      <div className="flex flex-col">
-        <button type="button" aria-label="Zoom in" onClick={() => map.zoomIn()} className={`${CONTROL} rounded-t-control ${classes.zoomIn}`}>
+      <div className={`flex flex-col ${classes.separateZoom ? classes.gap : ''}`}>
+        <button
+          type="button"
+          aria-label="Zoom in"
+          onClick={() => map.zoomIn()}
+          className={`${CONTROL} ${classes.separateZoom ? 'rounded-control' : 'rounded-t-control'} ${classes.zoomIn}`}
+        >
           <img src={zoomInIcon} alt="" className={classes.zoomInIcon} />
         </button>
-        <span aria-hidden className="h-px bg-black" />
-        <button type="button" aria-label="Zoom out" onClick={() => map.zoomOut()} className={`${CONTROL} rounded-b-control ${classes.zoomOut}`}>
+        {!classes.separateZoom && <span aria-hidden className="h-px bg-black" />}
+        <button
+          type="button"
+          aria-label="Zoom out"
+          onClick={() => map.zoomOut()}
+          className={`${CONTROL} ${classes.separateZoom ? 'rounded-control' : 'rounded-b-control'} ${classes.zoomOut}`}
+        >
           <img src={zoomOutIcon} alt="" className={classes.zoomOutIcon} />
         </button>
       </div>

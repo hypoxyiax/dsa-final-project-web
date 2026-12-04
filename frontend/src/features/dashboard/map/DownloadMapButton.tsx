@@ -16,7 +16,7 @@ export function DownloadMapButton({ size }: DownloadMapButtonProps) {
     <button
       type="button"
       onClick={handleClick}
-      className={`absolute z-500 flex cursor-pointer items-center rounded-card bg-primary font-extrabold text-white shadow-raised hover:brightness-110 ${classes.download}`}
+      className={`absolute z-500 flex cursor-pointer items-center bg-primary font-extrabold text-white shadow-raised hover:brightness-110 ${classes.download}`}
     >
       <img src={downloadIcon} alt="" className={classes.downloadIcon} />
       Download Map

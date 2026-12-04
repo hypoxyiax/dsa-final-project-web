@@ -14,14 +14,15 @@ interface MapLayersControlProps {
 
 /** Map Layers dropdown (Figma: Component 15, Default / Variant2). Open state and checkboxes are local state. */
 export function MapLayersControl({ open, onToggleOpen, visible, onToggleLayer, size }: MapLayersControlProps) {
+  const classes = MAP_SIZES[size];
   return (
-    <div className={`absolute z-500 w-36.5 text-ink ${MAP_SIZES[size].layers}`}>
+    <div className={`absolute z-500 w-36.5 text-ink ${classes.layers}`}>
       <button
         type="button"
         onClick={onToggleOpen}
         aria-expanded={open}
-        className={`flex h-7 w-full cursor-pointer items-center gap-1.5 bg-card pr-2 pl-2.5 text-caption font-semibold shadow-raised ${
-          open ? 'rounded-t-control' : 'rounded-control'
+        className={`flex w-full cursor-pointer items-center gap-1.5 bg-card text-caption font-semibold shadow-raised ${classes.buttonBox} ${
+          open ? classes.layersRadiusOpen : classes.layersRadius
         }`}
       >
         <img src={layersIcon} alt="" className="size-4.25" />
