@@ -5,8 +5,8 @@ import { SidebarItem } from './SidebarItem';
 
 /**
  * Global sidebar (Figma: Sidebar, Size=Collapsed | Expanded).
- * Starts collapsed to icons. Clicking an icon expands it; clicking outside,
- * pressing Escape or choosing a destination collapses it.
+ * Starts collapsed to icons. Hovering (or clicking an icon) expands it; moving the
+ * pointer away, clicking outside, pressing Escape or choosing a destination collapses it.
  * Nav items only navigate while expanded (flow doc, section G).
  */
 export function Sidebar() {
@@ -35,6 +35,8 @@ export function Sidebar() {
       )}
       <nav
         aria-label="Main"
+        onMouseEnter={expand}
+        onMouseLeave={collapse}
         className={[
           'absolute inset-y-0 left-0 z-40 flex flex-col overflow-hidden bg-navy transition-[width] duration-200',
           expanded ? 'w-sidebar-expanded px-6' : 'w-sidebar px-5',

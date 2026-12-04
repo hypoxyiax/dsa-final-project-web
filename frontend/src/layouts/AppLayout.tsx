@@ -18,7 +18,8 @@ export function AppLayout() {
         style={{ zoom: scale, width: `calc(100dvw / ${scale})`, height: `calc(100dvh / ${scale})` }}
       >
         <Sidebar />
-        <main className="absolute inset-y-0 right-0 left-sidebar overflow-auto">
+        {/* isolate keeps page layers (map panes, overlays) below the sidebar. */}
+        <main className="absolute inset-y-0 right-0 left-sidebar isolate overflow-auto">
           <Outlet />
         </main>
       </div>
