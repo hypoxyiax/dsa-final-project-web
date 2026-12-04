@@ -84,6 +84,10 @@
   --color-fact-to: #839a95;
   --color-care: #fafafb;
   --color-scrim: rgb(12 22 45 / 0.2);
+  /* Incident report step 03 */
+  --color-yes: #05af1e;
+  --color-notified: #cbe1c6;
+  --color-hint: #fbffca;
 
   /* Fonts */
   --font-sans: "Inter", system-ui, sans-serif;
@@ -126,6 +130,7 @@
   --shadow-chip-sm: 0 1px 2px 0 rgb(0 0 0 / 0.25);
   --shadow-field: inset 0 4px 4px 0 rgb(0 0 0 / 0.25);
   --shadow-dialog: 0 5px 10px 0 rgb(0 0 0 / 0.25);
+  --shadow-tile: 1px 1px 3px 0 rgb(0 0 0 / 0.25);
 
   /* Layout sizes (usable as w-*, h-*, size-*, p-*, etc.) */
   --spacing-sidebar: 111px;
@@ -187,6 +192,9 @@
   --spacing-care-steps: 284px;
   --spacing-guide: 1124px;
   --spacing-guide-h: 763px;
+  --spacing-hazard-tag: 212px;
+  --spacing-hazard-notes: 216px;
+  --spacing-evidence-h: 190px;
 
   /* Type sizes used by the sidebar brand and nav labels */
   --text-nav: 20px;

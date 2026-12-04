@@ -1,8 +1,11 @@
 import { Navigate, useParams } from 'react-router';
 import { StepProgress } from './components/StepProgress';
 import { isReportStepId, progressStageOf, reportStepPath } from './steps';
+import { AuthoritiesStep } from './steps/AuthoritiesStep';
+import { DetailsStep } from './steps/DetailsStep';
+import { EvidenceStep } from './steps/EvidenceStep';
 import { IncidentPriorityStep } from './steps/IncidentPriorityStep';
-import { PendingStep } from './steps/PendingStep';
+import { LocationStep } from './steps/LocationStep';
 import { ReporterInfoStep } from './steps/ReporterInfoStep';
 import type { ReportStepId } from './types';
 
@@ -12,8 +15,14 @@ function StepContent({ step }: { step: ReportStepId }) {
       return <ReporterInfoStep />;
     case '2':
       return <IncidentPriorityStep />;
-    default:
-      return <PendingStep step={step} />;
+    case '3-1':
+      return <AuthoritiesStep />;
+    case '3-2':
+      return <LocationStep />;
+    case '3-3':
+      return <DetailsStep />;
+    case '3-4':
+      return <EvidenceStep />;
   }
 }
 
