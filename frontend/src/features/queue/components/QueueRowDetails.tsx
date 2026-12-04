@@ -12,12 +12,12 @@ interface QueueRowDetailsProps {
 export function QueueRowDetails({ entry, tinted }: QueueRowDetailsProps) {
   return (
     <div
-      className={`mx-4.75 flex justify-between rounded-tile py-7 pr-6.5 pl-4.5 text-base text-black ${
+      className={`mx-4.75 flex justify-between rounded-tile py-7 pr-5 pl-4.5 text-lg text-black ${
         tinted ? 'bg-white' : 'bg-status-dispatched/45'
       }`}
     >
-      <dl className="grid grid-cols-[auto_auto_auto_1fr] items-start gap-x-2 gap-y-7">
-        <img src={scheduleIcon} alt="" className="mt-0.5 h-3.75 w-5.5" />
+      <dl className="grid grid-cols-[auto_auto_auto_1fr] items-start gap-x-2 gap-y-6 whitespace-nowrap">
+        <img src={scheduleIcon} alt="" className="mt-1 h-4.5 w-6.5" />
         <dt className="font-bold">Schedule</dt>
         <span aria-hidden>:</span>
         <dd>
@@ -25,14 +25,14 @@ export function QueueRowDetails({ entry, tinted }: QueueRowDetailsProps) {
           <br />
           {entry.scheduleTime}
         </dd>
-        <img src={siteIcon} alt="" className="-mt-1 size-6.25" />
+        <img src={siteIcon} alt="" className="-mt-0.5 size-7.5" />
         <dt className="font-bold">Site</dt>
         <span aria-hidden>:</span>
         <dd>{entry.site}</dd>
       </dl>
       <div className="flex flex-col items-center gap-4">
-        <span className="text-lg font-bold">Queue No.</span>
-        <span className="flex h-9.25 w-39.75 items-center justify-center rounded-field border border-black bg-white">
+        <span className="text-xl font-bold">Queue No.</span>
+        <span className="flex h-10 w-42 items-center justify-center rounded-field border border-black bg-white">
           {entry.queueNumber}
         </span>
       </div>
