@@ -1,11 +1,11 @@
 import type { ButtonHTMLAttributes } from 'react';
 
 type ButtonVariant = 'primary' | 'outline' | 'muted';
-type ButtonSize = 'md' | 'popup';
+type ButtonSize = 'md' | 'popup' | 'wide';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
-  /** md: form Back/Continue. popup: the wide buttons in the Submitted popup. */
+  /** md: form Back/Continue. popup: the Submitted popup buttons. wide: Download PDF on the guides. */
   size?: ButtonSize;
 }
 
@@ -18,6 +18,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
 const SIZES: Record<ButtonSize, string> = {
   md: 'h-13.5 w-46.75 border border-navy/40 text-button font-bold shadow-raised',
   popup: 'flex h-13.75 w-55.75 items-center justify-center gap-2.5',
+  wide: 'flex h-14 w-70.25 items-center justify-center gap-3.5 text-button font-bold shadow-raised',
 };
 
 /** Rounded action button (Figma: Continue / Back, Copy Reference / Track Status). */

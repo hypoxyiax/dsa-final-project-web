@@ -54,3 +54,22 @@ export interface FirstAidContent {
   dos: readonly CareItem[];
   donts: readonly CareItem[];
 }
+
+export type GuidePhase = 'before' | 'during' | 'after';
+
+export interface GuideSection {
+  title: string;
+  items: readonly string[];
+}
+
+export interface GuidePhaseContent {
+  /** Italic lead sentence shown above the sections on some guides. */
+  intro?: string;
+  sections: readonly GuideSection[];
+}
+
+export interface DisasterGuide {
+  topic: InfoTopic;
+  title: string;
+  phases: Record<GuidePhase, GuidePhaseContent>;
+}

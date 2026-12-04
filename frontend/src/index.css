@@ -184,6 +184,8 @@
   --spacing-first-aid-modal: 1089px;
   --spacing-first-aid-modal-h: 783px;
   --spacing-care-steps: 284px;
+  --spacing-guide: 1124px;
+  --spacing-guide-h: 763px;
 
   /* Type sizes used by the sidebar brand and nav labels */
   --text-nav: 20px;
@@ -231,6 +233,7 @@
   --tracking-stat: 2.24px;
   --tracking-eyebrow: 1.54px;
   --tracking-day: 0.88px;
+  --tracking-guide: -0.16px;
 }
 
 body {

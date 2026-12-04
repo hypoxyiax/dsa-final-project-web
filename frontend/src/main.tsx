@@ -11,6 +11,7 @@ import '@fontsource/roboto/400-italic.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/600.css';
 import '@fontsource/roboto/700.css';
+import '@fontsource/roboto/700-italic.css';
 import '@fontsource/roboto/800.css';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/work-sans/600.css';
