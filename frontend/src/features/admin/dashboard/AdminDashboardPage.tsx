@@ -36,7 +36,7 @@ export function AdminDashboardPage() {
         <DemographicCards base={base} />
         {afterTyphoon ? (
           // No admin Queue frame yet, so the arrow stays unconnected.
-          <QueueBanner status={QUEUE_STATUS} queueTo={null} />
+          <QueueBanner status={QUEUE_STATUS} queueTo={ADMIN_ROUTES.queue} />
         ) : (
           <WeatherCard weatherTo={ADMIN_ROUTES.dashboardDuringTyphoon} heightClass="h-weather" />
         )}

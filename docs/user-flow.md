@@ -422,7 +422,8 @@ A1b. ADMIN DASHBOARD - AFTER TYPHOON  (/admin/dashboard/typhoon)
 Figma: 895:21713. Same as A1 with the public Now Serving banner in place of
 the weather card, like public /dashboard/typhoon.
 - Demographic cards -> A2 under /admin/dashboard/typhoon/demographics.
-- Now Serving arrow [UNCONNECTED] until an admin Queue frame exists.
+- Now Serving arrow -> /admin/queue: the public Queue screen (36-38) shown
+  in the admin layout, like the A8 shared screens.
 
 A2. ADMIN DEMOGRAPHICS  (/admin/dashboard/demographics?view=...)
 Figma: 983:9238. Same panel as public screen 2, over the admin dashboard.

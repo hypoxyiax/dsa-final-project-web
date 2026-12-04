@@ -10,6 +10,7 @@ import { FirstAidRoute } from '../info-center/FirstAidRoute';
 import { InfoCenterDashboard } from '../info-center/InfoCenterDashboard';
 import { InfoCenterLayout } from '../info-center/InfoCenterLayout';
 import { InfoGuideRoute } from '../info-center/InfoGuideRoute';
+import { QueuePage } from '../queue/QueuePage';
 import { RecordsPage } from '../records/RecordsPage';
 import { AdminDashboardPage } from './dashboard/AdminDashboardPage';
 import { InventoryLayout } from './inventory/InventoryLayout';
@@ -30,6 +31,7 @@ export const adminRoutes: RouteObject = {
     // AdminLayout's route base keeps their links under /admin.
     { path: ADMIN_ROUTES.evacuation, element: <EvacuationPage /> },
     { path: ADMIN_ROUTES.records, element: <RecordsPage /> },
+    { path: ADMIN_ROUTES.queue, element: <QueuePage /> },
     {
       path: ADMIN_ROUTES.incidentReport,
       element: <IncidentReportLayout />,
