@@ -1,7 +1,8 @@
 import raisedSearchIcon from '../assets/hotlines/search.png';
 import insetSearchIcon from '../assets/records/search.svg';
+import pillSearchIcon from '../assets/admin/inventory/search.svg';
 
-type SearchInputVariant = 'raised' | 'compact' | 'inset' | 'wide';
+type SearchInputVariant = 'raised' | 'compact' | 'inset' | 'wide' | 'pill';
 
 interface SearchInputProps {
   placeholder: string;
@@ -9,11 +10,11 @@ interface SearchInputProps {
   label: string;
   /** Leave out for a static box that only shows the placeholder (not clickable yet). */
   onSearch?: (query: string) => void;
-  /** raised: Hotlines search box. compact: Track Status search. inset: Historical Records search well. wide: Queue search. */
+  /** raised: Hotlines search box. compact: Track Status search. inset: Historical Records search well. wide: Queue search. pill: admin Inventory navy search bar. */
   variant?: SearchInputVariant;
 }
 
-const VARIANTS: Record<SearchInputVariant, { box: string; icon: string; iconSrc: string; input: string }> = {
+const VARIANTS: Record<SearchInputVariant, { box: string; icon: string; iconSrc: string; input: string; ink?: string; muted?: string }> = {
   raised: {
     box: 'h-12.5 w-search gap-4 rounded-search bg-card px-4.75 shadow-raised',
     icon: 'size-6.75',
@@ -38,6 +39,14 @@ const VARIANTS: Record<SearchInputVariant, { box: string; icon: string; iconSrc:
     iconSrc: insetSearchIcon,
     input: 'text-xl placeholder:text-black/45',
   },
+  pill: {
+    box: 'h-15 w-173.25 gap-4.5 rounded-full bg-navy pr-6 pl-6.25',
+    icon: 'h-8.5 w-7.5',
+    iconSrc: pillSearchIcon,
+    input: 'text-base placeholder:text-white/40',
+    ink: 'text-white',
+    muted: 'text-white/40',
+  },
 };
 
 /** Rounded search field with a magnifier. */
@@ -48,7 +57,7 @@ export function SearchInput({ placeholder, label, onSearch, variant = 'raised' }
     return (
       <div className={`flex shrink-0 items-center ${styles.box}`}>
         <img src={styles.iconSrc} alt="" className={`shrink-0 ${styles.icon}`} />
-        <span className={`truncate text-placeholder ${styles.input}`}>{placeholder}</span>
+        <span className={`truncate ${styles.muted ?? 'text-placeholder'} ${styles.input}`}>{placeholder}</span>
       </div>
     );
   }
@@ -61,7 +70,7 @@ export function SearchInput({ placeholder, label, onSearch, variant = 'raised' }
         aria-label={label}
         placeholder={placeholder}
         onChange={(event) => onSearch(event.target.value)}
-        className={`min-w-0 flex-1 bg-transparent text-ink outline-none ${styles.input}`}
+        className={`min-w-0 flex-1 bg-transparent outline-none ${styles.ink ?? 'text-ink'} ${styles.input}`}
       />
     </label>
   );

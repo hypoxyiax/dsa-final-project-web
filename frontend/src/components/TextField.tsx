@@ -16,7 +16,7 @@ interface TextFieldProps {
 
 const LABEL: Record<TextFieldVariant, string> = {
   inset: 'mb-3.25 text-lg font-bold',
-  raised: 'mb-2.5 text-label font-medium',
+  raised: 'mb-1.5 text-lg leading-tight font-medium',
 };
 
 /** Static form field from the Figma frames: label, box, icon and placeholder text. Not editable yet. */
@@ -47,7 +47,7 @@ export function TextField({
         ) : (
           icon && <img src={icon} alt="" className={`shrink-0 ${iconClass}`} />
         )}
-        <span className="truncate pr-5 text-label text-placeholder">{placeholder}</span>
+        <span className="truncate pr-5 text-lg text-placeholder">{placeholder}</span>
       </div>
     </div>
   );

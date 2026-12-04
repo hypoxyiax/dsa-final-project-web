@@ -35,7 +35,7 @@ export function PopulationDonut({ focus, centerLabel }: PopulationDonutProps) {
   const firstLineY = CY - ((words.length - 1) * lineHeight) / 2;
 
   return (
-    <svg viewBox="0 0 520 340" className="mt-5 -ml-9 h-85 w-130 overflow-visible" role="img" aria-label="Share of the barangay population">
+    <svg viewBox="0 0 520 340" className="h-93.5 w-143 shrink-0 overflow-visible" role="img" aria-label="Share of the barangay population">
       {SLICES.map(({ group, start, end }) => (
         <path
           key={group.key}
@@ -43,7 +43,7 @@ export function PopulationDonut({ focus, centerLabel }: PopulationDonutProps) {
           className={`${DEMOGRAPHIC_APPEARANCE[group.key].fill} ${overview || group.key === focus ? '' : 'opacity-25'}`}
         />
       ))}
-      <circle cx={CX} cy={CY} r={INNER} className={overview ? 'fill-white' : 'fill-panel-grey'} />
+      <circle cx={CX} cy={CY} r={INNER} className="fill-white" />
       <text className="fill-black text-xl font-bold" textAnchor="middle" dominantBaseline="central">
         {words.map((word, index) => (
           <tspan key={word} x={CX} y={firstLineY + index * lineHeight}>

@@ -16,19 +16,19 @@ interface DemographicsPanelProps {
 
 const format = (value: number) => value.toLocaleString('en-US');
 
-/** Grey chart area: donut, two stat tiles and the group's description (Figma: Demographic variants). */
+/** Chart area: donut, two stat tiles and the group's description (Figma: Demographic variants). */
 export function DemographicsPanel({ view }: DemographicsPanelProps) {
   const overview = view.key === 'population';
   const count = overview ? PRIORITY_RESIDENTS : countFor(view.key);
   const bg = DEMOGRAPHIC_APPEARANCE[view.key].bg;
 
   return (
-    <div role="tabpanel" className="flex flex-1 flex-col bg-panel-grey px-10 pt-2.5 pb-10">
+    <div role="tabpanel" className="flex flex-1 flex-col px-6 pt-2.5 pb-4">
       <p className="text-xs">Share of the barangay population · as of {POPULATION_AS_OF}</p>
 
-      <div className="mt-2 flex flex-1 items-start justify-between pr-1">
+      <div className="flex flex-1 items-center justify-evenly">
         <PopulationDonut focus={view.key} centerLabel={view.centerLabel} />
-        <div className="mt-2.5 flex flex-col gap-6.5">
+        <div className="flex flex-col gap-6.5">
           <StatTile
             bg={bg}
             title={overview ? 'Priority sectors' : 'Share of population'}

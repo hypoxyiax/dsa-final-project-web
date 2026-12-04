@@ -10,6 +10,7 @@ import { reportStepPath } from '../steps';
 import type { IncidentPriority } from '../types';
 import { PriorityBanner } from './PriorityBanner';
 import { ReferenceNumberBox } from './ReferenceNumberBox';
+import { useWithBase } from '../../../lib/routeBase';
 
 interface SubmittedReportModalProps {
   priority: IncidentPriority;
@@ -20,6 +21,7 @@ interface SubmittedReportModalProps {
 /** "Incident Report Submitted!" popup over step 03.4 (flow screens 14-17). Only the banner varies by priority. */
 export function SubmittedReportModal({ priority, onClose }: SubmittedReportModalProps) {
   const navigate = useNavigate();
+  const withBase = useWithBase();
 
   const handleCopy = () => {
     // TODO(unconnected): Copy Reference has no action yet (flow doc, screens 14-17).
@@ -45,14 +47,14 @@ export function SubmittedReportModal({ priority, onClose }: SubmittedReportModal
             <img src={copyIcon} alt="" className="size-6" />
             Copy Reference
           </Button>
-          <Button size="popup" onClick={() => void navigate(ROUTES.trackStatus)} className="text-base font-extrabold">
+          <Button size="popup" onClick={() => void navigate(withBase(ROUTES.trackStatus))} className="text-base font-extrabold">
             <img src={clockIcon} alt="" className="size-6" />
             Track Status
           </Button>
         </div>
         <button
           type="button"
-          onClick={() => void navigate(reportStepPath('1'))}
+          onClick={() => void navigate(withBase(reportStepPath('1')))}
           className="mt-5 cursor-pointer text-base font-extrabold text-black underline decoration-1 underline-offset-6 hover:text-primary"
         >
           DONE • Return to Form

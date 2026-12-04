@@ -6,8 +6,11 @@ interface CardProps {
   icon?: ReactNode;
   /** Element shown at the right of the header, such as an icon link. */
   action?: ReactNode;
-  /** "dashboard" is the light Main Dashboard panel; "info" is the white Information Center panel. */
-  variant?: 'dashboard' | 'info';
+  /**
+   * "dashboard" is the light Main Dashboard panel; "info" is the white Information Center panel;
+   * "admin" is the Admin Dashboard panel (larger title; pass the background in className).
+   */
+  variant?: 'dashboard' | 'info' | 'admin';
   className?: string;
   bodyClassName?: string;
   children: ReactNode;
@@ -17,10 +20,17 @@ const VARIANT = {
   dashboard: {
     section: 'rounded-card border border-black/4 bg-card shadow-card',
     header: 'h-panel-header border-navy px-5',
+    title: 'text-base',
   },
   info: {
     section: 'rounded-info bg-white shadow-raised',
     header: 'h-12.25 border-ink/30 pr-5 pl-4.25',
+    title: 'text-base',
+  },
+  admin: {
+    section: 'rounded-card border border-black/4 shadow-card',
+    header: 'h-13.5 border-navy px-8',
+    title: 'text-reference',
   },
 } as const;
 
@@ -32,7 +42,7 @@ export function Card({ title, icon, action, variant = 'dashboard', className = '
       <header className={`flex shrink-0 items-center justify-between border-b ${styles.header}`}>
         <div className="flex items-center gap-3.5">
           {icon}
-          <h2 className="font-display text-base leading-none font-extrabold tracking-heading text-navy uppercase">
+          <h2 className={`font-display ${styles.title} leading-none font-extrabold tracking-heading text-navy uppercase`}>
             {title}
           </h2>
         </div>

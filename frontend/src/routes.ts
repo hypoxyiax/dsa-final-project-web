@@ -33,3 +33,23 @@ export type FirstAidId = 'wounded-bleeding' | 'hands-only-cpr' | 'choking' | 'bo
 
 /** /information-center/first-aid/choking, ... */
 export const firstAidPath = (id: FirstAidId) => `${ROUTES.infoCenter}/first-aid/${id}`;
+
+/** Admin route paths (Desktop - Admin page). Every admin route starts with /admin. */
+export const ADMIN_ROUTES = {
+  root: '/admin',
+  dashboard: '/admin/dashboard',
+  /** Admin Dashboard - After Typhoon. */
+  dashboardTyphoon: '/admin/dashboard/typhoon',
+  dashboardDuringTyphoon: '/admin/dashboard/during-typhoon',
+  evacuation: '/admin/evacuation-plans',
+  records: '/admin/historical-records',
+  incidentReport: '/admin/incident-report',
+  infoCenter: '/admin/information-center',
+  /** Reached from the Information Center's See More Hotlines. */
+  hotlines: '/admin/hotlines',
+  inventory: '/admin/inventory',
+  inventoryDashboard: '/admin/inventory/dashboard',
+  inventoryItems: '/admin/inventory/items',
+  inventoryBundles: '/admin/inventory/bundles',
+  inventoryLog: '/admin/inventory/log',
+} as const;

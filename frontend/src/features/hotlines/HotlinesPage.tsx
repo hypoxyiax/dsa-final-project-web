@@ -5,13 +5,15 @@ import { hotlinesPath } from '../../routes';
 import { HotlinesHeader } from './components/HotlinesHeader';
 import { HotlineTabs } from './components/HotlineTabs';
 import { SectionHeading } from './components/SectionHeading';
+import { useWithBase } from '../../lib/routeBase';
 
 /**
  * Hotlines (flow screens 18-22). One page for all five tabs; /hotlines/:agency picks the tab and data.
  */
 export function HotlinesPage() {
   const { agency } = useParams();
-  if (!isHotlineAgency(agency)) return <Navigate to={hotlinesPath('police')} replace />;
+  const withBase = useWithBase();
+  if (!isHotlineAgency(agency)) return <Navigate to={withBase(hotlinesPath('police'))} replace />;
 
   const label = HOTLINE_AGENCIES.find((item) => item.key === agency)?.label ?? '';
 

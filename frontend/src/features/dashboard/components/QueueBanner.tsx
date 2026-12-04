@@ -5,10 +5,18 @@ import type { QueueStatus } from '../../../types/dashboard';
 
 interface QueueBannerProps {
   status: QueueStatus;
+  /** Where the arrow leads. Defaults to the public Queue; null renders an unconnected button. */
+  queueTo?: string | null;
 }
 
+const ARROW_CLASS = 'flex h-full w-queue-link shrink-0 items-center justify-center bg-navy hover:brightness-125';
+
 /** "Now Serving" relief-goods queue banner (Figma 413:568). Takes the weather card's slot after a typhoon. */
-export function QueueBanner({ status }: QueueBannerProps) {
+export function QueueBanner({ status, queueTo = ROUTES.queue }: QueueBannerProps) {
+  const handleUnconnected = () => {
+    // TODO(unconnected): no admin Queue screen yet.
+  };
+
   return (
     <section
       aria-label="Relief goods queue"
@@ -35,13 +43,15 @@ export function QueueBanner({ status }: QueueBannerProps) {
         <span>{status.upNext}</span>
       </div>
 
-      <Link
-        to={ROUTES.queue}
-        aria-label="Open relief goods queue"
-        className="flex h-full w-queue-link shrink-0 items-center justify-center bg-navy hover:brightness-125"
-      >
-        <img src={chevronIcon} alt="" className="h-13 w-8" />
-      </Link>
+      {queueTo === null ? (
+        <button type="button" onClick={handleUnconnected} aria-label="Open relief goods queue" className={`${ARROW_CLASS} cursor-pointer`}>
+          <img src={chevronIcon} alt="" className="h-13 w-8" />
+        </button>
+      ) : (
+        <Link to={queueTo} aria-label="Open relief goods queue" className={ARROW_CLASS}>
+          <img src={chevronIcon} alt="" className="h-13 w-8" />
+        </Link>
+      )}
     </section>
   );
 }

@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import playIcon from '../../../assets/info-center/play.svg';
 import { firstAidPath } from '../../../routes';
 import type { FirstAidProcedure } from '../../../types/infoCenter';
+import { useWithBase } from '../../../lib/routeBase';
 
 interface FirstAidButtonProps {
   procedure: FirstAidProcedure;
@@ -9,9 +10,10 @@ interface FirstAidButtonProps {
 
 /** Navy row that opens a first-aid procedure. */
 export function FirstAidButton({ procedure }: FirstAidButtonProps) {
+  const withBase = useWithBase();
   return (
     <Link
-      to={firstAidPath(procedure.id)}
+      to={withBase(firstAidPath(procedure.id))}
       className="flex h-aid-button items-center rounded-aid bg-navy pr-5.25 pl-6 shadow-raised transition-transform hover:scale-[1.01]"
     >
       <span className="flex w-13 shrink-0">

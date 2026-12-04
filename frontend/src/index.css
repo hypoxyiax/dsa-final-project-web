@@ -51,6 +51,11 @@
   /* Incident Report */
   --color-step-muted: #877d7d;
   --color-field-border: #b7b5b5;
+  --color-field-fill: #f8fafc;
+  --color-catalog-ink: #5c6978;
+  --color-catalog-border: #dbe3eb;
+  --color-stepper-border: #ccd6e0;
+  --color-hint-ink: #4d5c6e;
   --color-warning: #ffa600;
   /* Submitted popup */
   --color-check: #109a7c;
@@ -88,12 +93,45 @@
   --color-yes: #05af1e;
   --color-notified: #cbe1c6;
   --color-hint: #fbffca;
+  /* Admin dashboard (Desktop - Admin) */
+  --color-stock-food: #164a70;
+  --color-stock-medical: #b4532a;
+  --color-stock-rescue: #4e82a4;
+  --color-stock-other: #8b83c9;
+  --color-legend-ink: #1b1717;
+  --color-activity-border: rgb(16 26 46 / 0.1);
+  --color-alert-bg: rgb(253 221 162 / 0.52);
+  --color-alert-icon-bg: #f3ce97;
+  --color-alert-title: #b6630b;
+  --color-alert-body: #ae8073;
+  --color-outflow-bg: rgb(255 243 222 / 0.53);
+  --color-outflow-ink: #b26a1d;
+  --color-inflow-bg: #e8f6ef;
+  --color-inflow-ink: #62914e;
+  /* Admin Inventory overview */
+  --color-trend-up: #3a913d;
+  --color-ready-ink: #8796a8;
+  --color-attention-ink: #d99720;
+  --color-deployed-ink: #93add2;
+  /* Admin Inventory item status badges */
+  --color-status-in: rgb(119 255 187 / 0.67);
+  --color-status-in-ink: #144c00;
+  --color-status-low: rgb(230 227 48 / 0.7);
+  --color-status-low-ink: #656302;
+  --color-status-low-dot: #b05c08;
+  --color-status-deployed: #eeeeff;
+  --color-status-deployed-ink: #5558a9;
+  --color-status-none: rgb(255 80 80 / 0.37);
+  --color-status-none-ink: #720909;
+  --color-status-none-dot: #b3211c;
 
   /* Fonts */
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Roboto", system-ui, sans-serif;
   --font-brand: "Instrument Serif", serif;
   --font-heading: "Work Sans", system-ui, sans-serif;
+  /* Admin Inventory tab labels */
+  --font-tab: "Kedebideri", system-ui, sans-serif;
 
   /* Radii */
   --radius-card: 10px;
@@ -115,6 +153,8 @@
   --radius-dialog: 30px;
   --radius-queue: 58px;
   --radius-request: 13px;
+  --radius-field: 12px;
+  --radius-form: 54px;
 
   /* Shadows */
   --shadow-card: 0 2px 4px 1px rgb(0 0 0 / 0.25);
@@ -177,7 +217,6 @@
   --spacing-records-search: 434px;
   --spacing-records-filter: 142px;
   --spacing-records-photo: 326px;
-  --spacing-report: 1080px;
   --spacing-report-card-h: 681px;
   --spacing-report-field: 462px;
   --spacing-popup: 594px;
@@ -230,8 +269,12 @@
   --text-reference: 22px;
   --text-ticket-id: 40px;
   --text-ticket-id--line-height: normal;
+  --text-log-title: 38px;
+  --text-bundle-total: 68px;
+  --text-form-title: 32px;
   --text-display: 40px;
   --text-stat-label: 20px;
+  --text-page-title: 26px;
   --text-stat-value: 46px;
   --text-slide-title: 32px;
   --text-slide-title--line-height: 35px;

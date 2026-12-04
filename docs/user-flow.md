@@ -5,7 +5,8 @@ SCENARIO
 The first screen presented to the user is Main Dashboard.
 Main Dashboard - After Typhoon is an alternative, event-dependent entry
 screen, not a screen that must follow the normal dashboard.
-This document describes the Desktop page only, not Desktop - Admin or Mobile.
+Sections 1-38 describe the Desktop page. The ADMIN VIEW section at the end
+describes the Desktop - Admin page. Mobile is not covered.
 
 HOW TO READ THIS DOCUMENT
 -> means a screen destination.
@@ -376,3 +377,112 @@ Reporting completion is blocked by the 03.1 / 03.2 loop.
 The after-typhoon dashboard is an intentional alternative scenario.
 No prototype connections or starting-point settings were changed in
 preparing this document.
+
+
+ADMIN VIEW — DESKTOP - ADMIN PAGE
+============================================================
+Built under /admin with AdminLayout + AdminSidebar, separate from the
+public screens above. Static UI only: no backend, no form logic.
+Controls without a destination are [UNCONNECTED] and keep a
+// TODO(unconnected) handler. Screens are added here as frames are built.
+
+ADMIN GLOBAL NAVIGATION (A)
+Shown on every admin screen, collapsed to icons by default and expanded on
+hover, like the public sidebar (same look, states and behavior). Collapsed
+icons expand the sidebar; expanded items navigate.
+- Home -> /admin/dashboard.
+- Evacuation Plans -> /admin/evacuation-plans.
+- Historical Records -> /admin/historical-records.
+- Incident Report -> /admin/incident-report.
+- Information Center -> /admin/information-center.
+- Inventory -> /admin/inventory (admin only).
+/admin and any unknown /admin path go to /admin/dashboard.
+
+A1. ADMIN DASHBOARD  (/admin/dashboard)
+Figma: Admin Dashboard - During Typhoon (895:17480). Admin entry screen.
+Navigation: A.
+Same as public Main Dashboard: demographic cards row, weather/news carousel
+(arrows [STATE ONLY]).
+Different from public Main Dashboard:
+- No Emergency Hotlines, Incidents counts, Barangay Map or Nearest Evacuation.
+- Inventory stat cards: Total Items, Ready Bundles, Low Stock Alert, Deployed.
+  No connected destination.
+- Incidents panel with detailed cards (type chip, reporter, location,
+  preview, time), Figma component 895:6795. Hover expands a card (contact
+  and Details From Reporter) and shrinks the others to colored bars; click
+  pins it open, click again closes it [STATE ONLY].
+- Stock Distribution panel: Stock Levels by Category bar and legend;
+  Live Activity low-stock alert and activity rows. No connected destination.
+Buttons:
+- Demographic cards -> A2 Admin Demographics, on the clicked card's tab.
+- Weather card -> A3 Admin weather panel.
+- Weather arrows -> weather/news slides [STATE ONLY].
+
+A1b. ADMIN DASHBOARD - AFTER TYPHOON  (/admin/dashboard/typhoon)
+Figma: 895:21713. Same as A1 with the public Now Serving banner in place of
+the weather card, like public /dashboard/typhoon.
+- Demographic cards -> A2 under /admin/dashboard/typhoon/demographics.
+- Now Serving arrow [UNCONNECTED] until an admin Queue frame exists.
+
+A2. ADMIN DEMOGRAPHICS  (/admin/dashboard/demographics?view=...)
+Figma: 983:9238. Same panel as public screen 2, over the admin dashboard.
+- Tabs -> local tab state. Exit -> the admin dashboard it opened from.
+
+A3. ADMIN WEATHER PANEL  (/admin/dashboard/during-typhoon)
+Figma: 895:21963. Same panel as public screen 3, over the admin dashboard.
+- Exit -> /admin/dashboard. Other controls as public screen 3.
+
+INVENTORY BRANCH (admin only)
+Inventory tabs (T), shown on every Inventory page under the tab bar:
+Dashboard -> /admin/inventory/dashboard; Items -> /admin/inventory/items;
+Bundles -> /admin/inventory/bundles; Log -> /admin/inventory/log.
+Sidebar Inventory -> /admin/inventory, which lands on the Dashboard tab.
+
+A4. INVENTORY - DASHBOARD  (/admin/inventory/dashboard)
+Figma: 895:17680. Navigation: A + T; Dashboard tab [CURRENT].
+- Overview cards (Total Items, Ready Bundles, Low Stock Alert, Deployed):
+  no connected destination.
+- Stock Distribution "..." menu [UNCONNECTED].
+- Live Activity alert and activity cards: no connected destination.
+
+A5. INVENTORY - ITEMS  (/admin/inventory/items[?category=...])
+Figma: 895:17836 (All), 895:17983 (Food & Water),
+895:18201 (Medical), 895:18111 (Rescue Gear),
+895:18293 (Others, empty).
+Navigation: A + T; Items [CURRENT].
+- Category chips All / Food & Water / Medical / Rescue Gear / Others ->
+  same page filtered by ?category=food|medical|rescue|other (All clears it).
+  "N items found" follows the filter.
+- Search items [UNCONNECTED].
+- Filter & Sort / Export CSV [UNCONNECTED].
+- Add -> Add new item popup (895:17618), as an overlay.
+- Edit Details -> Edit item popup (895:17649) for that row, as an overlay.
+  Popups: fields are display-only; Cancel / Exit / Esc close;
+  Add item / Save Changes close [UNCONNECTED]. The third field's label is
+  "Expiration date" (the design repeats "SKU code").
+
+A6. INVENTORY - BUNDLES  (/admin/inventory/bundles)
+Figma: 895:18429. Navigation: A + T; Bundles [CURRENT].
+- Ready Bundles summary card; Add -> Add bundle popup (895:19199), as an
+  overlay. Popup: fields, checkboxes and − / + are display-only
+  [UNCONNECTED]; Cancel / Exit / Esc close; Add bundle closes
+  [UNCONNECTED].
+- Bundle cards (Family Relief, Emergency Medical, Evacuation Center) with
+  Ready / Low Stock pills: no connected destination.
+
+A7. INVENTORY - LOG  (/admin/inventory/log)
+Figma: 895:18364. Navigation: A + T; Log [CURRENT].
+- Low-stock alert and stock movement cards: no connected destination.
+
+A8. SHARED SCREENS  (same content as the public view)
+Evacuation Plans, Historical Records, Incident Report and Information Center
+are the public screens shown in the admin layout, with the same controls and
+behavior as public screens 5-34 (imported, not copied):
+- /admin/evacuation-plans, /admin/historical-records.
+- /admin/incident-report/1 ... 3-4, /admin/incident-report/track-status,
+  Submitted popups.
+- /admin/information-center, guides (/admin/information-center/:topic) and
+  first-aid panels (/admin/information-center/first-aid/:aid).
+- /admin/hotlines/:agency, reached from See More Hotlines.
+Their links stay under /admin: AdminLayout sets a route base ("/admin")
+that the shared screens put in front of their paths (empty on public).
