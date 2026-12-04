@@ -42,7 +42,7 @@ export function ItemRow({ item, onEdit }: ItemRowProps) {
       <button
         type="button"
         onClick={onEdit}
-        className="flex cursor-pointer items-center gap-1.5 justify-self-start text-sm font-bold text-primary hover:underline"
+        className="flex cursor-pointer items-center gap-1.5 justify-self-end text-sm font-bold text-primary hover:underline"
       >
         Edit Details
         <span aria-hidden className="text-2xl leading-none font-normal">
