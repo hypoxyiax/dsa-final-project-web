@@ -46,4 +46,8 @@ export const ADMIN_ROUTES = {
   incidentReport: '/admin/incident-report',
   infoCenter: '/admin/information-center',
   inventory: '/admin/inventory',
+  inventoryDashboard: '/admin/inventory/dashboard',
+  inventoryItems: '/admin/inventory/items',
+  inventoryBundles: '/admin/inventory/bundles',
+  inventoryLog: '/admin/inventory/log',
 } as const;

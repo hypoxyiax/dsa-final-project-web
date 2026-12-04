@@ -430,3 +430,17 @@ Figma: 983:9238. Same panel as public screen 2, over the admin dashboard.
 A3. ADMIN WEATHER PANEL  (/admin/dashboard/during-typhoon)
 Figma: 895:21963. Same panel as public screen 3, over the admin dashboard.
 - Exit -> /admin/dashboard. Other controls as public screen 3.
+
+INVENTORY BRANCH (admin only)
+Inventory tabs (T), shown on every Inventory page under the tab bar:
+Dashboard -> /admin/inventory/dashboard; Items -> /admin/inventory/items;
+Bundles -> /admin/inventory/bundles; Log -> /admin/inventory/log.
+Sidebar Inventory -> /admin/inventory, which lands on the Dashboard tab.
+
+A4. INVENTORY - DASHBOARD  (/admin/inventory/dashboard)
+Figma: 895:17680. Navigation: A + T; Dashboard tab [CURRENT].
+- Overview cards (Total Items, Ready Bundles, Low Stock Alert, Deployed):
+  no connected destination.
+- Stock Distribution "..." menu [UNCONNECTED].
+- Live Activity alert and activity cards: no connected destination.
+Items, Bundles and Log show placeholders until their frames are built.

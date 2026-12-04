@@ -103,12 +103,19 @@
   --color-outflow-ink: #b26a1d;
   --color-inflow-bg: #e8f6ef;
   --color-inflow-ink: #62914e;
+  /* Admin Inventory overview */
+  --color-trend-up: #3a913d;
+  --color-ready-ink: #8796a8;
+  --color-attention-ink: #d99720;
+  --color-deployed-ink: #93add2;
 
   /* Fonts */
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Roboto", system-ui, sans-serif;
   --font-brand: "Instrument Serif", serif;
   --font-heading: "Work Sans", system-ui, sans-serif;
+  /* Admin Inventory tab labels */
+  --font-tab: "Kedebideri", system-ui, sans-serif;
 
   /* Radii */
   --radius-card: 10px;

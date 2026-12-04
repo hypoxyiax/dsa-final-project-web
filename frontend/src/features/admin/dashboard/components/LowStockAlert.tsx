@@ -1,20 +1,41 @@
 import alertIcon from '../../../../assets/admin/dashboard/alert.svg';
 
+const SIZE = {
+  /** Inside the admin dashboard's Stock Distribution panel. */
+  dashboard: {
+    box: 'h-15.75 gap-3.5 border-black/10 px-2.75 shadow-chip-sm',
+    icon: 'size-11.75',
+    glyph: 'h-6.5 w-1.25',
+    title: 'text-xl',
+    detail: 'text-base',
+  },
+  /** Full-width banner on the Inventory overview. */
+  inventory: {
+    box: 'h-17.75 gap-3.5 border-black/22 pl-6 shadow-control',
+    icon: 'size-13',
+    glyph: 'h-7.25 w-1.5',
+    title: 'text-lg',
+    detail: 'text-sm',
+  },
+} as const;
+
 interface LowStockAlertProps {
   title: string;
   detail: string;
+  size?: keyof typeof SIZE;
 }
 
-/** Amber "items are running low" banner at the top of Live Activity. */
-export function LowStockAlert({ title, detail }: LowStockAlertProps) {
+/** Amber "items are running low" banner. */
+export function LowStockAlert({ title, detail, size = 'dashboard' }: LowStockAlertProps) {
+  const look = SIZE[size];
   return (
-    <div className="flex h-15.75 items-center gap-3.5 rounded-card border-[0.5px] border-black/10 bg-alert-bg px-2.75 shadow-chip-sm">
-      <span className="flex size-11.75 shrink-0 items-center justify-center rounded-control bg-alert-icon-bg">
-        <img src={alertIcon} alt="" className="h-6.5 w-1.25" />
+    <div className={`flex items-center rounded-card border-[0.5px] bg-alert-bg ${look.box}`}>
+      <span className={`flex shrink-0 items-center justify-center rounded-control bg-alert-icon-bg ${look.icon}`}>
+        <img src={alertIcon} alt="" className={look.glyph} />
       </span>
       <div className="flex min-w-0 flex-col">
-        <p className="text-xl leading-tight font-semibold text-alert-title">{title}</p>
-        <p className="text-base leading-tight font-semibold text-alert-body">{detail}</p>
+        <p className={`${look.title} leading-tight font-semibold text-alert-title`}>{title}</p>
+        <p className={`${look.detail} leading-tight font-semibold text-alert-body`}>{detail}</p>
       </div>
     </div>
   );
