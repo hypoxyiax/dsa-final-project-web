@@ -7,7 +7,7 @@ export function StepProgress({ current }: { current: ProgressStage }) {
   return (
     <ol
       aria-label="Report progress"
-      className="mx-25 flex h-23.5 items-center justify-between rounded-sheet bg-card pr-17.5 pl-11.75"
+      className="mx-28 flex h-23.5 items-center justify-between rounded-sheet bg-card pr-17.5 pl-11.75"
     >
       {PROGRESS_STAGES.map(({ stage, title, subtitle }) => (
         <StepIndicator

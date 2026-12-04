@@ -17,10 +17,10 @@ export function SuggestedHotlineCard({ hotline, highlighted, className = '' }: S
         highlighted ? 'bg-ink-soft' : 'bg-white'
       } ${className}`}
     >
-      <h3 className={`text-caption font-extrabold ${highlighted ? 'text-white' : 'text-black'}`}>{hotline.name}</h3>
-      <p className={`text-sm font-extrabold ${highlighted ? 'text-success' : 'text-primary'}`}>{hotline.numbers}</p>
+      <h3 className={`text-label leading-tight font-extrabold ${highlighted ? 'text-white' : 'text-black'}`}>{hotline.name}</h3>
+      <p className={`text-base leading-tight font-extrabold ${highlighted ? 'text-success' : 'text-primary'}`}>{hotline.numbers}</p>
       <p
-        className={`mt-1 border-t pt-0.5 text-2xs leading-tight ${
+        className={`mt-0.5 border-t pt-0.5 text-xs leading-tight ${
           highlighted ? 'border-white/40 text-white' : 'border-divider text-placeholder'
         }`}
       >
