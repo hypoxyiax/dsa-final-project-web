@@ -1,23 +1,44 @@
-import searchIcon from '../assets/hotlines/search.png';
+import raisedSearchIcon from '../assets/hotlines/search.png';
+import insetSearchIcon from '../assets/records/search.svg';
+
+type SearchInputVariant = 'raised' | 'inset';
 
 interface SearchInputProps {
   placeholder: string;
   /** Accessible name for the field. */
   label: string;
   onSearch: (query: string) => void;
+  /** raised: Hotlines search box. inset: Historical Records search well. */
+  variant?: SearchInputVariant;
 }
 
-/** Rounded search field with a magnifier (Figma: Hotlines search box). */
-export function SearchInput({ placeholder, label, onSearch }: SearchInputProps) {
+const VARIANTS: Record<SearchInputVariant, { box: string; icon: string; iconSrc: string; input: string }> = {
+  raised: {
+    box: 'h-12.5 w-search gap-4 rounded-search bg-card px-4.75 shadow-raised',
+    icon: 'size-6.75',
+    iconSrc: raisedSearchIcon,
+    input: 'text-search placeholder:text-placeholder',
+  },
+  inset: {
+    box: 'h-13 w-records-search gap-2.75 rounded-pill bg-surface px-4.25 shadow-inset-field',
+    icon: 'h-6.25 w-6',
+    iconSrc: insetSearchIcon,
+    input: 'text-xl placeholder:text-black/45',
+  },
+};
+
+/** Rounded search field with a magnifier. */
+export function SearchInput({ placeholder, label, onSearch, variant = 'raised' }: SearchInputProps) {
+  const styles = VARIANTS[variant];
   return (
-    <label className="flex h-12.5 w-search shrink-0 items-center gap-4 rounded-search bg-card px-4.75 shadow-raised">
-      <img src={searchIcon} alt="" className="size-6.75 shrink-0" />
+    <label className={`flex shrink-0 items-center ${styles.box}`}>
+      <img src={styles.iconSrc} alt="" className={`shrink-0 ${styles.icon}`} />
       <input
         type="search"
         aria-label={label}
         placeholder={placeholder}
         onChange={(event) => onSearch(event.target.value)}
-        className="min-w-0 flex-1 bg-transparent text-search text-ink outline-none placeholder:text-placeholder"
+        className={`min-w-0 flex-1 bg-transparent text-ink outline-none ${styles.input}`}
       />
     </label>
   );

@@ -137,3 +137,19 @@ export interface EvacuationCenter {
   position: LatLng;
   amenities: readonly Amenity[];
 }
+
+export type ImpactLevel = 'high' | 'moderate' | 'low';
+
+/** One typhoon on the Historical Records screen. There is no detail screen (flow doc, screen 6). */
+export interface TyphoonRecord {
+  id: string;
+  name: string;
+  /** Date as Figma prints it, e.g. "Nov 9, 2025". */
+  date: string;
+  affectedAreas: string;
+  impact: ImpactLevel;
+  image: string;
+  /** Shown in the detail panel; Figma only provides these for Super Typhoon Uwan. */
+  hazards?: string;
+  description?: string;
+}

@@ -5,7 +5,7 @@ export const ROUTES = {
   dashboardDuringTyphoon: '/dashboard/during-typhoon',
   dashboardBarangayMap: '/dashboard/barangay-map',
   evacuation: '/evacuation-plans',
-  records: '/records',
+  records: '/historical-records',
   incidentReport: '/incident-report',
   hotlines: '/hotlines',
   infoCenter: '/info-center',

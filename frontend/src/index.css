@@ -39,11 +39,21 @@
   /* Evacuation Plans */
   --color-you: #16a34a;
   --color-map-label: #70757a;
+  /* Historical Records */
+  --color-impact-high: #e63539;
+  --color-impact-moderate: #fed583;
+  --color-impact-moderate-ink: #5f1e0a;
+  --color-impact-low: #c9ddfd;
+  --color-impact-low-ink: #1f4385;
+  --color-outline: #cacaca;
+  --color-filter-ink: #606060;
+  --color-divider: rgb(0 0 0 / 0.29);
 
   /* Fonts */
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Roboto", system-ui, sans-serif;
   --font-brand: "Instrument Serif", serif;
+  --font-heading: "Work Sans", system-ui, sans-serif;
 
   /* Radii */
   --radius-card: 10px;
@@ -55,6 +65,8 @@
   --radius-pill: 20px;
   --radius-search: 15px;
   --radius-panel: 14px;
+  --radius-sheet: 25px;
+  --radius-feature: 32px;
 
   /* Shadows */
   --shadow-card: 0 2px 4px 1px rgb(0 0 0 / 0.25);
@@ -67,6 +79,8 @@
   --shadow-sheet: 0 0 5px 5px rgb(0 0 0 / 0.25);
   --shadow-soft: 0 2px 10px 0 rgb(0 0 0 / 0.04);
   --shadow-float: 0 2px 8px 0 rgb(0 0 0 / 0.1);
+  --shadow-inset-field: inset 0 4px 4px 0 rgb(0 0 0 / 0.09);
+  --shadow-chip: 0 1px 4px 0 rgb(0 0 0 / 0.25);
 
   /* Layout sizes (usable as w-*, h-*, size-*, p-*, etc.) */
   --spacing-sidebar: 111px;
@@ -102,6 +116,12 @@
   --spacing-search: 303px;
   --spacing-evac-side: 364px;
   --spacing-evac-h: 896px;
+  --spacing-records-list: 650px;
+  --spacing-records-detail: 470px;
+  --spacing-records-h: 887px;
+  --spacing-records-search: 434px;
+  --spacing-records-filter: 142px;
+  --spacing-records-photo: 326px;
 
   /* Type sizes used by the sidebar brand and nav labels */
   --text-nav: 20px;
@@ -117,6 +137,8 @@
   --text-hero: 80px;
   --text-search: 17px;
   --text-hotline-number: 26px;
+  --text-record-title: 25px;
+  --text-record-title--line-height: 1;
   --text-display: 40px;
   --text-ticket: 53px;
   --text-map-title: 32px;
