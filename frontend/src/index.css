@@ -135,7 +135,7 @@
   --spacing-logo: 87px;
   --spacing-frame: 1024px;
   --spacing-page-x: 42px;
-  --spacing-stat-card: 103px;
+  --spacing-stat-card: 112px;
   --spacing-weather: 184px;
   --spacing-weather-banner: 216px;
   --spacing-panel: 387px;
@@ -234,6 +234,7 @@
   --tracking-stat: 2.24px;
   --tracking-eyebrow: 1.54px;
   --tracking-day: 0.88px;
+  --leading-stat: 1.2;
   --tracking-guide: -0.16px;
 }
 
