@@ -2,10 +2,12 @@ import addIcon from '../../../../assets/admin/inventory/add-navy.svg';
 
 interface ReadyBundlesHeroProps {
   total: number;
+  /** Opens the Add bundle popup. */
+  onAdd: () => void;
 }
 
 /** Navy summary card at the top of the Bundles tab with the ready-bundle total and Add. */
-export function ReadyBundlesHero({ total }: ReadyBundlesHeroProps) {
+export function ReadyBundlesHero({ total, onAdd }: ReadyBundlesHeroProps) {
   return (
     <section className="relative flex h-59.25 flex-col rounded-info bg-navy pt-6.5 pl-11.5 text-white shadow-control">
       <p className="text-lg leading-tight text-white/50">PRE - PACKED RESPONSE KITS</p>
@@ -14,9 +16,7 @@ export function ReadyBundlesHero({ total }: ReadyBundlesHeroProps) {
       <p className="mt-4 text-search leading-tight text-white/50">bundles available for deployment</p>
       <button
         type="button"
-        onClick={() => {
-          // TODO(unconnected): open the Add Bundle form.
-        }}
+        onClick={onAdd}
         className="absolute top-8.75 right-10 flex h-10.5 w-30.25 cursor-pointer items-center gap-4.5 rounded-card bg-white pl-4.5 text-2xl text-navy hover:brightness-95"
       >
         <img src={addIcon} alt="" className="h-4.5 w-4.25" />

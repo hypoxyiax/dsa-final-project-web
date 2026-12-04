@@ -462,7 +462,10 @@ Navigation: A + T; Items [CURRENT].
 
 A6. INVENTORY - BUNDLES  (/admin/inventory/bundles)
 Figma: 895:18429. Navigation: A + T; Bundles [CURRENT].
-- Ready Bundles summary card; Add [UNCONNECTED].
+- Ready Bundles summary card; Add -> Add bundle popup (895:19199), as an
+  overlay. Popup: fields, checkboxes and − / + are display-only
+  [UNCONNECTED]; Cancel / × / Exit / Esc close; Add bundle closes
+  [UNCONNECTED].
 - Bundle cards (Family Relief, Emergency Medical, Evacuation Center) with
   Ready / Low Stock pills: no connected destination.
 

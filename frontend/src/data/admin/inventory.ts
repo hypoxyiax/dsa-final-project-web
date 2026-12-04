@@ -184,6 +184,29 @@ export const BUNDLES: readonly ReliefBundle[] = [
   { id: 'evacuation-center', name: 'Evacuation Center Bundle', count: 44, contents: 'Shelter and sanitation supplies', status: 'ready' },
 ];
 
+/** Add bundle popup (Figma 895:19199): values shown on the left side. */
+export const NEW_BUNDLE_DRAFT = {
+  name: 'Family Relief Bundle',
+  description: 'Food, water, and hygiene supplies',
+  quantity: 1,
+  status: 'Ready',
+} as const;
+
+export interface CatalogEntry {
+  itemId: string;
+  /** Quantity of this item per bundle. */
+  perBundle: number;
+  checked: boolean;
+}
+
+/** Item catalog on the Add bundle popup. Items with No Stock show as unavailable. */
+export const BUNDLE_CATALOG: readonly CatalogEntry[] = [
+  { itemId: 'cdg-0918', perBundle: 4, checked: true },
+  { itemId: 'ffp-0971', perBundle: 1, checked: false },
+  { itemId: 'med-8123', perBundle: 1, checked: false },
+  { itemId: 'drw-8917', perBundle: 0, checked: false },
+];
+
 /* ---------- Log tab (Figma 895:18364) ---------- */
 
 export const INVENTORY_LOG: readonly StockActivity[] = [

@@ -52,6 +52,10 @@
   --color-step-muted: #877d7d;
   --color-field-border: #b7b5b5;
   --color-field-fill: #f8fafc;
+  --color-catalog-ink: #5c6978;
+  --color-catalog-border: #dbe3eb;
+  --color-stepper-border: #ccd6e0;
+  --color-hint-ink: #4d5c6e;
   --color-warning: #ffa600;
   /* Submitted popup */
   --color-check: #109a7c;

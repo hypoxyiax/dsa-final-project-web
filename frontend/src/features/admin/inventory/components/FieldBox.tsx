@@ -6,15 +6,19 @@ interface FieldBoxProps {
   placeholder?: string;
   /** Category / Status boxes: regular weight with a ▾ on the right. */
   select?: boolean;
+  /** Bold, full-ink value (Add bundle's Bundle name / Description boxes). */
+  strong?: boolean;
 }
 
 /** Display-only input box in the Add / Edit item popups (static UI, not typeable). */
-export function FieldBox({ value, placeholder = '', select = false }: FieldBoxProps) {
+export function FieldBox({ value, placeholder = '', select = false, strong = false }: FieldBoxProps) {
   if (select) {
     return (
-      <div className={`${BOX} justify-between pr-5 pl-6 text-base text-legend-ink/80`}>
+      <div
+        className={`${BOX} justify-between pr-5 text-base ${strong ? 'pl-5 font-bold text-legend-ink' : 'pl-6 text-legend-ink/80'}`}
+      >
         {value}
-        <span aria-hidden className="text-2xs text-legend-ink">
+        <span aria-hidden className={`text-2xs ${strong ? 'pr-2 text-navy' : 'text-legend-ink'}`}>
           ▾
         </span>
       </div>
