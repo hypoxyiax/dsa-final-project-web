@@ -20,7 +20,7 @@ export function SuggestedHotlineCard({ hotline, highlighted, className = '' }: S
       <h3 className={`text-label leading-none font-extrabold ${highlighted ? 'text-white' : 'text-black'}`}>{hotline.name}</h3>
       <p className={`mt-0.5 text-base leading-none font-extrabold ${highlighted ? 'text-success' : 'text-primary'}`}>{hotline.numbers}</p>
       <p
-        className={`mt-0.5 border-t pt-0.5 text-xs leading-tight ${
+        className={`mt-0.5 border-t pt-1 text-sm leading-none ${
           highlighted ? 'border-white/40 text-white' : 'border-divider text-placeholder'
         }`}
       >

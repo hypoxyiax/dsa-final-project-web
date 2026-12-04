@@ -25,7 +25,7 @@ export function SuggestedHotlines() {
           />
         ))}
       </div>
-      <p className="mt-1.5 flex h-9 items-center gap-2 rounded-search bg-hint pr-6 pl-10 text-xs leading-tight text-placeholder shadow-inset-sm">
+      <p className="mt-1.5 flex h-9 items-center gap-2 rounded-search bg-hint pr-6 pl-10 text-sm leading-tight text-placeholder shadow-inset-sm">
         <img src={hintIcon} alt="" className="size-5.25 shrink-0" />
         These are possible emergency hotlines you may contact directly depending on the type of incident or disaster,
         before or after submitting your Barangay report below.
