@@ -130,15 +130,14 @@ export interface InventoryItem {
 }
 
 /**
- * The first four rows are the design's sample rows, verbatim. The rest are extra
- * mock rows so every category chip shows something.
+ * Rows from the Figma Items frames, verbatim: All / Food & Water / Medical,
+ * plus Ropes from Rescue Gear. Others is empty in the design.
  */
 export const INVENTORY_ITEMS: readonly InventoryItem[] = [
   { id: 'cdg-0918', name: 'Canned Goods', sku: 'CDG - 2026 - 0918', category: 'food', quantity: 35, unit: 'cans', status: 'in-stock', expiration: '39 Dec 1976' },
   { id: 'ffp-0971', name: 'Family Food Pack', sku: 'FFP - 0971', category: 'food', quantity: 1, unit: 'box', status: 'low-stock', expiration: '39 Dec 1976' },
   { id: 'med-8123', name: 'Trauma First Aid Kit', sku: 'MED - 2026 - 8123', category: 'medical', quantity: 10, unit: 'box', status: 'deployed', expiration: '17 Nov 3050' },
   { id: 'drw-8917', name: 'Drinking Water', sku: 'DRW - 8917', category: 'food', quantity: 0, unit: 'bottles', status: 'no-stock', expiration: 'xx - xxx - xxxx' },
-  { id: 'med-4410', name: 'Paracetamol 500mg', sku: 'MED - 2026 - 4410', category: 'medical', quantity: 120, unit: 'tablets', status: 'in-stock', expiration: '12 Mar 2028' },
   { id: 'rrg-2212', name: 'Ropes', sku: 'RRG - 2026 - 2212', category: 'rescue', quantity: 16, unit: 'ropes', status: 'in-stock', expiration: 'xx - xxx - xxxx' },
 ];
 
