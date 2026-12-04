@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react';
 
-type ButtonVariant = 'primary' | 'outline' | 'muted' | 'navy' | 'plain';
-type ButtonSize = 'md' | 'popup' | 'wide' | 'form';
+type ButtonVariant = 'primary' | 'outline' | 'muted' | 'navy' | 'plain' | 'darken';
+type ButtonSize = 'md' | 'popup' | 'wide' | 'form' | 'bare';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -15,12 +15,16 @@ const VARIANTS: Record<ButtonVariant, string> = {
   muted: 'bg-panel-grey/72 text-navy hover:bg-panel-grey',
   navy: 'bg-navy text-white hover:brightness-125',
   plain: 'bg-white text-legend-ink/80 hover:bg-card',
+  /** Blue that turns navy on hover (Figma: Submit Request / Done). */
+  darken: 'bg-primary text-white hover:bg-navy',
 };
 
 const SIZES: Record<ButtonSize, string> = {
   md: 'h-13.5 w-46.75 border border-navy/40 text-button font-bold shadow-raised',
   popup: 'flex h-13.75 w-55.75 items-center justify-center gap-2.5',
   wide: 'flex h-14 w-70.25 items-center justify-center gap-3.5 text-button font-bold shadow-raised',
+  /** No size of its own: height, width and text come from className. */
+  bare: 'flex items-center justify-center',
   form: 'flex h-13 items-center justify-center rounded-field border-[0.5px] border-black/17 text-2xl font-bold shadow-raised',
 };
 
