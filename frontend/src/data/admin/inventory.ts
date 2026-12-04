@@ -140,8 +140,6 @@ export const INVENTORY_ITEMS: readonly InventoryItem[] = [
   { id: 'drw-8917', name: 'Drinking Water', sku: 'DRW - 8917', category: 'food', quantity: 0, unit: 'bottles', status: 'no-stock', expiration: 'xx - xxx - xxxx' },
   { id: 'med-4410', name: 'Paracetamol 500mg', sku: 'MED - 2026 - 4410', category: 'medical', quantity: 120, unit: 'tablets', status: 'in-stock', expiration: '12 Mar 2028' },
   { id: 'rrg-2212', name: 'Ropes', sku: 'RRG - 2026 - 2212', category: 'rescue', quantity: 16, unit: 'ropes', status: 'in-stock', expiration: 'xx - xxx - xxxx' },
-  { id: 'oth-0207', name: 'Hygiene Kit', sku: 'OTH - 0207', category: 'other', quantity: 40, unit: 'kits', status: 'deployed', expiration: '30 Jun 2027' },
-  { id: 'oth-0215', name: 'Tarpaulin', sku: 'OTH - 0215', category: 'other', quantity: 0, unit: 'sheets', status: 'no-stock', expiration: 'N/A' },
 ];
 
 export const ITEMS_UPDATED_LABEL = 'Updated 5 mins ago';

@@ -447,7 +447,8 @@ Bundles and Log show placeholders until their frames are built.
 
 A5. INVENTORY - ITEMS  (/admin/inventory/items[?category=...])
 Figma: 895:17836 (All), 895:17983 (Food & Water),
-895:18111 (Rescue Gear). Navigation: A + T; Items [CURRENT].
+895:18111 (Rescue Gear), 895:18293 (Others, empty).
+Navigation: A + T; Items [CURRENT].
 - Category chips All / Food & Water / Medical / Rescue Gear / Others ->
   same page filtered by ?category=food|medical|rescue|other (All clears it).
   "N items found" follows the filter.
