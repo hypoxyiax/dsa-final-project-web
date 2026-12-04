@@ -15,7 +15,7 @@ export function SuggestedHotlines() {
         </h2>
         <span className="ml-auto text-layer font-semibold text-primary">Tap number to call or copy</span>
       </div>
-      <div className="mt-2 grid grid-cols-2 gap-x-1.25 gap-y-1.25">
+      <div className="mt-2 grid grid-cols-2 gap-1.5">
         {SUGGESTED_HOTLINES.map((hotline, index) => (
           <SuggestedHotlineCard
             key={hotline.id}
