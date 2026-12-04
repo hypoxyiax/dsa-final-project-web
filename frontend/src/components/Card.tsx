@@ -20,7 +20,7 @@ const VARIANT = {
   dashboard: {
     section: 'rounded-card border border-black/4 bg-card shadow-card',
     header: 'h-panel-header border-navy px-5',
-    title: 'text-xl',
+    title: 'text-lg',
   },
   info: {
     section: 'rounded-info bg-white shadow-raised',
