@@ -43,8 +43,8 @@ export function Sidebar() {
         ].join(' ')}
       >
         <div className="flex h-34 shrink-0 items-center gap-4 border-b border-card">
-          {/* Collapsed: the 87px logo is wider than the 71px padded rail; -ml-2 centers it on the 111px bar. */}
-          <img src={logo} alt="SINAG" className={`size-logo shrink-0 ${expanded ? '-ml-2.5' : '-ml-2'}`} />
+          {/* max-w-none: the 87px logo is wider than the collapsed rail's 71px content box and must not shrink. */}
+          <img src={logo} alt="SINAG" className={`size-logo max-w-none shrink-0 ${expanded ? '-ml-2.5' : '-ml-1.5'}`} />
           {expanded && <span className="font-brand text-brand leading-none text-white">SINAG</span>}
         </div>
 
