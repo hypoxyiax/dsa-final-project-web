@@ -7,9 +7,9 @@ import type { DemographicKey, DemographicStat, DemographicView, PopulationGroup 
  */
 export const POPULATION_GROUPS: readonly PopulationGroup[] = [
   { key: 'pregnant', chartLabel: 'Pregnant Women', count: 569 },
-  { key: 'pwd', chartLabel: 'Person With Disabilities', count: 2312 },
+  { key: 'pwd', chartLabel: 'Person With Disabilities', count: 3185 },
   { key: 'senior', chartLabel: 'Senior Citizens', count: 3473 },
-  { key: 'population', chartLabel: 'Population', count: 3970 },
+  { key: 'population', chartLabel: 'Population', count: 3097 },
 ];
 
 export const POPULATION_AS_OF = 'December 4, 2026';
