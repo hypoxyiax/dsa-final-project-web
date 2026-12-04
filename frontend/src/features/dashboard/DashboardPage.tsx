@@ -32,7 +32,7 @@ export function DashboardPage() {
 
   return (
     <>
-      <div className="isolate flex flex-col gap-4.5 px-page-x pt-8.5 pb-8">
+      <div className="isolate flex flex-col gap-4.5 px-page-x pt-6 pb-5">
         <DemographicCards />
         {DASHBOARD_VARIANT === 'after-typhoon' ? <QueueBanner status={QUEUE_STATUS} /> : <WeatherCard />}
         <div className="grid grid-cols-[400fr_290fr_504fr] grid-rows-[auto_auto] gap-x-5.5 gap-y-4.5">

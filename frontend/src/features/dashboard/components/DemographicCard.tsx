@@ -19,7 +19,7 @@ export function DemographicCard({ stat, to }: DemographicCardProps) {
   return (
     <Link
       to={to}
-      className={`flex h-stat-card items-center gap-5.5 rounded-card border border-black/4 pr-4 pl-5 text-card shadow-card transition-[filter] hover:brightness-110 ${look.bg}`}
+      className={`flex h-stat-card items-center justify-center gap-3.5 rounded-card border border-black/4 px-5 text-card shadow-card transition-[filter] hover:brightness-110 ${look.bg}`}
     >
       <img src={look.icon} alt="" className={`shrink-0 ${ICON_CLASS[stat.key]}`} />
       <span className="flex min-w-0 flex-col gap-2.5">

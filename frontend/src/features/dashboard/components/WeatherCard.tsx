@@ -22,15 +22,15 @@ export function WeatherCard() {
     <section
       aria-roledescription="carousel"
       aria-label="Weather and news"
-      className="relative h-weather overflow-hidden rounded-card border border-black/4 shadow-card"
+      className="relative h-weather-banner overflow-hidden rounded-card border border-black/4 shadow-card"
     >
       <img src={background} alt="" className="absolute inset-0 size-full object-cover" />
       <div className="absolute inset-0 bg-linear-to-b from-navy/44 via-navy/40 via-45% to-navy/72" />
-      <div className="relative h-full">
+      <div className="relative flex h-full">
         {news ? <NewsSlide slide={news} /> : <WeatherSlide weather={WEATHER_TODAY} to={ROUTES.dashboardDuringTyphoon} />}
       </div>
-      <CarouselArrow direction="previous" onClick={() => step(-1)} className="absolute top-17.75 left-2.75" />
-      <CarouselArrow direction="next" onClick={() => step(1)} className="absolute top-17.75 right-2.5" />
+      <CarouselArrow direction="previous" onClick={() => step(-1)} className="absolute top-1/2 left-2.75 -translate-y-1/2" />
+      <CarouselArrow direction="next" onClick={() => step(1)} className="absolute top-1/2 right-2.5 -translate-y-1/2" />
     </section>
   );
 }
