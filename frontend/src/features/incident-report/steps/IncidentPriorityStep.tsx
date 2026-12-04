@@ -7,13 +7,9 @@ import { SlaChip } from '../components/SlaChip';
 import { StepCard } from '../components/StepCard';
 import { StepFooter } from '../components/StepFooter';
 import { useReportForm } from '../state/useReportForm';
-import { useStepErrors } from '../state/useStepErrors';
 import { reportStepPath } from '../steps';
 import type { IncidentDetails } from '../types';
-import { validateIncident } from '../validation';
-import { focusFirstError } from './focusFirstError';
 
-const FIELD_ORDER = ['category', 'priority'] as const satisfies readonly (keyof IncidentDetails)[];
 const fieldId = (field: keyof IncidentDetails) => `report-${field}`;
 
 /** Step 02: Incident & Priority (flow screen 8). */
@@ -21,13 +17,9 @@ export function IncidentPriorityStep() {
   const navigate = useNavigate();
   const { form, dispatch } = useReportForm();
   const { incident } = form;
-  const errors = validateIncident(incident);
-  const { visibleError, touch, attemptContinue } = useStepErrors(errors);
 
-  const handleContinue = () => {
-    if (attemptContinue()) void navigate(reportStepPath('3-1'));
-    else focusFirstError(FIELD_ORDER, errors, fieldId);
-  };
+  // UI only for now: no required-field checks, Continue always moves on.
+  const handleContinue = () => void navigate(reportStepPath('3-1'));
 
   return (
     <StepCard
@@ -36,7 +28,7 @@ export function IncidentPriorityStep() {
       description="Select the category that best describes the emergency and assign its urgency level."
       footer={<StepFooter onBack={() => navigate(reportStepPath('1'))} onContinue={handleContinue} />}
     >
-      <ChoiceGroup id={fieldId('category')} label="Select Incident Category" error={visibleError('category')} className="mt-4.75">
+      <ChoiceGroup id={fieldId('category')} label="Select Incident Category" className="mt-4.75">
         <div className="mx-5.75 mt-3 grid grid-cols-3 gap-x-2.25 gap-y-1.5">
           {INCIDENT_CATEGORIES.map((choice) => (
             <CategoryOption
@@ -44,7 +36,6 @@ export function IncidentPriorityStep() {
               choice={choice}
               checked={incident.category === choice.value}
               onSelect={() => dispatch({ type: 'setCategory', category: choice.value })}
-              onBlur={() => touch('category')}
             />
           ))}
         </div>
@@ -52,7 +43,7 @@ export function IncidentPriorityStep() {
       <ChoiceGroup
         id={fieldId('priority')}
         label="Urgency / Priority Level"
-        error={visibleError('priority')}
+       
         aside={<SlaChip />}
         className="mt-6.5 pr-4.5"
       >
@@ -63,7 +54,6 @@ export function IncidentPriorityStep() {
               choice={choice}
               checked={incident.priority === choice.value}
               onSelect={() => dispatch({ type: 'setPriority', priority: choice.value })}
-              onBlur={() => touch('priority')}
             />
           ))}
         </div>

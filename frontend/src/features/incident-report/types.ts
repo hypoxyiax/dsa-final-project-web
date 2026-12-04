@@ -33,6 +33,3 @@ export type ReportFormAction =
   | { type: 'setCategory'; category: IncidentCategory }
   | { type: 'setPriority'; priority: IncidentPriority }
   | { type: 'reset' };
-
-/** Error message per field; a missing key means the field is valid. */
-export type FieldErrors<T> = Partial<Record<keyof T, string>>;

@@ -6,13 +6,9 @@ import { TextField } from '../../../components/TextField';
 import { StepCard } from '../components/StepCard';
 import { StepFooter } from '../components/StepFooter';
 import { useReportForm } from '../state/useReportForm';
-import { useStepErrors } from '../state/useStepErrors';
 import { reportStepPath } from '../steps';
 import type { ReporterInfo } from '../types';
-import { AFFILIATION_MAX_LENGTH, validateReporter } from '../validation';
-import { focusFirstError } from './focusFirstError';
 
-const FIELD_ORDER = ['fullName', 'affiliation', 'mobile'] as const satisfies readonly (keyof ReporterInfo)[];
 const fieldId = (field: keyof ReporterInfo) => `report-${field}`;
 
 /** Step 01: Reporter Information (flow screen 7). */
@@ -20,15 +16,11 @@ export function ReporterInfoStep() {
   const navigate = useNavigate();
   const { form, dispatch } = useReportForm();
   const { reporter } = form;
-  const errors = validateReporter(reporter);
-  const { visibleError, touch, attemptContinue } = useStepErrors(errors);
 
   const update = (changes: Partial<ReporterInfo>) => dispatch({ type: 'updateReporter', changes });
 
-  const handleContinue = () => {
-    if (attemptContinue()) void navigate(reportStepPath('2'));
-    else focusFirstError(FIELD_ORDER, errors, fieldId);
-  };
+  // UI only for now: no required-field checks, Continue always moves on.
+  const handleContinue = () => void navigate(reportStepPath('2'));
 
   return (
     <StepCard
@@ -47,8 +39,6 @@ export function ReporterInfoStep() {
         autoComplete="name"
         value={reporter.fullName}
         onChange={(event) => update({ fullName: event.target.value })}
-        onBlur={() => touch('fullName')}
-        error={visibleError('fullName')}
       />
       <div className="mt-8.5 grid grid-cols-2 gap-7">
         <TextField
@@ -56,11 +46,8 @@ export function ReporterInfoStep() {
           label="Affiliation / Role"
           required
           placeholder="ex. Barangay Resident, Rescuer, etc."
-          maxLength={AFFILIATION_MAX_LENGTH}
           value={reporter.affiliation}
           onChange={(event) => update({ affiliation: event.target.value })}
-          onBlur={() => touch('affiliation')}
-          error={visibleError('affiliation')}
         />
         <TextField
           id={fieldId('mobile')}
@@ -74,8 +61,6 @@ export function ReporterInfoStep() {
           placeholder="ex. 099X-XXX-XXXX"
           value={reporter.mobile}
           onChange={(event) => update({ mobile: event.target.value })}
-          onBlur={() => touch('mobile')}
-          error={visibleError('mobile')}
         />
       </div>
       <div className="mt-8">
