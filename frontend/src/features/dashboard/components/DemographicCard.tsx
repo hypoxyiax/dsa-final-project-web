@@ -30,7 +30,7 @@ export function DemographicCard({ stat, to }: DemographicCardProps) {
       <span className="flex size-16 shrink-0 items-center justify-center">
         <img src={look.icon} alt="" className={`object-contain ${ICON_SIZE[stat.key]}`} />
       </span>
-      <span className="flex min-w-0 flex-col gap-1">
+      <span className="flex min-w-0 flex-col gap-1.25">
         <span className="text-stat-label leading-stat font-bold whitespace-nowrap">{stat.label}</span>
         <span className="text-stat-value leading-stat font-bold tabular-nums">{stat.value.toLocaleString('en-US')}</span>
       </span>
