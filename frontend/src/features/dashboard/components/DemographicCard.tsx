@@ -24,15 +24,15 @@ export function DemographicCard({ stat, to }: DemographicCardProps) {
   return (
     <Link
       to={to}
-      className={`flex h-stat-card items-center gap-3 rounded-card border border-black/4 py-4 pr-4 pl-7.25 text-card shadow-card transition-[filter] hover:brightness-110 ${look.bg}`}
+      className={`flex h-stat-card items-center gap-2 rounded-card border border-black/4 py-3 pr-2 pl-3 text-card shadow-card transition-[filter] hover:brightness-110 ${look.bg}`}
     >
       {/* Same 64px slot for every card, so the text still starts at the same position. */}
       <span className="flex size-16 shrink-0 items-center justify-center">
         <img src={look.icon} alt="" className={`object-contain ${ICON_SIZE[stat.key]}`} />
       </span>
       <span className="flex min-w-0 flex-col gap-1">
-        <span className="text-base leading-stat font-bold whitespace-nowrap">{stat.label}</span>
-        <span className="text-5xl leading-stat font-bold tabular-nums">{stat.value.toLocaleString('en-US')}</span>
+        <span className="text-stat-label leading-stat font-bold whitespace-nowrap">{stat.label}</span>
+        <span className="text-stat-value leading-stat font-bold tabular-nums">{stat.value.toLocaleString('en-US')}</span>
       </span>
     </Link>
   );
