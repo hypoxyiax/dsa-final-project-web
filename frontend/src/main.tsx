@@ -6,6 +6,7 @@ import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import '@fontsource/inter/800.css';
 import '@fontsource/roboto/500.css';
+import '@fontsource/roboto/600.css';
 import '@fontsource/roboto/700.css';
 import '@fontsource/roboto/800.css';
 import '@fontsource/instrument-serif/400.css';

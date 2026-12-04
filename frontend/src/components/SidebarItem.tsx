@@ -14,9 +14,13 @@ const BASE =
 
 export function SidebarItem({ item, expanded, onExpand, onNavigate }: SidebarItemProps) {
   const { pathname } = useLocation();
-  const isActive = matchPath({ path: item.to, end: item.end ?? false }, pathname) !== null;
+  const isActive = matchPath({ path: item.to, end: false }, pathname) !== null;
   const state = isActive ? 'bg-nav-active' : 'hover:bg-nav-hover';
-  const icon = <img src={item.icon} alt="" className="size-nav-item shrink-0" />;
+  const icon = (
+    <span className="flex size-nav-item shrink-0 items-center">
+      <img src={item.icon} alt="" className={item.iconClass} />
+    </span>
+  );
 
   if (!expanded) {
     return (
@@ -33,7 +37,7 @@ export function SidebarItem({ item, expanded, onExpand, onNavigate }: SidebarIte
   }
 
   return (
-    <NavLink to={item.to} end={item.end} onClick={onNavigate} className={`${BASE} ${state} w-full`}>
+    <NavLink to={item.to} onClick={onNavigate} className={`${BASE} ${state} w-full`}>
       {icon}
       <span className="font-display text-nav font-bold whitespace-nowrap">{item.label}</span>
     </NavLink>

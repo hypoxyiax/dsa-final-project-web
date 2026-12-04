@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router';
+import { Navigate, createBrowserRouter } from 'react-router';
 import { AppLayout } from './layouts/AppLayout';
 import { DashboardPage } from './features/dashboard/DashboardPage';
 import { EvacuationPage } from './features/evacuation/EvacuationPage';
@@ -13,13 +13,16 @@ export const router = createBrowserRouter([
   {
     element: <AppLayout />,
     children: [
-      { path: ROUTES.dashboard, element: <DashboardPage /> },
+      { index: true, element: <Navigate to={ROUTES.dashboard} replace /> },
+      // One route for every dashboard view so the page and its widgets stay mounted.
+      { path: `${ROUTES.dashboard}/*`, element: <DashboardPage /> },
       { path: ROUTES.evacuation, element: <EvacuationPage /> },
       { path: ROUTES.records, element: <RecordsPage /> },
       { path: ROUTES.incidentReport, element: <IncidentReportPage /> },
       { path: ROUTES.hotlines, element: <HotlinesPage /> },
       { path: ROUTES.infoCenter, element: <InfoCenterPage /> },
       { path: ROUTES.queue, element: <QueuePage /> },
+      { path: '*', element: <Navigate to={ROUTES.dashboard} replace /> },
     ],
   },
 ]);

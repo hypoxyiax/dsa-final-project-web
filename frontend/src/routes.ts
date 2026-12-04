@@ -1,6 +1,9 @@
 /** Route paths, defined once so links and the router stay in sync. */
 export const ROUTES = {
-  dashboard: '/',
+  dashboard: '/dashboard',
+  dashboardDemographics: '/dashboard/demographics',
+  dashboardDuringTyphoon: '/dashboard/during-typhoon',
+  dashboardBarangayMap: '/dashboard/barangay-map',
   evacuation: '/evacuation',
   records: '/records',
   incidentReport: '/incident-report',
