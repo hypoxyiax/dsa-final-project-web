@@ -1,13 +1,14 @@
-import { Navigate, useParams } from 'react-router';
-import { PagePlaceholder } from '../../components/PagePlaceholder';
-import { FIRST_AID_PROCEDURES } from '../../data/informationCenter';
+import { Navigate, useNavigate, useParams } from 'react-router';
+import { FIRST_AID_CONTENT } from '../../data/firstAid';
 import { ROUTES } from '../../routes';
+import { FirstAidModal } from './components/FirstAidModal';
 
-/** First-aid detail pages. Placeholder for now; they become overlays on the dashboard later. */
+/** /information-center/first-aid/:aid — the procedure panel over the dashboard. */
 export function FirstAidRoute() {
   const { aid } = useParams();
-  const procedure = FIRST_AID_PROCEDURES.find((item) => item.id === aid);
-  if (!procedure) return <Navigate to={ROUTES.infoCenter} replace />;
+  const navigate = useNavigate();
+  const content = FIRST_AID_CONTENT.find((item) => item.id === aid);
+  if (!content) return <Navigate to={ROUTES.infoCenter} replace />;
 
-  return <PagePlaceholder title={procedure.label} figmaFrame={`Information Center - ${procedure.label}`} />;
+  return <FirstAidModal key={content.id} content={content} onClose={() => void navigate(ROUTES.infoCenter)} />;
 }

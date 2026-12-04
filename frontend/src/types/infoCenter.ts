@@ -40,3 +40,17 @@ export interface InfoHotline {
   id: string;
   number: string;
 }
+
+/** One bullet in a first-aid section: a bold lead phrase, then the detail. */
+export interface CareItem {
+  label: string;
+  text: string;
+}
+
+export interface FirstAidContent {
+  id: FirstAidId;
+  title: string;
+  steps: readonly CareItem[];
+  dos: readonly CareItem[];
+  donts: readonly CareItem[];
+}

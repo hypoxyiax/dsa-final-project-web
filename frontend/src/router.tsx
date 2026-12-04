@@ -41,9 +41,11 @@ export const router = createBrowserRouter([
         path: ROUTES.infoCenter,
         element: <InfoCenterLayout />,
         children: [
-          { index: true, element: <InfoCenterDashboard /> },
-          // TODO(overlay): first-aid pages become overlays on the dashboard later.
-          { path: 'first-aid/:aid', element: <FirstAidRoute /> },
+          {
+            // The dashboard stays rendered under each first-aid panel.
+            element: <InfoCenterDashboard />,
+            children: [{ index: true }, { path: 'first-aid/:aid', element: <FirstAidRoute /> }],
+          },
           { path: ':topic', element: <InfoGuideRoute /> },
         ],
       },

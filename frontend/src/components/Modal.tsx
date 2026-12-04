@@ -7,11 +7,15 @@ interface ModalProps {
   labelledBy: string;
   /** Blur the screen underneath (Figma: 4px layer blur). The sidebar always stays sharp. */
   blurBackdrop?: boolean;
+  /** Add the navy scrim used behind the first-aid panels. */
+  tinted?: boolean;
+  /** Let clicks outside the panel reach the screen underneath (its tabs and links keep working). */
+  passThrough?: boolean;
   children: ReactNode;
 }
 
 /** Overlay over the current screen. The screen underneath stays mounted. */
-export function Modal({ onClose, labelledBy, blurBackdrop = true, children }: ModalProps) {
+export function Modal({ onClose, labelledBy, blurBackdrop = true, tinted = false, passThrough = false, children }: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -23,11 +27,20 @@ export function Modal({ onClose, labelledBy, blurBackdrop = true, children }: Mo
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
 
+  const backdrop = [blurBackdrop && 'backdrop-blur-xs', tinted && 'bg-scrim', passThrough && 'pointer-events-none']
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div
-      className={`absolute inset-0 z-20 flex items-center justify-center overflow-auto ${blurBackdrop ? 'backdrop-blur-xs' : ''}`}
-    >
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby={labelledBy} tabIndex={-1} className="outline-none">
+    <div className={`absolute inset-0 z-20 flex items-center justify-center overflow-auto ${backdrop}`}>
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal={!passThrough}
+        aria-labelledby={labelledBy}
+        tabIndex={-1}
+        className="pointer-events-auto outline-none"
+      >
         {children}
       </div>
     </div>
