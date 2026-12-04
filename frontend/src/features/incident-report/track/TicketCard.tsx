@@ -26,7 +26,7 @@ export function TicketCard({ ticket }: { ticket: IncidentTicket }) {
       <p className="mt-2.75 text-step-title font-bold text-navy">{ticket.location}</p>
       <div className="mr-4.75 flex flex-col">
         <hr className="mt-3.25 border-ticket-rule" />
-        <p className="mt-5.75 text-reference leading-normal text-ticket-ink">{ticket.summary}</p>
+        <p className="mt-5.75 text-xl leading-normal text-ticket-ink">{ticket.summary}</p>
         <hr className="mt-5.5 border-ticket-rule" />
         <div className="mt-6 flex">
           <TicketDetail className="w-80.75" label="Assigned Response Unit" value={ticket.responseUnit} valueClass="font-bold text-ink-soft" />

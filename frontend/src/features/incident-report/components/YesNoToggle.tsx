@@ -10,7 +10,7 @@ export function YesNoToggle({ value }: { value: boolean }) {
       {OPTIONS.map((option) => (
         <span
           key={option.text}
-          className={`flex flex-1 items-center justify-center rounded-card text-lg font-extrabold ${
+          className={`flex flex-1 items-center justify-center rounded-card text-base font-extrabold ${
             option.value === value ? `${option.selected} shadow-raised` : 'text-black'
           }`}
         >

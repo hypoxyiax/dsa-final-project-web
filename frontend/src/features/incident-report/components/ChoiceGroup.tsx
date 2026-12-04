@@ -13,7 +13,7 @@ export function ChoiceGroup({ label, aside, className = '', children }: ChoiceGr
   return (
     <div className={className}>
       <div className="flex items-center gap-4">
-        <span className="text-xl font-bold text-navy">{label} *</span>
+        <span className="text-lg font-bold text-navy">{label} *</span>
         {aside && <span className="ml-auto">{aside}</span>}
       </div>
       {children}
