@@ -18,7 +18,7 @@ export function DemographicCard({ stat, to }: DemographicCardProps) {
       to={to}
       className={`flex h-stat-card items-center gap-3 rounded-card border border-black/4 p-4 text-card shadow-card transition-[filter] hover:brightness-110 ${look.bg}`}
     >
-      <img src={look.icon} alt="" className="size-10 shrink-0 object-contain" />
+      <img src={look.icon} alt="" className="size-14 shrink-0 object-contain" />
       <span className="flex min-w-0 flex-col gap-1">
         <span className="text-base leading-stat font-bold whitespace-nowrap">{stat.label}</span>
         <span className="text-5xl leading-stat font-bold tabular-nums">{stat.value.toLocaleString('en-US')}</span>
