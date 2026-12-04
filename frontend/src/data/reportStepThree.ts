@@ -1,5 +1,3 @@
-import type { HazardTag } from '../features/incident-report/types';
-
 export interface SuggestedHotline {
   id: string;
   name: string;
@@ -42,11 +40,11 @@ export const SUGGESTED_HOTLINES: readonly SuggestedHotline[] = [
   },
 ];
 
-/** Quick-add tags on step 03.3. */
-export const HAZARD_TAGS: readonly { value: HazardTag; label: string }[] = [
-  { value: 'trapped', label: 'Trapped Individuals' },
-  { value: 'blocked-road', label: 'Blocked Road' },
-  { value: 'power-line', label: 'Downed Power Line' },
-  { value: 'flood-water', label: 'Rising Flood Water' },
-  { value: 'fire-smoke', label: 'Active fire/smoke' },
+/** Hazard tags on step 03.3. */
+export const HAZARD_TAGS: readonly string[] = [
+  'Trapped Individuals',
+  'Blocked Road',
+  'Downed Power Line',
+  'Rising Flood Water',
+  'Active fire/smoke',
 ];

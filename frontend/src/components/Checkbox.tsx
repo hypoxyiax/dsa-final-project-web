@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 interface CheckboxProps {
   id: string;
   checked: boolean;
-  onChange: (checked: boolean) => void;
+  /** Leave out for a static checkbox that only shows its state (incident report step 01). */
+  onChange?: (checked: boolean) => void;
   /** "md" is the form checkbox; "sm" is the compact checklist box. */
   size?: 'md' | 'sm';
   children: ReactNode;
@@ -30,14 +31,16 @@ const SIZE = {
 export function Checkbox({ id, checked, onChange, size = 'md', children }: CheckboxProps) {
   const styles = SIZE[size];
   return (
-    <label htmlFor={id} className={`flex cursor-pointer items-center ${styles.label}`}>
+    <label htmlFor={id} className={`flex items-center ${onChange ? 'cursor-pointer' : ''} ${styles.label}`}>
       <span className={`relative flex shrink-0 ${styles.slot}`}>
         <input
           id={id}
           type="checkbox"
           checked={checked}
-          onChange={(event) => onChange(event.target.checked)}
-          className={`peer cursor-pointer appearance-none bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${styles.box}`}
+          readOnly={!onChange}
+          disabled={!onChange}
+          onChange={(event) => onChange?.(event.target.checked)}
+          className={`peer appearance-none enabled:cursor-pointer bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${styles.box}`}
         />
         <svg
           viewBox="0 0 24 24"

@@ -1,40 +1,32 @@
-import { CopyButton } from '../../../components/CopyButton';
+import copyOnDark from '../../../assets/incident-report/copy-light.svg';
+import copyOnLight from '../../../assets/incident-report/copy-dark.svg';
 import type { SuggestedHotline } from '../../../data/reportStepThree';
 
 interface SuggestedHotlineCardProps {
   hotline: SuggestedHotline;
-  selected: boolean;
-  onSelect: () => void;
+  /** The dark card, like the 911 card in Figma. */
+  highlighted: boolean;
   className?: string;
 }
 
-/** One suggested hotline on step 03.1. The selected card turns dark, like the 911 card in Figma. */
-export function SuggestedHotlineCard({ hotline, selected, onSelect, className = '' }: SuggestedHotlineCardProps) {
+/** One suggested hotline on step 03.1 (static for now). */
+export function SuggestedHotlineCard({ hotline, highlighted, className = '' }: SuggestedHotlineCardProps) {
   return (
     <div
-      className={`relative flex flex-col rounded-aid pt-2 pr-8 pb-1.5 pl-6.5 shadow-tile transition-colors ${
-        selected ? 'bg-ink-soft' : 'bg-white hover:bg-card'
+      className={`relative flex flex-col rounded-aid pt-2 pr-8 pb-1.5 pl-6.5 shadow-tile ${
+        highlighted ? 'bg-ink-soft' : 'bg-white'
       } ${className}`}
     >
-      <button
-        type="button"
-        aria-pressed={selected}
-        aria-label={`${hotline.name}, ${hotline.numbers}`}
-        onClick={onSelect}
-        className="absolute inset-0 cursor-pointer rounded-aid"
-      />
-      <h3 className={`text-caption font-extrabold ${selected ? 'text-white' : 'text-black'}`}>{hotline.name}</h3>
-      <p className={`text-sm font-extrabold ${selected ? 'text-success' : 'text-primary'}`}>{hotline.numbers}</p>
+      <h3 className={`text-caption font-extrabold ${highlighted ? 'text-white' : 'text-black'}`}>{hotline.name}</h3>
+      <p className={`text-sm font-extrabold ${highlighted ? 'text-success' : 'text-primary'}`}>{hotline.numbers}</p>
       <p
         className={`mt-1 border-t pt-0.5 text-2xs leading-tight ${
-          selected ? 'border-white/40 text-white' : 'border-divider text-placeholder'
+          highlighted ? 'border-white/40 text-white' : 'border-divider text-placeholder'
         }`}
       >
         {hotline.appliesTo}
       </p>
-      <span className="absolute top-4 right-7">
-        <CopyButton label={hotline.name} tone={selected ? 'dark' : 'light'} solid />
-      </span>
+      <img src={highlighted ? copyOnDark : copyOnLight} alt="" className="absolute top-4 right-7 size-5.25" />
     </div>
   );
 }

@@ -1,12 +1,9 @@
-import { useState } from 'react';
 import hintIcon from '../../../assets/incident-report/hint.png';
 import { SUGGESTED_HOTLINES } from '../../../data/reportStepThree';
 import { SuggestedHotlineCard } from './SuggestedHotlineCard';
 
-/** Step 03.1 list shown while Authorities Notified is NO. */
+/** Step 03.1 suggested hotlines, as in Figma (911 shown highlighted). */
 export function SuggestedHotlines() {
-  // Which card is highlighted (STATE ONLY). 911 is highlighted first, as in Figma.
-  const [selectedId, setSelectedId] = useState(SUGGESTED_HOTLINES[0].id);
   const last = SUGGESTED_HOTLINES.length - 1;
 
   return (
@@ -23,8 +20,7 @@ export function SuggestedHotlines() {
           <SuggestedHotlineCard
             key={hotline.id}
             hotline={hotline}
-            selected={hotline.id === selectedId}
-            onSelect={() => setSelectedId(hotline.id)}
+            highlighted={index === 0}
             className={index === last ? 'col-span-2 mt-0.5 h-20' : 'h-21.25'}
           />
         ))}
