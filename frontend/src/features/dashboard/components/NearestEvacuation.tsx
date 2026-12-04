@@ -11,8 +11,8 @@ export function NearestEvacuation() {
             className="flex h-11 items-center justify-between rounded-tile border border-black/4 bg-surface pr-4.5 pl-2.5 shadow-inset-sm"
           >
             <span className="flex flex-col">
-              <span className="text-base leading-tight font-bold text-ink-soft">{center.name}</span>
-              <span className="text-base leading-tight text-muted">{center.address}</span>
+              <span className="text-sm leading-tight font-bold text-ink-soft">{center.name}</span>
+              <span className="text-sm leading-tight text-muted">{center.address}</span>
             </span>
             <span className="shrink-0 text-xl font-bold text-primary">{center.distanceKm} km</span>
           </li>

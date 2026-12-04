@@ -13,8 +13,8 @@ export function HotlineRow({ hotline, tone }: HotlineRowProps) {
   return (
     <Tile tone={tone} className="h-hotline justify-between pr-3.75 pl-3.25">
       <div className="flex flex-col">
-        <span className={`text-base leading-tight font-bold ${isNavy ? 'text-white' : 'text-ink'}`}>{hotline.name}</span>
-        <span className={`text-base leading-tight ${isNavy ? 'text-surface' : 'text-muted'}`}>{hotline.phone}</span>
+        <span className={`text-sm leading-tight font-bold ${isNavy ? 'text-white' : 'text-ink'}`}>{hotline.name}</span>
+        <span className={`text-sm leading-tight ${isNavy ? 'text-surface' : 'text-muted'}`}>{hotline.phone}</span>
       </div>
       <CopyButton label={hotline.name} tone={isNavy ? 'dark' : 'light'} />
     </Tile>
