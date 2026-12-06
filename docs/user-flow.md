@@ -347,26 +347,28 @@ Navigation: G; Flood / Fire / Crime / Rescue / More hotline tabs.
 The event-dependent entry is intentional. Its automatic selection is
 not represented by a connected transition in the inspected Desktop flow.
 
-36. QUEUE
+36. QUEUE  (Figma 352:282)
 Navigation: G.
 - Request Relief Goods -> Request Pop up, as an overlay (button darkens on hover).
 - Reference-number / Neutral rows -> expand/collapse details [STATE ONLY]:
-  Schedule, Site and Queue No. (Figma 895:4947). Each row toggles on its own.
-- Search for Reference No. [UNCONNECTED].
-- Sponsor left/right arrows [UNCONNECTED].
+  Schedule, Site and the boxed Queue No. (Figma 352:132). Each row toggles on its own.
+- Search for Reference No. [UNCONNECTED]: takes focus (icon and placeholder
+  hide, caret shows, Figma 1219:11078); no search.
+- Sponsor left/right arrows -> sponsor slides DSWD / Philippine Red Cross
+  [STATE ONLY] (Figma 1221:5084).
 
-37. REQUEST POP UP  (Figma 352:187 / 895:4998)
+37. REQUEST POP UP  (Figma 352:187)
 Navigation: none inside the popup; Queue remains underneath.
 - Submit Request -> swaps the overlay to Submitted Pop up (relief request).
-  Turns navy on hover (Figma 895:5049).
+  Turns navy on hover (Figma 352:239).
 - Cancel / Esc -> closes the overlay and reveals Queue.
-- Click to upload Valid ID [UNCONNECTED].
-- Full Name / Contact Number / Household Size / optional request fields:
-  display-only boxes that show the blue focus border; no typing.
+- Full Name / Contact Number / Request Relief Goods / Reason for Relief
+  Request: fields take focus (blue border, caret) and typing; nothing is
+  stored or validated.
+- Note box: static text.
 
-38. SUBMITTED POP UP — RELIEF REQUEST  (Figma 352:221 / 895:5031)
+38. SUBMITTED POP UP — RELIEF REQUEST  (Figma 352:221)
 Navigation: none inside the popup.
-- Copy Reference [UNCONNECTED].
 - Done / Esc -> closes the overlay and reveals Queue. Turns navy on hover.
 
 SUMMARY
