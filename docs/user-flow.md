@@ -354,8 +354,24 @@ Navigation: G.
   Schedule, Site and the boxed Queue No. (Figma 352:132). Each row toggles on its own.
 - Search for Reference No. [UNCONNECTED]: takes focus (icon and placeholder
   hide, caret shows, Figma 1219:11078); no search.
-- Sponsor left/right arrows -> sponsor slides DSWD / Philippine Red Cross
-  [STATE ONLY] (Figma 1221:5084).
+- Sponsor left/right arrows -> sponsor slides DSWD / Philippine Red Cross /
+  SM Foundation [STATE ONLY] (Figma 1221:5084).
+- Sponsor logo on the current slide -> that sponsor's Donated Relief Items
+  popup (36b), as an overlay.
+- View All Goods (Figma 1375:4905) -> View All Goods popup (36a), as an overlay.
+
+36a. VIEW ALL GOODS POP UP  (Figma 1354:6988, built 15% larger)
+"Sponsor Donations & Relief Inventory": one section per sponsor with its
+units badge and item cards (category tag, quantity, unit), and the total.
+- X / Close / Esc -> closes the overlay and reveals Queue.
+- Sponsor name -> that sponsor's Donated Relief Items popup (36b).
+Totals add up from the items (Figma's 150 First Aid kits, SM 900 and
+3,270 total were inconsistent; 120, 800 and 2,370 are used).
+
+36b. DONATED RELIEF ITEMS POP UP  (Figma 1340:4668 DSWD, 1340:4621 Red Cross,
+1340:4723 SM Foundation; built 25% larger)
+One layout; logo, items and total units change per sponsor.
+- Close / Esc -> closes the overlay and reveals Queue.
 
 37. REQUEST POP UP  (Figma 352:187)
 Navigation: none inside the popup; Queue remains underneath.
