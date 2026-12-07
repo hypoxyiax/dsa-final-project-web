@@ -423,7 +423,7 @@ Figma: 895:21713. Same as A1 with the public Now Serving banner in place of
 the weather card, like public /dashboard/typhoon.
 - Demographic cards -> A2 under /admin/dashboard/typhoon/demographics.
 - Now Serving arrow -> /admin/queue: the public Queue screen (36-38) shown
-  in the admin layout, like the A9 shared screens.
+  in the admin layout, like the A8 shared screens.
 
 A2. ADMIN DEMOGRAPHICS  (/admin/dashboard/demographics?view=...)
 Figma: 983:9238. Same panel as public screen 2, over the admin dashboard.
@@ -475,29 +475,13 @@ A7. INVENTORY - LOG  (/admin/inventory/log)
 Figma: 895:18364. Navigation: A + T; Log [CURRENT].
 - Low-stock alert and stock movement cards: no connected destination.
 
-A8. ADMIN INCIDENT REPORT  (/admin/incident-report)
-Figma: 1503:9189 (list), 1571:11723 (View Report panel), 1532:12110
-(status dropdown). Same screen in the during- and after-typhoon views.
-Navigation: A. No New Report / Track Status tabs; any old
-/admin/incident-report/... path goes to /admin/incident-report.
-- Ticket list: the public Track Status cards (screen 13) with a
-  View Report button on each card.
-- All Statuses dropdown / Search Ticket ID or Purok [UNCONNECTED].
-- View Report -> Report Review panel, as a scrollable overlay. Sections:
-  reporter information, classification & priority, location / date /
-  authorities, hazard tags & description, photo evidence, activity history.
-  * Inspect Full Size [UNCONNECTED].
-  * Admin Decision / Status dropdown -> opens upward with Pending Review,
-    Dispatched, On-Going, Resolved, Rejected / Invalid; picking one changes
-    the shown status [STATE ONLY]. Click outside closes it.
-  * Cancel / Exit / Esc close the panel.
-  * Finish closes the panel [UNCONNECTED].
-
-A9. SHARED SCREENS  (same content as the public view)
-Evacuation Plans, Historical Records and Information Center
+A8. SHARED SCREENS  (same content as the public view)
+Evacuation Plans, Historical Records, Incident Report and Information Center
 are the public screens shown in the admin layout, with the same controls and
 behavior as public screens 5-34 (imported, not copied):
 - /admin/evacuation-plans, /admin/historical-records.
+- /admin/incident-report/1 ... 3-4, /admin/incident-report/track-status,
+  Submitted popups.
 - /admin/information-center, guides (/admin/information-center/:topic) and
   first-aid panels (/admin/information-center/first-aid/:aid).
 - /admin/hotlines/:agency, reached from See More Hotlines.
