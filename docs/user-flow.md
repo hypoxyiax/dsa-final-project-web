@@ -411,6 +411,8 @@ Different from public Main Dashboard:
   preview, time), Figma component 895:6795. Hover expands a card (contact
   and Details From Reporter) and shrinks the others to colored bars; click
   pins it open, click again closes it [STATE ONLY].
+  View Report on each card -> /admin/incident-report?report=<ticket id>,
+  the matching ticket's Report Review panel (A8).
 - Stock Distribution panel: Stock Levels by Category bar and legend;
   Live Activity low-stock alert and activity rows. No connected destination.
 Buttons:
@@ -481,7 +483,10 @@ Figma: 1503:9189 (list), 1571:11723 (View Report panel), 1532:12110
 Navigation: A. No New Report / Track Status tabs; any old
 /admin/incident-report/... path goes to /admin/incident-report.
 - Ticket list: the public Track Status cards (screen 13) with a
-  View Report button on each card.
+  View Report button on each card. Admin-only tickets for the three
+  dashboard Incidents (BRGY-2026-090 / 089 / 088) come first.
+- The open report is kept in ?report=<ticket id>; closing the panel
+  removes it.
 - All Statuses dropdown / Search Ticket ID or Purok [UNCONNECTED].
 - View Report -> Report Review panel, as a scrollable overlay. Sections:
   reporter information, classification & priority, location / date /
