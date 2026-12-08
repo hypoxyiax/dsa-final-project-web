@@ -487,7 +487,13 @@ Navigation: A. No New Report / Track Status tabs; any old
   dashboard Incidents (BRGY-2026-090 / 089 / 088) come first.
 - The open report is kept in ?report=<ticket id>; closing the panel
   removes it.
-- All Statuses dropdown / Search Ticket ID or Purok [UNCONNECTED].
+- Filter bar (Figma 1503:9189): Search Ticket ID or Purok, and Status /
+  Priority / Date dropdowns (menus 1874:10848, 1874:10862, 1874:10870).
+  Status: All Statuses, Pending Review, Dispatched, On-Going, Resolved,
+  Rejected / Invalid. Priority: All Priorities, CRITICAL (P1) ... LOW (P4).
+  Date: All Dates & Times, Today, Last 24 Hours, Earlier / Previous Days.
+  Search and dropdowns narrow the mock list [STATE ONLY]; "Showing N of M
+  reports" follows them, and an empty result shows a message.
 - View Report -> Report Review panel, as a scrollable overlay. Sections:
   reporter information, classification & priority, location / date /
   authorities, hazard tags & description, photo evidence, activity history.
