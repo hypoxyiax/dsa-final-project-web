@@ -373,18 +373,26 @@ Totals add up from the items (Figma's 150 First Aid kits, SM 900 and
 One layout; logo, items and total units change per sponsor.
 - Close / Esc -> closes the overlay and reveals Queue.
 
-37. REQUEST POP UP  (Figma 352:187)
+37. REQUEST POP UP  (Figma 352:187, 1541:4831, 1653:10704, 1653:10723,
+1653:10652, 1653:10685)
 Navigation: none inside the popup; Queue remains underneath.
-- Submit Request -> swaps the overlay to Submitted Pop up (relief request).
-  Turns navy on hover (Figma 352:239).
+- Title "Request Relief Goods/ Queue Number"; note: one representative per
+  household.
+- Full Name / Age / Contact Number / Household Size: fields take focus
+  (blue border, caret) and typing; nothing is stored or validated.
+- Household Vulnerabilities (Optional): PWD / Single Parent / Senior
+  Citizen / Pregnant / Lactating checkboxes [STATE ONLY]. A ticked box shows
+  its required-ID hint and an Upload link [UNCONNECTED].
+- Upload proof of Valid ID dropzone [UNCONNECTED].
+- Submit Request -> swaps the overlay to Submitted Pop up (relief request),
+  High Priority when any vulnerability is ticked. Turns navy on hover.
 - Cancel / Esc -> closes the overlay and reveals Queue.
-- Full Name / Contact Number / Request Relief Goods / Reason for Relief
-  Request: fields take focus (blue border, caret) and typing; nothing is
-  stored or validated.
-- Note box: static text.
 
-38. SUBMITTED POP UP — RELIEF REQUEST  (Figma 352:221)
+38. SUBMITTED POP UP — RELIEF REQUEST  (Figma 352:221, 1562:5041, 1540:4691)
 Navigation: none inside the popup.
+- Shows the queueing number and reference number.
+- High Priority banner only when the request ticked a vulnerability.
+- Copy Reference [UNCONNECTED].
 - Done / Esc -> closes the overlay and reveals Queue. Turns navy on hover.
 
 SUMMARY
